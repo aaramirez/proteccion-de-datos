@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engaños · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="phishing-e-ingenieria-social">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 14</span><h1>Engaños: *phishing* e ingeniería social</h1><p class="lede">El cifrado más fuerte y la contraseña más larga no sirven si alguien te convence de entregar lo que protegen. Este capítulo explica por qué el engaño funciona (urgencia, autoridad y miedo), cómo se ve un correo, un SMS o una llamada falsos, cómo se arma el fraude del jefe que pide una transferencia urgente, qué cambia con las voces y los videos falsos hechos con IA, la regla de oro de verificar por otro canal y qué hacer, y en qué orden, si ya caíste. Dos laboratorios: uno con diez mensajes de la clínica en los que marcas cuáles son falsos, y otro que desarma enlaces parecidos para mostrar cuál es el dominio de verdad.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Por qué el engaño funciona: urgencia, autoridad y miedo</h2><div class="prose"><p>La <b>ingeniería social</b> (<i>social engineering</i>) es manipular a una persona, no a una máquina, para que haga algo que no debería: entregar una contraseña, abrir un archivo, hacer un pago. Es la técnica de ataque más usada porque es la más barata: convencer a una persona cuesta menos que romper un cifrado. Y es la que más ocurre dentro de las filtraciones del <a href="14-brechas-de-datos.html">capítulo 14</a>: una contraseña larga y única, un segundo factor y un disco cifrado no sirven de nada si la persona entrega la llave.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un cerrajero ladrón que no fuerza ninguna puerta. Se pone un chaleco de la empresa de gas, toca el timbre y dice «hay una fuga en el edificio, ábrame ya». Nadie le revisa la credencial: el chaleco da autoridad, la fuga da miedo y el «ya» da urgencia. Lo que se ataca es la reacción, no la cerradura.</p></div><div class="prose"><p>Casi todos los engaños tocan las mismas <b>tres palancas</b>, y reconocerlas vale más que memorizar señales:</p><ul><li><b>Urgencia</b>: «hoy», «en una hora», «último aviso». La prisa te quita el tiempo de verificar, que es justo lo que el atacante no quiere que hagas.</li><li><b>Autoridad</b>: el mensaje dice venir de un jefe, un banco, una aseguradora, la policía o un médico. Nos cuesta decir que no a quien manda o sabe más.</li><li><b>Miedo</b>: una multa, una cuenta bloqueada, un familiar en problemas, una historia clínica que se pierde. El miedo tapa el juicio. (La contraparte también funciona: una recompensa, un premio o la curiosidad de un resultado «pendiente».)</li></ul><p>Un engaño no es un mensaje suelto. Tiene una <b>cadena</b>, y conocerla ayuda a ver dónde se puede cortar: el atacante recoge datos sobre ti (de redes sociales, de filtraciones, de la web de la clínica); arma un <b>cebo</b> (el mensaje) con esas palancas; te presiona a actuar rápido; tú haces la acción (un clic, un pago, un código); y él cobra. Cuanto más personal es el cebo, más creíble: por eso los datos filtrados de un sitio se convierten después en mensajes convincentes en otro.</p></div><figure class="fig fig-flujo" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:780px" role="img" aria-label="La cadena de un engaño en cinco eslabones. Uno: el atacante recoge datos sobre ti, en redes, filtraciones y el sitio de la clínica. Dos: arma un cebo con tus datos, un correo, un SMS o una llamada. Tres: presiona con urgencia, autoridad o miedo. Cuatro: tú actúas, con un clic, un código o un pago. Cinco: él cobra, dinero o una cuenta. Debajo de cada eslabón, lo que lo corta: publicar pocos datos, conocer el cebo, parar ante la prisa, verificar por otro canal antes de actuar y avisar rápido después." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f81-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f81-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f81-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f81-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">LO QUE HACE EL ATACANTE</text>
+<rect x="20" y="32" width="160" height="104" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="40" cy="54" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="40" y="58" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="100" y="82" class="t t-s t-b" text-anchor="middle">Recoge datos</text>
+<text x="100" y="102" class="t t-xs t-m" text-anchor="middle">redes, filtraciones,</text>
+<text x="100" y="114" class="t t-xs t-m" text-anchor="middle">el sitio de la clínica</text>
+<line x1="182" y1="84" x2="194" y2="84" style="stroke:var(--warm);stroke-width:2" marker-end="url(#f81-w)"/>
+<rect x="196" y="32" width="160" height="104" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="216" cy="54" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="216" y="58" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="276" y="82" class="t t-s t-b" text-anchor="middle">Arma el cebo</text>
+<text x="276" y="102" class="t t-xs t-m" text-anchor="middle">correo, SMS o llamada</text>
+<text x="276" y="114" class="t t-xs t-m" text-anchor="middle">con tus datos</text>
+<line x1="358" y1="84" x2="370" y2="84" style="stroke:var(--warm);stroke-width:2" marker-end="url(#f81-w)"/>
+<rect x="372" y="32" width="160" height="104" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="392" cy="54" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="392" y="58" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="452" y="82" class="t t-s t-b" text-anchor="middle">Presiona</text>
+<text x="452" y="102" class="t t-xs t-m" text-anchor="middle">urgencia · autoridad ·</text>
+<text x="452" y="114" class="t t-xs t-m" text-anchor="middle">miedo</text>
+<line x1="534" y1="84" x2="546" y2="84" style="stroke:var(--warm);stroke-width:2" marker-end="url(#f81-w)"/>
+<rect x="548" y="32" width="160" height="104" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="568" cy="54" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="568" y="58" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="628" y="82" class="t t-s t-b" text-anchor="middle">Tú actúas</text>
+<text x="628" y="102" class="t t-xs t-m" text-anchor="middle">un clic, un código o</text>
+<text x="628" y="114" class="t t-xs t-m" text-anchor="middle">un pago</text>
+<line x1="710" y1="84" x2="722" y2="84" style="stroke:var(--warm);stroke-width:2" marker-end="url(#f81-w)"/>
+<rect x="724" y="32" width="160" height="104" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="744" cy="54" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="744" y="58" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="804" y="82" class="t t-s t-b" text-anchor="middle">Él cobra</text>
+<text x="804" y="102" class="t t-xs t-m" text-anchor="middle">dinero o una cuenta</text>
+<text x="20" y="178" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">CÓMO SE CORTA</text>
+<line x1="160" y1="214" x2="160" y2="140" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f81-g)"/>
+<rect x="20" y="216" width="160" height="74" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="100" y="242" class="t t-s t-b" text-anchor="middle">Publica pocos datos</text>
+<text x="100" y="256" class="t t-s t-b" text-anchor="middle">y limita quién ve</text>
+<text x="100" y="270" class="t t-s t-b" text-anchor="middle">qué</text>
+<line x1="336" y1="214" x2="336" y2="140" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f81-g)"/>
+<rect x="196" y="216" width="160" height="74" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="276" y="242" class="t t-s t-b" text-anchor="middle">Saber que el cebo</text>
+<text x="276" y="256" class="t t-s t-b" text-anchor="middle">existe y cómo se ve</text>
+<line x1="512" y1="214" x2="512" y2="140" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f81-g)"/>
+<rect x="372" y="216" width="160" height="74" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="452" y="242" class="t t-s t-b" text-anchor="middle">Parar: la prisa es</text>
+<text x="452" y="256" class="t t-s t-b" text-anchor="middle">la señal</text>
+<line x1="688" y1="214" x2="688" y2="140" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f81-g)"/>
+<rect x="548" y="216" width="160" height="74" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="628" y="242" class="t t-s t-b" text-anchor="middle">Verificar por otro</text>
+<text x="628" y="256" class="t t-s t-b" text-anchor="middle">canal ANTES de</text>
+<text x="628" y="270" class="t t-s t-b" text-anchor="middle">actuar</text>
+<line x1="864" y1="214" x2="864" y2="140" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f81-g)"/>
+<rect x="724" y="216" width="160" height="74" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="804" y="242" class="t t-s t-b" text-anchor="middle">Avisar rápido y sin</text>
+<text x="804" y="256" class="t t-s t-b" text-anchor="middle">culpa: banco,</text>
+<text x="804" y="270" class="t t-s t-b" text-anchor="middle">correo, equipo</text>
+<text x="450" y="316" class="t t-xs t-m" text-anchor="middle">Los eslabones 3 y 4 son los que están en tus manos: parar y verificar.</text>
+</svg></div><figcaption><b>La cadena de un engaño.</b> Cinco eslabones: el atacante recoge datos sobre ti; arma un cebo con tus datos (un correo, un mensaje de texto, una llamada); aplica presión con urgencia, autoridad o miedo; tú actúas (haces clic, das un código, pagas); él cobra (dinero o una cuenta). Debajo de cada eslabón, qué lo corta: datos públicos mínimos, saber que el cebo existe, parar ante la prisa, verificar por otro canal antes de actuar y avisar rápido después.</figcaption></figure><div class="prose"><p>Se llama <b>phishing</b> (<i>phishing</i>, de <i>fishing</i>, pescar: lanzar un cebo a muchos y esperar que alguien pique) al engaño que llega por mensaje. Cuando el cebo es personal y va dirigido a una persona o un cargo específico, se llama <i>spear phishing</i> (<i>phishing</i> dirigido, de «arpón»). Los hay por correo, por <b>SMS</b> (<i>Short Message Service</i>, mensaje de texto), por teléfono, por redes y por mensajería. Este capítulo los recorre uno por uno, en la clínica de ejemplo y fuera de ella.</p></div></section>
+<section><h2><i>Phishing</i> por correo: el remitente, el enlace y el dominio parecido</h2><div class="prose"><p>El correo es el canal clásico. Para juzgar uno hay que mirar tres cosas, en este orden.</p><p><b>1. El remitente.</b> Un correo muestra un <b>nombre</b> («Clínica Ejemplo, citas») y una <b>dirección</b> (<code>citas@clinica.ejemplo.com</code>). El nombre lo escribe quien envía y puede ser cualquiera; <b>la dirección es lo que vale</b>. Casi todos los programas de correo muestran solo el nombre: toca o pasa el puntero para ver la dirección completa. Y aun la dirección puede <b>suplantarse</b> (<i>spoofing</i>, hacer que parezca otra) o venir de una cuenta real vulnerada, así que no es una prueba definitiva: los servidores de correo tienen sus propias comprobaciones de autenticidad (<b>SPF</b>, <i>Sender Policy Framework</i>; <b>DKIM</b>, <i>DomainKeys Identified Mail</i>; y <b>DMARC</b>, <i>Domain-based Message Authentication, Reporting and Conformance</i>) y los buenos programas marcan con un aviso lo que no las pasa. Si el aviso aparece, créele; si no aparece, no concluyas que es seguro.</p><p><b>2. El enlace.</b> Lo que dice el texto de un enlace y a dónde lleva pueden ser cosas distintas. «Ver tu cita» puede llevar a cualquier lugar. En una computadora, pasa el puntero sin hacer clic y mira abajo a la izquierda: ahí aparece el destino real. En el teléfono, mantén el dedo presionado sobre el enlace. Y mira <b>el dominio</b>, que es lo único que no se puede falsificar.</p><p><b>3. El tono y la petición.</b> Un mensaje legítimo rara vez te pide una contraseña, un código ni un pago por una vía inesperada, y rara vez te amenaza con consecuencias inmediatas. Si el mensaje aprieta, el motivo suele ser que no aguantaría que lo verificaras.</p></div><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:760px" role="img" aria-label="Anatomía de un correo falso. Un correo con cinco señales marcadas: uno, el nombre dice Clínica Ejemplo pero la dirección es de un dominio parecido; dos, el asunto crea urgencia; tres, el saludo es genérico, sin tu nombre; cuatro, el botón dice Mantener mi acceso pero el enlace lleva a otro dominio; cinco, la petición es escribir tu usuario y tu contraseña. Cada señal sola puede ser inocente: el conjunto delata el engaño." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f82-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f82-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f82-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f82-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20" y="14" width="560" height="392" rx="6" class="caja"/>
+<rect x="20" y="14" width="560" height="92" rx="6" class="caja"/>
+<text x="36" y="38" class="t t-s t-b t-m" text-anchor="start">De:</text>
+<text x="66" y="38" class="t t-s t-b" text-anchor="start">Clínica Ejemplo</text>
+<text x="176" y="38" class="t t-s t-mono" text-anchor="start" style="fill:var(--warm)">&lt;soporte@portal-clinica-ejemplo.example&gt;</text>
+<text x="36" y="62" class="t t-s t-b t-m" text-anchor="start">Para:</text>
+<text x="76" y="62" class="t t-s" text-anchor="start">tú</text>
+<text x="36" y="86" class="t t-s t-b t-m" text-anchor="start">Asunto:</text>
+<text x="90" y="86" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">URGENTE: su acceso vence hoy</text>
+<text x="36" y="138" class="t t-s" text-anchor="start" style="fill:var(--warm)">Estimado paciente:</text>
+<text x="36" y="170" class="t t-s" text-anchor="start">Su acceso al portal de la clínica vence hoy a las 18:00 y su</text>
+<text x="36" y="188" class="t t-s" text-anchor="start">historial quedará bloqueado.</text>
+<rect x="36" y="214" width="220" height="40" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="146" y="239" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">Mantener mi acceso</text>
+<text x="36" y="276" class="t t-xs t-m" text-anchor="start">al pasar el puntero se ve:</text>
+<text x="36" y="292" class="t t-xs t-mono" text-anchor="start" style="fill:var(--warm)">https://portal.clinica.ejemplo.com.citas-pago.example/ver</text>
+<text x="36" y="332" class="t t-s" text-anchor="start">Si no lo hace, perderá el acceso a sus citas.</text>
+<text x="36" y="350" class="t t-s" text-anchor="start">Escriba su usuario y contraseña para continuar.</text>
+<text x="36" y="392" class="t t-xs t-m" text-anchor="start">Equipo de soporte</text>
+<rect x="610" y="14" width="270" height="70" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="630" cy="34" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="630" y="38" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="648" y="39" class="t t-s t-b" text-anchor="start">Remitente</text>
+<text x="622" y="56" class="t t-xs t-m" text-anchor="start">El nombre es el de la clínica, pero la</text>
+<text x="622" y="67" class="t t-xs t-m" text-anchor="start">dirección es de otro dominio:</text>
+<text x="622" y="78" class="t t-xs t-m" text-anchor="start">portal-clinica-ejemplo.example.</text>
+<path d="M 608 34 L 584 34" fill="none" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4"/>
+<rect x="610" y="90" width="270" height="70" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="630" cy="110" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="630" y="114" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="648" y="115" class="t t-s t-b" text-anchor="start">Urgencia</text>
+<text x="622" y="132" class="t t-xs t-m" text-anchor="start">«Vence hoy» y una amenaza: te quitan el</text>
+<text x="622" y="143" class="t t-xs t-m" text-anchor="start">tiempo de verificar.</text>
+<path d="M 608 110 L 584 110" fill="none" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4"/>
+<rect x="610" y="166" width="270" height="70" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="630" cy="186" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="630" y="190" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="648" y="191" class="t t-s t-b" text-anchor="start">Saludo genérico</text>
+<text x="622" y="208" class="t t-xs t-m" text-anchor="start">No dice tu nombre: se envió a miles de</text>
+<text x="622" y="219" class="t t-xs t-m" text-anchor="start">personas.</text>
+<path d="M 608 186 L 584 186" fill="none" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4"/>
+<rect x="610" y="242" width="270" height="70" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="630" cy="262" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="630" y="266" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="648" y="267" class="t t-s t-b" text-anchor="start">El enlace</text>
+<text x="622" y="284" class="t t-xs t-m" text-anchor="start">El botón dice una cosa y la dirección</text>
+<text x="622" y="295" class="t t-xs t-m" text-anchor="start">real lleva a otro dominio.</text>
+<path d="M 608 262 L 584 262" fill="none" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4"/>
+<rect x="610" y="318" width="270" height="70" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="630" cy="338" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="630" y="342" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="648" y="343" class="t t-s t-b" text-anchor="start">La petición</text>
+<text x="622" y="360" class="t t-xs t-m" text-anchor="start">Pide escribir usuario y contraseña: la</text>
+<text x="622" y="371" class="t t-xs t-m" text-anchor="start">clínica no te lo pide por correo.</text>
+<path d="M 608 338 L 584 338" fill="none" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4"/>
+<text x="730" y="408" class="t t-xs t-m" text-anchor="middle">Cada señal sola puede ser inocente; el conjunto delata.</text>
+</svg></div><figcaption><b>Anatomía de un correo falso.</b> Un correo de ejemplo con cinco señales marcadas: (1) el nombre dice «Clínica Ejemplo», pero la dirección real es de un dominio parecido, no del de la clínica; (2) el asunto crea urgencia («su acceso vence hoy»); (3) el saludo es genérico, sin tu nombre; (4) el botón dice «Mantener mi acceso», pero el enlace lleva a otro dominio; (5) la petición es entrar a escribir tu usuario y tu contraseña. Cada señal sola puede ser inocente: el conjunto es lo que delata.</figcaption></figure><div class="prose"><h3>Leer una dirección de Internet</h3><p>Una dirección (<b>URL</b>, <i>Uniform Resource Locator</i>, localizador de recursos) se lee <b>de derecha a izquierda, hasta la primera barra</b>. Eso que está justo antes de la primera <code>/</code> es el nombre de la máquina; y las dos últimas partes de ese nombre (a veces tres, como en <code>empresa.com.co</code>) son el <b>dominio</b> (<i>domain</i>), que es lo que pertenece a alguien. Todo lo que está antes del dominio, separado por puntos, son subdominios que <b>el dueño del dominio puede crear a su gusto</b>. En el curso, la clínica usa nombres que <b>terminan en <code>clinica.ejemplo.com</code></b>: <code>www.clinica.ejemplo.com</code>, <code>portal.clinica.ejemplo.com</code>. Eso es lo que debes reconocer como suyo, leyendo de derecha a izquierda hasta la primera barra. Un nombre como <code>portal.clinica.ejemplo.com.citas-pago.example</code> <b>no termina así</b>: termina en <code>citas-pago.example</code>, es de quien sea dueño de ese dominio, aunque a simple vista parezca el primero. Es el truco más usado.</p><p>Los trucos del dominio parecido son pocos, y el laboratorio de más abajo los reúne:</p></div><figure class="fig fig-esquema" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 290" style="min-width:760px" role="img" aria-label="Cómo se lee una dirección. La dirección de ejemplo https://portal.clinica.ejemplo.com/citas, partida en esquema, subdominios, dominio y ruta. El dominio, ejemplo.com, es lo que pertenece a alguien; los subdominios portal y clinica los crea el dueño del dominio. Debajo, el truco del subdominio disfrazado: https://portal.clinica.ejemplo.com.citas-pago.example/ver, donde el dominio real es citas-pago.example y lo que parece el sitio de la clínica son solo subdominios." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f86-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f86-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f86-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f86-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="30" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">UNA DIRECCIÓN DE LA CLÍNICA</text>
+<rect x="30" y="46" width="85.6" height="36" rx="6" class="caja"/>
+<text x="72.8" y="69" class="t t-s t-mono" text-anchor="middle">https://</text>
+<text x="72.8" y="102" class="t t-xs t-m" text-anchor="middle">esquema</text>
+<rect x="118.6" y="46" width="150" height="36" rx="6" class="caja" stroke-dasharray="5 4"/>
+<text x="193.6" y="69" class="t t-s t-mono" text-anchor="middle">portal.clinica.</text>
+<text x="193.6" y="102" class="t t-xs t-m" text-anchor="middle">subdominios</text>
+<rect x="271.6" y="46" width="113.2" height="36" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="328.2" y="69" class="t t-s t-mono t-b" text-anchor="middle">ejemplo.com</text>
+<text x="328.2" y="102" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">EL DOMINIO</text>
+<rect x="387.8" y="46" width="67.2" height="36" rx="6" class="caja"/>
+<text x="421.4" y="69" class="t t-s t-mono" text-anchor="middle">/citas</text>
+<text x="421.4" y="102" class="t t-xs t-m" text-anchor="middle">ruta</text>
+<text x="20" y="134" class="t t-xs t-m" text-anchor="start">Se lee de derecha a izquierda hasta la primera barra: .com, ejemplo.com… ahí termina el dueño. Todo lo de la izquierda lo crea él.</text>
+<text x="20" y="170" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">EL TRUCO DEL SUBDOMINIO DISFRAZADO</text>
+<rect x="30" y="186" width="85.6" height="36" rx="6" class="caja"/>
+<text x="72.8" y="209" class="t t-s t-mono" text-anchor="middle">https://</text>
+<text x="72.8" y="242" class="t t-xs t-m" text-anchor="middle">esquema</text>
+<rect x="118.6" y="186" width="260.4" height="36" rx="6" class="caja" stroke-dasharray="5 4"/>
+<text x="248.8" y="209" class="t t-s t-mono" text-anchor="middle">portal.clinica.ejemplo.com.</text>
+<text x="248.8" y="242" class="t t-xs t-m" text-anchor="middle">subdominios: parecen la clínica</text>
+<rect x="382" y="186" width="177.6" height="36" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="470.8" y="209" class="t t-s t-mono t-b" text-anchor="middle">citas-pago.example</text>
+<text x="470.8" y="242" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">EL DOMINIO REAL</text>
+<rect x="562.6" y="186" width="48.8" height="36" rx="6" class="caja"/>
+<text x="587" y="209" class="t t-s t-mono" text-anchor="middle">/ver</text>
+<text x="587" y="242" class="t t-xs t-m" text-anchor="middle">ruta</text>
+<text x="20" y="274" class="t t-xs t-m" text-anchor="start">Es de quien sea dueño de citas-pago.example. Lo que parece el sitio de la clínica son solo subdominios.</text>
+</svg></div><figcaption><b>Cómo se lee una dirección.</b> Una dirección de ejemplo partida en piezas: el esquema (<code>https</code>), el nombre de la máquina hasta la primera barra, y la ruta. En el nombre, de derecha a izquierda: la terminación (<code>.com</code>), el dominio (<code>ejemplo.com</code>) y los subdominios (<code>portal.clinica</code>); el nombre completo termina en <code>clinica.ejemplo.com</code>, que es lo propio de la clínica. Debajo, la misma dirección con el truco del subdominio disfrazado: el dominio real pasa a ser <code>citas-pago.example</code>, que es de otra persona.</figcaption></figure><div class="prose"><ul><li><b>El subdominio disfrazado</b>: poner el nombre del sitio verdadero al principio y el real al final.</li><li><b>El guion en lugar del punto</b>: <code>portal-clinica-ejemplo.example</code> no es <code>portal.clinica.ejemplo.com</code>.</li><li><b>El arroba</b>: lo que va antes de una <code>@</code> en una dirección es un nombre de usuario, no el sitio; el sitio es lo que viene después.</li><li><b>La letra parecida</b>: <code>rn</code> por <code>m</code>, <code>1</code> por <code>l</code>, <code>0</code> por <code>o</code>.</li><li><b>Las letras de otro alfabeto</b> (un <b>homógrafo</b>, <i>homograph</i>): una <code>о</code> cirílica se ve igual que una <code>o</code> latina. Los navegadores muestran estas direcciones en un formato raro, que empieza con <code>xn--</code> (<i>punycode</i>), justamente para que se note.</li><li><b>El acortador</b>: un enlace corto de servicios como bit.ly o similares esconde el destino.</li></ul><p>Y una aclaración importante: <b>el candado del navegador no prueba que el sitio sea honesto</b>. Como viste en el <a href="04-cifrado-en-transito.html">capítulo 4</a>, el candado dice que la conexión con ese sitio va cifrada, no quién es el sitio ni qué quiere de ti. Casi todos los sitios de engaño también tienen candado.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Anatomía de un enlace: pasa el puntero sobre direcciones parecidas y mira cuál es el dominio de verdad</h3></div><p class="hint">Ocho enlaces de mensajes de la clínica. Pasa el puntero (o toca) cada enlace: la barra de estado muestra a dónde lleva de verdad. Antes de ver el desglose, decide con el botón «Es del sitio de la clínica» o «No lo es». El laboratorio descompone la dirección en esquema, usuario, subdominios y dominio y resalta el dominio de verdad, con el nombre del truco. En este ejercicio, lo de la clínica termina en <code>clinica.ejemplo.com</code>; lo que termina en <code>.example</code> es de un tercero (ese sufijo está reservado para ejemplos por el RFC, <i>Request for Comments</i>, el documento de estándares de Internet número 2606).</p><style>
+[id="08-lab-2"] .pd8l2-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="08-lab-2"] .pd8l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="08-lab-2"] .pd8l2-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+[id="08-lab-2"] .pd8l2-msg{font:400 .95rem/1.5 var(--f-body);background:var(--paper);border-radius:8px;padding:10px 12px;margin:0 0 8px}
+[id="08-lab-2"] .pd8l2-lis{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="08-lab-2"] .pd8l2-lis button{width:100%;text-align:left;font:600 .88rem var(--f-display);color:var(--accent);text-decoration:underline;overflow-wrap:anywhere}
+[id="08-lab-2"] .pd8l2-lis button.sel{background:var(--accent-soft);border-color:var(--accent)}
+[id="08-lab-2"] .pd8l2-lis button.ok::after{content:" ✔";color:var(--good);text-decoration:none}
+[id="08-lab-2"] .pd8l2-lis button.mal::after{content:" ✘";color:var(--warm);text-decoration:none}
+[id="08-lab-2"] .pd8l2-barra{font:500 .8rem var(--f-mono);background:var(--ink);color:var(--card);border-radius:6px;padding:4px 8px;margin-top:8px;overflow-wrap:anywhere;min-height:1.7em}
+[id="08-lab-2"] .pd8l2-sv{overflow-x:auto;max-width:100%;margin-top:8px}
+[id="08-lab-2"] svg.pd8l2-svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+</style>
+<div class="pd8l2-pan">
+  <div class="pd8l2-caja"><span class="pd8l2-rot">Un mensaje con ocho enlaces: pasa el puntero (o toca) cada uno</span>
+    <p class="pd8l2-msg">«Hola, te escribimos de la clínica. Revisa lo siguiente:»</p>
+    <ul class="pd8l2-lis" id="pd8l2-lis"></ul>
+    <div class="pd8l2-barra" id="pd8l2-barra" aria-live="polite">Barra de estado del navegador: pasa el puntero sobre un enlace.</div>
+  </div>
+  <div class="pd8l2-caja"><span class="pd8l2-rot">Tu decisión</span>
+    <div class="btns" role="group" aria-label="¿Lleva al sitio de la clínica?">
+      <button type="button" id="pd8l2-si" disabled>Es del sitio de la clínica</button>
+      <button type="button" id="pd8l2-no" disabled>No lo es</button>
+    </div>
+    <div class="pd8l2-sv"><svg id="pd8l2-svg" class="pd8l2-svg" viewBox="0 0 460 230" style="min-width:340px" role="img" aria-label="Desglose de la dirección en esquema, usuario, subdominios, dominio y ruta"></svg></div>
+    <div style="font:500 .85rem var(--f-display);margin-top:8px" id="pd8l2-puntos"></div>
+  </div>
+</div>
+<div class="readout texto" id="pd8l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Ninguno de los enlaces es real ni se abre. En este ejercicio, lo de la clínica termina en <code>clinica.ejemplo.com</code>; todo lo que termina en <code>.example</code> es de un tercero (un sufijo reservado para ejemplos). Lee el nombre de derecha a izquierda hasta la primera barra: el dominio son sus dos últimas partes (a veces tres, como en <code>empresa.com.co</code>) y los puntos y palabras de la izquierda son subdominios que el dueño crea a su gusto.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira, sin hacer clic, el remitente y los enlaces de un correo sospechoso de tu carpeta de no deseado</h3></div><p>Vas a analizar un mensaje <b>sin abrir nada</b>: no hagas clic en enlaces ni en archivos. Si no tienes ninguno en el correo no deseado (<i>spam</i>), pide a alguien un ejemplo o busca en tu bandeja un mensaje que ya sepas que es publicidad dudosa. No lo respondas.</p><ol class="steps"><li><span>Abre la carpeta de no deseado o spam y elige un mensaje que pida algo (datos, un pago, «verificar» una cuenta).</span></li><li><span>Mira el remitente completo: no solo el nombre, sino la dirección. En el computador, pasa el puntero sobre el nombre; en el teléfono, toca el nombre o la flecha de «detalles».</span></li><li><span>Pasa el puntero (o mantén el dedo) sobre cada enlace y lee el destino real, sin hacer clic. Separa el dominio: las dos últimas partes (a veces tres, como en <code>empresa.com.co</code>) antes de la primera <code>/</code>.</span></li><li><span>Anota qué palanca usa (urgencia, autoridad, miedo) y cuántas señales de las anteriores tiene.</span></li></ol><p><b>Qué observar:</b> qué detalles delatan que el mensaje no viene de quien dice: el dominio de la dirección frente al del enlace, el saludo genérico, la prisa o el motivo imposible. Fíjate también si tu programa de correo marcó el mensaje con algún aviso de autenticidad.</p></div></section>
+<section><h2>Por SMS, por WhatsApp y por teléfono: <i>smishing</i> y <i>vishing</i></h2><div class="prose"><p>El mismo engaño cambia de canal según donde nos encuentre mejor. Dos nombres útiles: <b>smishing</b> (<i>SMS phishing</i>, por SMS o por mensajería) y <b>vishing</b> (<i>voice phishing</i>, por voz, es decir por llamada).</p><p>El <b>smishing</b> funciona porque el teléfono nos da confianza y los mensajes son cortos, sin los detalles que delatan un correo. Un caso muy cercano: el lunes 7 de diciembre de 2026, un paciente llamó a la recepción de la clínica porque había recibido un SMS «de la clínica», con su nombre y la fecha de su última cita, que le exigía pagar una «multa por inasistencia» de 12,50 USD en un enlace. La clínica no cobra multas por enlaces ni bloquea historias clínicas. El mensaje usaba las tres palancas: urgencia («pague hoy»), autoridad («le escribe la clínica») y miedo («se bloqueará su historia clínica»). Y apuntaba a un dominio inventado, <code>clinica-ejemplo-pagos.example</code>, que parece de la clínica pero no lo es.</p><p>Lo que lo hacía creíble eran los datos exactos: nombre y cita. Esa es la señal más engañosa, porque nos parece que solo la clínica podría saberlo. <b>Que alguien conozca datos tuyos no prueba que sea quien dice</b>: los datos se filtran, se compran y se juntan (de eso va el <a href="14-brechas-de-datos.html">capítulo 14</a>).</p><p>Otros engaños por mensajería que se repiten:</p><ul><li><b>«Hola, cambié de número»</b>: un mensaje de WhatsApp de un número desconocido que dice ser un familiar o un jefe, y pide dinero o «un favor urgente».</li><li><b>El código que no se comparte</b>: te escriben «por error» pidiendo que reenvíes el código de seis dígitos que te llegó por SMS. Ese código es la llave de tu cuenta de mensajería.</li><li><b>Códigos QR</b> (<i>Quick Response</i>, respuesta rápida; <i>quishing</i>, de <i>QR</i> + <i>phishing</i>): un QR pegado sobre otro, en un cartel o una factura, que lleva a un sitio falso. Un QR es solo una dirección: míralo antes de abrir lo que muestra el teléfono.</li></ul><p>El <b>vishing</b> añade la voz, y con ella la presión de la conversación. Una llamada que dice ser del banco, de la aseguradora, de un juzgado o de «soporte técnico» y que te pide un código, una clave o que instales un programa. Dos hechos clave: <b>el número de origen se puede falsificar</b> (la pantalla puede mostrar el número real del banco), y <b>ninguna entidad seria te pide por teléfono un código de un solo uso, un PIN (<i>Personal Identification Number</i>, número de identificación personal) o una contraseña completa</b>: te los piden solo quienes quieren entrar a tu cuenta mientras hablan contigo.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Real o falso?: diez correos y mensajes de la clínica; marca los falsos y mira las señales que se te pasaron</h3></div><p class="hint">Verás diez mensajes de la clínica, uno por uno: correos, SMS, un WhatsApp y una llamada. Marca cada uno como «Real» o «Falso». Después de cada respuesta, el laboratorio dice si acertaste y por qué: las señales que delatan al falso o las que sostienen al real. Al final suma tu puntaje y cuenta qué señales se te pasaron más. En este ejercicio, las direcciones legítimas de la clínica terminan en <code>clinica.ejemplo.com</code> y las falsas en <code>.example</code> u otro dominio distinto.</p><style>
+[id="08-lab-1"] .pd8l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="08-lab-1"] .pd8l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="08-lab-1"] .pd8l1-pun{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+[id="08-lab-1"] .pd8l1-pun i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .68rem var(--f-mono);font-style:normal;color:var(--muted)}
+[id="08-lab-1"] .pd8l1-pun i.ok{background:var(--good);border-color:var(--good);color:var(--card)}
+[id="08-lab-1"] .pd8l1-pun i.mal{background:var(--warm);border-color:var(--warm);color:var(--card)}
+[id="08-lab-1"] .pd8l1-pun i.act{border-color:var(--accent);color:var(--accent)}
+[id="08-lab-1"] .pd8l1-badge{display:inline-block;font:700 .68rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:4px;margin-bottom:8px}
+[id="08-lab-1"] .pd8l1-meta{font:500 .82rem var(--f-mono);display:grid;gap:2px;margin-bottom:8px;overflow-wrap:anywhere}
+[id="08-lab-1"] .pd8l1-meta b{color:var(--muted);font-weight:600}
+[id="08-lab-1"] .pd8l1-cuerpo{font:400 .95rem/1.5 var(--f-body);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border-radius:8px;padding:10px 12px}
+[id="08-lab-1"] .pd8l1-fb{margin-top:10px;border-left:4px solid var(--line);padding:8px 12px;border-radius:0 8px 8px 0;background:var(--paper)}
+[id="08-lab-1"] .pd8l1-fb.ok{border-color:var(--good);background:var(--good-soft)}
+[id="08-lab-1"] .pd8l1-fb.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="08-lab-1"] .pd8l1-fb b{display:block;font:700 .9rem var(--f-display)}
+[id="08-lab-1"] .pd8l1-fb ul{margin:6px 0 0;padding-left:1.2rem;font:500 .85rem var(--f-display)}
+[id="08-lab-1"] .pd8l1-sum{font:500 .85rem var(--f-display);display:grid;gap:3px;margin:6px 0 0;padding:0;list-style:none}
+</style>
+<div class="pd8l1-caja">
+  <div class="pd8l1-pun" id="pd8l1-pun" aria-label="Progreso"></div>
+  <span class="pd8l1-badge" id="pd8l1-can"></span>
+  <div class="pd8l1-meta" id="pd8l1-meta"></div>
+  <div class="pd8l1-cuerpo" id="pd8l1-cuerpo"></div>
+  <div class="btns" role="group" aria-label="Tu decisión" style="margin-top:10px">
+    <button type="button" id="pd8l1-r">Es real</button>
+    <button type="button" id="pd8l1-f">Es falso</button>
+    <button type="button" class="primary" id="pd8l1-sig" hidden>Siguiente</button>
+    <button type="button" id="pd8l1-rs">Reiniciar</button>
+  </div>
+  <div class="pd8l1-fb" id="pd8l1-fb" hidden></div>
+</div>
+<div class="pd8l1-caja" id="pd8l1-resumen" style="margin-top:12px" hidden><span class="pd8l1-rot">Tu resultado y las señales que se te pasaron</span><ul class="pd8l1-sum" id="pd8l1-sum"></ul></div>
+<div class="readout texto" id="pd8l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Los mensajes son inventados, del mundo de la clínica de ejemplo; ningún enlace funciona. Las direcciones legítimas terminan en <code>ejemplo.com</code>; las falsas, en <code>.example</code> (un sufijo reservado para ejemplos, RFC 2606). Los cinco falsos y los cinco reales están siempre en el mismo orden.</p></div></section>
+<section><h2>El fraude del jefe: la transferencia urgente que pide el director</h2><div class="prose"><p>Un engaño dirigido a una organización, y uno de los más costosos: el <b>fraude del jefe</b> (<i>CEO fraud</i>, o <b>BEC</b>, <i>business email compromise</i>, compromiso del correo empresarial). Alguien se hace pasar por un directivo, o por un proveedor, y le pide a la persona que maneja el dinero que haga un pago urgente. No hay enlace, ni archivo, ni programa malicioso: solo un correo bien escrito y una persona que quiere ayudar a su jefe. Por eso los filtros no lo detienen.</p><p>En la clínica de ejemplo se vería así. La contadora, la única que prepara los pagos, recibe un correo «de Joaquín Ferrer», desde <code>joaquin.ferrer@clinica-ejemplo.example</code>, que dice que está en una reunión, que no lo llame, y que pague hoy 4.800 USD a un proveedor nuevo con una cuenta que le adjunta. La palanca es la autoridad (es el administrador), el tiempo («hoy, antes de las 15:00») y un cierre que corta la verificación («no me llames»). Y la dirección es parecida, pero no es la de la clínica (<code>@clinica.ejemplo.com</code>).</p></div><figure class="fig fig-flujo" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 480" style="min-width:760px" role="img" aria-label="El fraude del jefe y cómo se corta. El atacante escribe a la contadora como si fuera el administrador, desde una dirección casi igual, y pide un pago urgente de 4.800 dólares a un proveedor nuevo sin llamar. Camino 1, sin verificación: la contadora transfiere y el dinero llega a la cuenta del atacante. Camino 2, con la regla de la clínica: la contadora llama al número que ya conoce del administrador y pide una segunda aprobación; él dice que no pidió nada y el pago se detiene." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f83-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f83-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f83-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f83-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20" y="8" width="180" height="48" rx="6" class="caja"/>
+<text x="110" y="28" class="t t-s t-b" text-anchor="middle">La contadora</text>
+<text x="110" y="45" class="t t-xs t-m" text-anchor="middle">prepara los pagos</text>
+<line x1="110" y1="58" x2="110" y2="470" class="vida"/>
+<rect x="240" y="8" width="180" height="48" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="330" y="28" class="t t-s t-b" text-anchor="middle">Joaquín Ferrer</text>
+<text x="330" y="45" class="t t-xs t-m" text-anchor="middle">administrador, el verdadero</text>
+<line x1="330" y1="58" x2="330" y2="470" class="vida"/>
+<rect x="460" y="8" width="180" height="48" rx="6" class="caja"/>
+<text x="550" y="28" class="t t-s t-b" text-anchor="middle">El banco</text>
+<text x="550" y="45" class="t t-xs t-m" text-anchor="middle">ejecuta la transferencia</text>
+<line x1="550" y1="58" x2="550" y2="470" class="vida"/>
+<rect x="700" y="8" width="180" height="48" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="790" y="28" class="t t-s t-b" text-anchor="middle">El atacante</text>
+<text x="790" y="45" class="t t-xs t-m" text-anchor="middle">se hace pasar por Joaquín</text>
+<line x1="790" y1="58" x2="790" y2="470" class="vida"/>
+<line x1="786" y1="86" x2="114" y2="86" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f83-w)"/>
+<text x="450" y="78" class="t t-s" text-anchor="middle" style="fill:var(--warm)">1  desde joaquin.ferrer@clinica-ejemplo.example: «Pague hoy 4.800 USD a este proveedor nuevo. No me llame.»</text>
+<text x="14" y="118" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">CAMINO 1 · SIN VERIFICAR</text>
+<line x1="114" y1="150" x2="546" y2="150" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f83-m)"/>
+<text x="330" y="142" class="t t-s" text-anchor="middle">2  transferencia de 4.800 USD</text>
+<line x1="554" y1="186" x2="786" y2="186" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f83-w)"/>
+<text x="670" y="178" class="t t-s" text-anchor="middle" style="fill:var(--warm)">3  el dinero llega a la cuenta del atacante</text>
+<text x="670" y="200" class="t t-xs t-m" text-anchor="middle">casi imposible de recuperar si pasan los días</text>
+<line x1="14" y1="230" x2="886" y2="230" class="vida"/>
+<text x="14" y="252" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">CAMINO 2 · CON LA REGLA DE LA CLÍNICA</text>
+<text x="110" y="280" class="t t-xs t-m" text-anchor="start">proveedor nuevo y monto fuera de lo habitual:</text>
+<text x="110" y="294" class="t t-xs t-m" text-anchor="start">se confirma por otro canal</text>
+<line x1="114" y1="332" x2="326" y2="332" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f83-g)"/>
+<text x="220" y="324" class="t t-s" text-anchor="middle" style="fill:var(--good)">2  llama a su número conocido: ¿pediste este pago?</text>
+<line x1="326" y1="372" x2="114" y2="372" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f83-g)"/>
+<text x="220" y="364" class="t t-s" text-anchor="middle" style="fill:var(--good)">3  «No, yo no pedí nada»</text>
+<rect x="20" y="396" width="180" height="56" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="110" y="418" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">4  no paga y avisa</text>
+<text x="110" y="436" class="t t-xs t-m" text-anchor="middle">guarda el correo como prueba</text>
+<text x="560" y="420" class="t t-xs t-m" text-anchor="start">Reglas: confirmar por otro canal, dos personas</text>
+<text x="560" y="432" class="t t-xs t-m" text-anchor="start">para pagar sobre un umbral, nadie salta el</text>
+<text x="560" y="444" class="t t-xs t-m" text-anchor="start">proceso «por urgencia».</text>
+</svg></div><figcaption><b>El fraude del jefe y cómo se corta.</b> El atacante investiga quién manda y quién paga; escribe a la contadora como si fuera el administrador, desde una dirección casi igual; pide un pago urgente de 4.800 USD a un proveedor nuevo y que no llame. Camino 1, sin verificación: la contadora paga y el dinero sale. Camino 2, con la regla de la clínica: ante un proveedor nuevo y un monto fuera de lo habitual, llama al número que ya conoce de Joaquín (no al del correo) y pide una segunda aprobación; él dice que no pidió nada y el pago se detiene.</figcaption></figure><div class="prose"><p>No es un riesgo teórico. El <b>IC3</b> (<i>Internet Crime Complaint Center</i>, centro de quejas de delitos en Internet) de la oficina federal de investigación de Estados Unidos (<i>Federal Bureau of Investigation</i>, FBI) informó pérdidas de 2.770 millones de dólares por compromiso de correo empresarial solo en 2024, entre las quejas que recibió. El IC3 es una oficina de Estados Unidos, pero el esquema es el mismo en todos los países.</p><p>La defensa es de procesos, no de tecnología, y cabe en cuatro reglas:</p><ol class="steps"><li><span><b>Todo pago nuevo o fuera de lo habitual se confirma por otro canal</b>: se llama al número que ya tenías guardado, nunca al que viene en el correo.</span></li><li><span><b>Dos personas para pagar</b> cualquier monto sobre un umbral, y también para cambiar una cuenta de un proveedor.</span></li><li><span><b>Nadie puede pedir saltarse el proceso</b> «por urgencia». Si lo pide, es la señal.</span></li><li><span><b>Una cultura donde preguntar no es ofender</b>: la contadora que llama a Joaquín para confirmar lo ha hecho bien aunque el pago fuera real.</span></li></ol></div></section>
+<section><h2>Voces y videos falsos hechos con IA</h2><div class="prose"><p>Hasta hace poco, la voz y la cara eran las pruebas de identidad más confiables: si oías a tu jefe, era tu jefe. Eso cambió. Los modelos de <b>inteligencia artificial</b> (<i>artificial intelligence</i>, IA) pueden clonar una voz con segundos de audio y generar un video de una persona diciendo lo que nunca dijo. A esa falsificación se le llama <b><i>deepfake</b></i> (<i>deep</i>, aprendizaje profundo, y <i>fake</i>, falso). Cómo funcionan esos modelos es tema de <a href="https://aaramirez.github.io/aplicaciones-con-ia/18-seguridad.html" target="_blank" rel="noopener">Aplicaciones con IA</a> y de <a href="https://aaramirez.github.io/ia-responsable/05-privacidad.html" target="_blank" rel="noopener">IA responsable</a>; aquí importa lo que cambia para ti.</p></div><div class="caso"><b>Un caso real</b><p>En 2024, la firma de ingeniería Arup confirmó que una empleada de su oficina de Hong Kong había sido engañada con una videollamada en la que aparecían, falsificados con IA, el director financiero y otros colegas. La policía de Hong Kong informó de que la empleada, que al principio sospechaba de un correo, hizo 15 transferencias por un total de 200 millones de dólares de Hong Kong, unos 25 millones de dólares de Estados Unidos. La empresa dijo que sus sistemas no fueron comprometidos: lo que se engañó fue a la persona.</p></div><div class="prose"><p>La lección no es «aprende a detectar la falsificación»: los videos y las voces buenos ya no tienen defectos visibles. La lección es <b>no usar la cara ni la voz como prueba</b>. Medidas que funcionan:</p><ul><li><b>Una palabra clave acordada</b> (en la familia, y en el equipo para pagos y accesos), que no se dice por escrito en ningún canal público.</li><li><b>Devolver la llamada</b> al número conocido de la persona, o escribirle por el canal habitual.</li><li><b>Pedir algo que solo esa persona sepa</b>, o una acción que solo ella pueda hacer.</li><li><b>Desconfiar de la urgencia</b>, que es la misma de antes: la tecnología cambió, la receta no.</li></ul></div></section>
+<section><h2>La regla de oro: verificar por otro canal</h2><div class="prose"><p>Todo lo anterior se resume en una acción: <b>antes de actuar ante una petición urgente de datos o dinero, verifica por otro canal</b>. Un canal distinto es uno que <b>tú inicias</b>, con datos que <b>ya tenías</b>, no los del mensaje.</p><ul><li>Si un SMS dice ser de la clínica, <b>no uses el enlace ni el teléfono del mensaje</b>: llama a la clínica con el número que está en su sitio (que escribes tú en el navegador) o en tu carnet.</li><li>Si un correo del «jefe» pide un pago, <b>llama al jefe</b> a su número, o ve a su oficina.</li><li>Si una llamada dice ser de tu banco, <b>cuelga y marca el número que está en tu tarjeta</b>. Mejor aún: espera un minuto, porque algunas líneas quedan abiertas unos segundos después de colgar.</li><li>Si un mensaje pide entrar a una cuenta, <b>escribe tú la dirección</b> en el navegador o abre la aplicación oficial, y no el enlace.</li></ul></div><figure class="fig fig-flujo" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:760px" role="img" aria-label="Verificar por otro canal. Llega una petición de datos o dinero. Se pregunta si es urgente o inesperada. Si lo es: parar, no usar el enlace ni el teléfono del mensaje, buscar el contacto real por un canal que tú inicias (el número guardado, la dirección escrita a mano, la aplicación oficial) y preguntar allí. Si confirman, se actúa; si no saben de qué se trata, no se paga ni se responde, se avisa y se borra el mensaje." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f84-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f84-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f84-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f84-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20" y="20" width="200" height="63" rx="6" class="caja"/>
+<text x="120" y="39" class="t t-s t-b" text-anchor="middle">Llega una petición de</text>
+<text x="120" y="53" class="t t-s t-b" text-anchor="middle">datos o de dinero</text>
+<text x="120" y="69" class="t t-xs t-m" text-anchor="middle">correo, SMS, WhatsApp o llamada</text>
+<line x1="222" y1="56" x2="262" y2="56" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f84-m)"/>
+<rect x="264" y="20" width="200" height="74" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="364" y="46" class="t t-s t-b" text-anchor="middle">¿Es urgente, inesperada o</text>
+<text x="364" y="60" class="t t-s t-b" text-anchor="middle">pide algo fuera de lo</text>
+<text x="364" y="74" class="t t-s t-b" text-anchor="middle">normal?</text>
+<text x="364" y="114" class="t t-xs t-m" text-anchor="middle">no: respondes con normalidad</text>
+<line x1="466" y1="56" x2="506" y2="56" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f84-w)"/>
+<text x="486" y="46" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">sí</text>
+<rect x="508" y="20" width="372" height="63" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="694" y="39" class="t t-s t-b" text-anchor="middle">1 PARA. No uses el enlace ni el teléfono del</text>
+<text x="694" y="53" class="t t-s t-b" text-anchor="middle">mensaje</text>
+<text x="694" y="69" class="t t-xs t-m" text-anchor="middle">lo que trae el mensaje puede estar hecho por el atacante</text>
+<line x1="694" y1="94" x2="694" y2="134" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f84-m)"/>
+<rect x="508" y="136" width="372" height="74" rx="6" class="caja"/>
+<text x="694" y="155" class="t t-s t-b" text-anchor="middle">2 Busca el contacto real tú, por otro canal</text>
+<text x="694" y="171" class="t t-xs t-m" text-anchor="middle">el número que ya tenías, la dirección escrita a mano en el</text>
+<text x="694" y="184" class="t t-xs t-m" text-anchor="middle">navegador, la aplicación oficial, en persona</text>
+<line x1="694" y1="212" x2="694" y2="252" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f84-m)"/>
+<rect x="508" y="254" width="372" height="49" rx="6" class="caja"/>
+<text x="694" y="273" class="t t-s t-b" text-anchor="middle">3 Pregunta por ese canal: «¿pediste esto?»</text>
+<text x="694" y="289" class="t t-xs t-m" text-anchor="middle">si es un pago: confirma monto, cuenta y quién lo pidió</text>
+<line x1="600" y1="320" x2="300" y2="360" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f84-g)"/>
+<line x1="790" y1="320" x2="790" y2="360" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f84-w)"/>
+<rect x="20" y="362" width="420" height="66" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="230" y="386" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Confirman</text>
+<text x="230" y="404" class="t t-s" text-anchor="middle">Actúas, ya con la certeza de que es real.</text>
+<rect x="460" y="362" width="420" height="66" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="670" y="386" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">No saben de qué hablas</text>
+<text x="670" y="404" class="t t-s" text-anchor="middle">No pagues, no respondas, avisa y borra el mensaje.</text>
+</svg></div><figcaption><b>Verificar por otro canal.</b> Llega una petición que pide datos o dinero. Si pide algo urgente, parar. Preguntar: ¿la pedí yo y la esperaba? Si no, no hacer nada con lo que trae el mensaje (ni enlace ni teléfono). Buscar el contacto real por un canal que tú inicias: el número guardado, la dirección escrita a mano, la aplicación oficial. Preguntar allí. Si confirman, actuar; si no, no pagar, no responder, avisar a quien corresponda y borrar el mensaje.</figcaption></figure><div class="prose"><p>Hay una consecuencia que también es de diseño: <b>una organización debe facilitar verificar</b>. Si la clínica pide siempre por el mismo canal los pagos, y tiene una lista de números de contacto conocida, verificar toma un minuto. Si no la tiene, verificar parece estorbar y se omite.</p></div></section>
+<section><h2>Si ya caíste: qué cambiar, a quién avisar y en qué orden</h2><div class="prose"><p>Todos pueden caer, también quien enseña esto. Lo que cambia el resultado es <b>la rapidez y el orden</b> de lo que se hace después, y que la persona avise sin miedo a que la castiguen: un aviso a los diez minutos puede salvar un pago; uno a los tres días casi nunca.</p></div><figure class="fig fig-flujo" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:760px" role="img" aria-label="Si ya caíste, en este orden. Uno: parar, dejar de interactuar y desconectar el equipo si instalaste algo. Dos: si hubo dinero, llamar de inmediato al banco. Tres: cambiar contraseñas desde otro equipo limpio, empezando por el correo, y cerrar sesiones. Cuatro: revisar el segundo factor y las reglas de reenvío del correo. Cinco: avisar en la organización, con captura y hora. Seis: denunciar y vigilar durante semanas." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f85-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f85-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f85-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f85-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20" y="20" width="276" height="144" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="44" cy="46" r="13" style="fill:var(--warm);stroke:none"/>
+<text x="44" y="50" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="66" y="51" class="t t-s t-b" text-anchor="start">Para</text>
+<text x="282" y="82" class="t t-xs t-b" text-anchor="end" style="fill:var(--warm)">Ya</text>
+<text x="34" y="104" class="t t-s" text-anchor="start">No respondas ni hagas más clics. Si</text>
+<text x="34" y="120" class="t t-s" text-anchor="start">abriste un archivo, desconecta el</text>
+<text x="34" y="136" class="t t-s" text-anchor="start">equipo de la red.</text>
+<line x1="298" y1="92" x2="310" y2="92" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f85-m)"/>
+<rect x="312" y="20" width="276" height="144" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="336" cy="46" r="13" style="fill:var(--warm);stroke:none"/>
+<text x="336" y="50" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="358" y="51" class="t t-s t-b" text-anchor="start">Llama al banco</text>
+<text x="574" y="82" class="t t-xs t-b" text-anchor="end" style="fill:var(--warm)">Primeros minutos</text>
+<text x="326" y="104" class="t t-s" text-anchor="start">Si hubo dinero, antes que a nadie: se</text>
+<text x="326" y="120" class="t t-s" text-anchor="start">puede pedir frenar o recuperar la</text>
+<text x="326" y="136" class="t t-s" text-anchor="start">transferencia.</text>
+<line x1="590" y1="92" x2="602" y2="92" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f85-m)"/>
+<rect x="604" y="20" width="276" height="144" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="628" cy="46" r="13" style="fill:var(--accent);stroke:none"/>
+<text x="628" y="50" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="650" y="51" class="t t-s t-b" text-anchor="start">Cambia contraseñas</text>
+<text x="866" y="82" class="t t-xs t-b" text-anchor="end" style="fill:var(--accent)">Hoy</text>
+<text x="618" y="104" class="t t-s" text-anchor="start">Desde otro equipo limpio. Primero el</text>
+<text x="618" y="120" class="t t-s" text-anchor="start">correo; cierra todas las sesiones.</text>
+<rect x="20" y="180" width="276" height="144" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="44" cy="206" r="13" style="fill:var(--accent);stroke:none"/>
+<text x="44" y="210" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="66" y="211" class="t t-s t-b" text-anchor="start">Revisa segundo factor y reglas</text>
+<text x="282" y="242" class="t t-xs t-b" text-anchor="end" style="fill:var(--accent)">Hoy</text>
+<text x="34" y="264" class="t t-s" text-anchor="start">Quita métodos que no pusiste y las</text>
+<text x="34" y="280" class="t t-s" text-anchor="start">reglas de reenvío del correo.</text>
+<line x1="298" y1="252" x2="310" y2="252" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f85-m)"/>
+<rect x="312" y="180" width="276" height="144" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="336" cy="206" r="13" style="fill:var(--good);stroke:none"/>
+<text x="336" y="210" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">5</text>
+<text x="358" y="211" class="t t-s t-b" text-anchor="start">Avisa en la organización</text>
+<text x="574" y="242" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">Hoy</text>
+<text x="326" y="264" class="t t-s" text-anchor="start">Técnico, administrador o delegado de</text>
+<text x="326" y="280" class="t t-s" text-anchor="start">datos, con captura y hora. Sin culpa.</text>
+<line x1="590" y1="252" x2="602" y2="252" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f85-m)"/>
+<rect x="604" y="180" width="276" height="144" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="628" cy="206" r="13" style="fill:var(--good);stroke:none"/>
+<text x="628" y="210" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">6</text>
+<text x="650" y="211" class="t t-s t-b" text-anchor="start">Denuncia y vigila</text>
+<text x="866" y="242" class="t t-xs t-b" text-anchor="end" style="fill:var(--good)">Semanas</text>
+<text x="618" y="264" class="t t-s" text-anchor="start">Autoridad de tu país. Vigila</text>
+<text x="618" y="280" class="t t-s" text-anchor="start">movimientos y cuentas.</text>
+<text x="450" y="348" class="t t-xs t-m" text-anchor="middle">Cada hora cuenta, y quien avisa pronto no es el culpable: es la mejor defensa.</text>
+</svg></div><figcaption><b>Si ya caíste, en este orden.</b> Primero, parar: dejar de interactuar y desconectar el equipo si instalaste algo. Segundo, avisar al banco o a quien pueda frenar el dinero, el primer minuto cuenta. Tercero, cambiar contraseñas desde otro equipo limpio, empezando por el correo, y cerrar las demás sesiones. Cuarto, activar o revisar el segundo factor y las reglas del correo, por si el atacante dejó un reenvío. Quinto, avisar en la organización a quien corresponda, con captura del mensaje y la hora. Sexto, denunciar, y vigilar movimientos y cuentas en las semanas siguientes.</figcaption></figure><div class="prose"><ol class="steps"><li><span><b>Para.</b> No respondas ni hagas más clics. Si abriste un archivo o instalaste un programa, desconecta el equipo de la red (wifi o cable) y apágalo si no sabes qué hacer.</span></li><li><span><b>Si hubo dinero, llama de inmediato al banco</b>, antes que a nadie más: en las primeras horas todavía se puede pedir que frenen o recuperen la transferencia. Cada hora baja la posibilidad.</span></li><li><span><b>Cambia contraseñas desde otro dispositivo limpio</b>, primero la del <b>correo</b> (con él se reinician todas las demás) y la de cualquier cuenta donde hayas escrito datos en el sitio falso, y cambia también las otras cuentas donde usabas la misma contraseña (por eso el <a href="06-contrasenas.html">capítulo 6</a> insiste en contraseñas únicas). Cierra todas las sesiones abiertas.</span></li><li><span><b>Revisa el segundo factor y el correo</b>: que no haya métodos nuevos que no pusiste, ni <b>reglas de reenvío</b> que manden copia de tu correo a otra dirección (un truco clásico para espiar después).</span></li><li><span><b>Avisa a la organización</b>: al técnico de sistemas, al administrador o al delegado de protección de datos, con una captura del mensaje, la hora y qué hiciste. Si el engaño tocó datos de personas (pacientes, empleados), puede ser una <b>brecha de datos</b> con plazos legales: es el tema del <a href="14-brechas-de-datos.html">capítulo 14</a>.</span></li><li><span><b>Denuncia y vigila</b>: a la autoridad de tu país (en Estados Unidos, el IC3; en otros países, la policía de delitos informáticos o el equipo nacional de respuesta a incidentes) y mantén vigilados tus movimientos y tus cuentas las semanas siguientes.</span></li></ol><p>Y la parte de la cultura: <b>quien avisa rápido no es el culpable, es la mejor defensa</b>. En la clínica se avisa sin castigo, porque si el miedo a la sanción hace que las personas escondan el error, el atacante tiene días de ventaja. La respuesta técnica a incidentes en el lado de la empresa está en <a href="https://aaramirez.github.io/seguridad-informatica/12-deteccion-y-respuesta.html" target="_blank" rel="noopener">Seguridad informática</a>, y las defensas técnicas contra el <i>phishing</i> en tiempo real, en <a href="https://aaramirez.github.io/seguridad-informatica/08-autenticacion-y-sesiones.html" target="_blank" rel="noopener">su capítulo 8</a>.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Ante una petición urgente de datos o dinero, verifica por otro canal antes de actuar.</b></p><ul><li>El engaño ataca a la persona con tres palancas: urgencia, autoridad y miedo. Si el mensaje te aprieta, es la señal.</li><li>El remitente se mira por la dirección, el enlace por su dominio de verdad y la petición por lo que pide: contraseñas, códigos y pagos no se piden por mensaje.</li><li>Que alguien conozca datos tuyos no prueba que sea quien dice. La voz y la cara tampoco: usa una palabra clave y devuelve la llamada.</li><li>Si caíste: para, llama al banco, cambia el correo, avisa rápido y sin culpa.</li></ul></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las tres palancas del engaño y por qué la urgencia es la más reveladora?</summary><p>Urgencia, autoridad y miedo. La urgencia es la más reveladora porque el atacante necesita que no verifiques: si el mensaje aprieta, es que no aguantaría una verificación.</p></details><details><summary>Un correo muestra el nombre «Clínica Ejemplo» pero la dirección es <code>citas@clinica-ejemplo.example</code>. ¿Qué mirarías y qué concluyes?</summary><p>La dirección, no el nombre: el nombre lo escribe quien envía. La dirección no termina en <code>clinica.ejemplo.com</code>, así que no viene de ella.</p></details><details><summary>¿De quién es <code>portal.clinica.ejemplo.com.citas-pago.example</code>?</summary><p>De quien sea dueño de <code>citas-pago.example</code>: el dominio son las dos últimas partes (a veces tres, como en <code>empresa.com.co</code>) antes de la primera barra. Lo anterior son subdominios que el dueño crea a su gusto.</p></details><details><summary>El enlace de un SMS lleva a un sitio con candado en el navegador. ¿Quiere decir que es de fiar?</summary><p>No. El candado solo dice que la conexión va cifrada con ese sitio, no que el sitio sea honesto. Casi todos los sitios de engaño también lo tienen.</p></details><details><summary>Un correo «del administrador» pide a la contadora un pago urgente de 4.800 USD a un proveedor nuevo y que no lo llame. ¿Cuál es el paso que lo detiene?</summary><p>Llamar al administrador a su número conocido (no al del correo) y exigir una segunda aprobación, porque es un proveedor nuevo y el pedido evita justamente la verificación.</p></details><details><summary>¿Qué sirve contra una videollamada falsificada con IA, si ya no se puede detectar a ojo?</summary><p>No usar la cara ni la voz como prueba: una palabra clave acordada, devolver la llamada al número conocido y pedir algo que solo esa persona pueda hacer.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son SPF, DKIM y DMARC, y cómo ayudan a un servidor de correo a saber si un mensaje viene de quien dice?<small>Pista: busca «SPF DKIM DMARC explicado».</small></li><li>¿Cómo se falsifica el número que aparece en la pantalla en una llamada y qué hacen los operadores para frenarlo?<small>Pista: busca «caller ID spoofing STIR SHAKEN».</small></li><li>¿Cómo se falsifica el número que aparece en la pantalla durante una llamada (<i>caller ID spoofing</i>) y qué hacen los operadores para evitarlo?<small>Pista: busca «STIR SHAKEN caller ID».</small></li><li>¿Cómo se clona una voz con IA con tan poco audio y qué se está haciendo para marcar el contenido sintético?<small>Pista: busca «voice cloning deepfake detección C2PA».</small></li><li>¿Qué es la «recuperación de fondos» (<i>recall</i>) de una transferencia bancaria y por qué las primeras horas importan?<small>Pista: busca «business email compromise recall wire transfer».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf" target="_blank" rel="noopener">FBI IC3, informe anual de 2024 <small>las cifras de pérdidas por tipo de delito, en inglés</small></a><a class="vid" href="https://www.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk" target="_blank" rel="noopener">Arup y la videollamada falsificada con IA (CNN, 2024) <small>cómo se descubrió el engaño y qué dijo la empresa, en inglés</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc2606" target="_blank" rel="noopener">RFC 2606: nombres de dominio reservados para ejemplos <small>por qué <code>.example</code> es seguro para los ejemplos, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/seguridad-informatica/08-autenticacion-y-sesiones.html" target="_blank" rel="noopener">Seguridad informática, capítulo 8 <small>el <i>phishing</i> en tiempo real y por qué una llave de acceso lo resiste</small></a><a class="vid" href="https://aaramirez.github.io/seguridad-informatica/12-deteccion-y-respuesta.html" target="_blank" rel="noopener">Seguridad informática, capítulo 12 <small>la respuesta técnica a un incidente</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="08-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const L=[
+{t:'portal.clinica.ejemplo.com/citas',esq:'https://',usu:'',sub:'portal.clinica.',dom:'ejemplo.com',ruta:'/citas',real:true,truco:'Sin truco: el nombre termina en clinica.ejemplo.com, el de la clínica.'},
+{t:'Ver mi cita',esq:'https://',usu:'',sub:'portal.clinica.ejemplo.com.',dom:'citas-pago.example',ruta:'/ver',real:false,truco:'Subdominio disfrazado: el nombre del sitio verdadero va al principio y el dominio real al final. Es de quien sea dueño de citas-pago.example.'},
+{t:'portal.clinica.ejemplo.com',esq:'https://',usu:'',sub:'',dom:'portal-clinica-ejemplo.example',ruta:'/',real:false,truco:'Guiones en lugar de puntos: portal-clinica-ejemplo.example es un solo dominio, de un tercero, que se parece al verdadero.'},
+{t:'Entrar al portal',esq:'https://',usu:'portal.clinica.ejemplo.com@',sub:'',dom:'acceso-seguro.example',ruta:'/login',real:false,truco:'La arroba: lo que va antes de «@» es un nombre de usuario, no el sitio. El sitio de verdad es lo que viene después.'},
+{t:'Descargar resultados',esq:'https://',usu:'',sub:'portal.clinica.',dom:'ejernplo.com',ruta:'/resultados',real:false,truco:'Letras parecidas: «rn» junto se ve como «m». ejernplo.com no es ejemplo.com.'},
+{t:'Políticas de la clínica',esq:'https://',usu:'',sub:'clinica.',dom:'ejemplo.com',ruta:'/aviso-de-privacidad',real:true,truco:'Sin truco: el nombre termina en clinica.ejemplo.com.'},
+{t:'Confirmar con otro alfabeto',esq:'https://',usu:'',sub:'portal.clinica.',dom:'xn--ejemlo-erf.com',ruta:'/',real:false,mostrar:'portal.clinica.ejemрlo.com',truco:'Homógrafo: la «р» de «ejemрlo» es una letra cirílica que se ve igual que la «p». El navegador la muestra en el formato xn--, que delata que no es ejemplo.com.'},
+{t:'Paga tu multa hoy',esq:'https://',usu:'',sub:'',dom:'clinica-ejemplo-pagos.example',ruta:'/p/8fK3',real:false,truco:'Tiene candado (https) y aun así es de un tercero: el candado solo dice que la conexión va cifrada, no quién es el sitio.'}
+];
+let sel=-1,resp=[];
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function url(i){const l=L[i];return l.esq+l.usu+l.sub+l.dom+l.ruta;}
+function lista(){
+  const ul=$('#pd8l2-lis');ul.textContent='';
+  L.forEach((l,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';
+    b.textContent=l.t;b.className=(i===sel?'sel ':'')+(resp[i]===undefined?'':resp[i]===L[i].real?'ok':'mal');
+    const mira=()=>{$('#pd8l2-barra').textContent=(l.mostrar?l.esq+l.mostrar+l.ruta+'  →  ':'')+url(i);};
+    b.addEventListener('mouseenter',mira);b.addEventListener('focus',mira);
+    b.addEventListener('click',()=>{sel=i;mira();lista();dibuja();});
+    li.appendChild(b);ul.appendChild(li);});
+}
+function dibuja(){
+  const svg=$('#pd8l2-svg');svg.textContent='';
+  const si=$('#pd8l2-si'),no=$('#pd8l2-no');
+  const out=$('#pd8l2-out');out.textContent='';const sp=document.createElement('span');
+  const n=resp.filter(x=>x!==undefined).length;
+  const bien=resp.filter((x,i)=>x!==undefined&&x===L[i].real).length;
+  $('#pd8l2-puntos').textContent=n?('Decididos: '+n+' de '+L.length+' · Aciertos: '+bien):'';
+  if(sel<0){si.disabled=no.disabled=true;sp.textContent='Elige un enlace de la lista.';out.appendChild(sp);return;}
+  const l=L[sel];const rev=resp[sel]!==undefined;
+  si.disabled=no.disabled=rev;
+  if(!rev){
+    svg.appendChild(el('text',{x:10,y:40,fill:'var(--muted)','font-size':13},'Antes del desglose, decide: ¿es del sitio de la clínica?'));
+    svg.appendChild(el('text',{x:10,y:70,fill:'var(--ink)','font-size':13,'font-weight':700,'font-family':'var(--f-mono)'},(l.mostrar?l.esq+l.mostrar+l.ruta:url(sel))));
+    sp.textContent='Mira la barra de estado y decide.';out.appendChild(sp);return;
+  }
+  const trozos=[[l.esq,'esquema','n'],[l.usu,'usuario (no es el sitio)','n'],[l.sub,'subdominios','s'],[l.dom,'EL DOMINIO','d'],[l.ruta,'ruta','n']].filter(t=>t[0]);
+  const cw=8.1;let total=trozos.reduce((a,t)=>a+t[0].length*cw+10,0);
+  const esc=Math.min(1,420/total);let x=20;
+  trozos.forEach(t=>{
+    const w=(t[0].length*cw+10)*esc;
+    const dom=t[2]==='d';
+    svg.appendChild(el('rect',{x:x,y:30,width:w-2,height:34,rx:5,fill:dom?(l.real?'var(--good-soft)':'var(--warm-soft)'):'var(--card)',stroke:dom?(l.real?'var(--good)':'var(--warm)'):'var(--line)','stroke-width':dom?2:1.2,'stroke-dasharray':t[2]==='s'?'4 3':'0'}));
+    svg.appendChild(el('text',{x:x+(w-2)/2,y:52,'text-anchor':'middle',fill:'var(--ink)','font-size':Math.max(9,12*esc),'font-family':'var(--f-mono)','font-weight':dom?700:500},t[0]));
+    svg.appendChild(el('text',{x:x+(w-2)/2,y:82,'text-anchor':'middle',fill:dom?(l.real?'var(--good)':'var(--warm)'):'var(--muted)','font-size':10.5,'font-weight':dom?700:500},t[1]));
+    x+=w;
+  });
+  svg.appendChild(el('text',{x:20,y:118,fill:l.real?'var(--good)':'var(--warm)','font-size':13,'font-weight':700},l.real?'Es del sitio de la clínica':'NO es del sitio de la clínica'));
+  const words=l.truco.split(' ');let cur='',y=140;
+  words.forEach(w=>{if((cur+' '+w).length>56){svg.appendChild(el('text',{x:20,y:y,fill:'var(--ink)','font-size':11.5},cur));y+=16;cur=w;}else cur=(cur?cur+' ':'')+w;});
+  svg.appendChild(el('text',{x:20,y:y,fill:'var(--ink)','font-size':11.5},cur));
+  sp.textContent=(resp[sel]===l.real?'Acertaste. ':'No era eso. ')+l.truco;
+  out.appendChild(sp);
+}
+function decide(v){if(sel<0||resp[sel]!==undefined)return;resp[sel]=v;lista();dibuja();}
+$('#pd8l2-si').addEventListener('click',()=>decide(true));
+$('#pd8l2-no').addEventListener('click',()=>decide(false));
+lista();dibuja();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="08-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const SEN={dominio:'La dirección o el enlace son de un dominio que no es el de la clínica',urgencia:'Mete prisa: «hoy», «ya», «en minutos»',amenaza:'Amenaza con una consecuencia (bloqueo, cargo, pérdida de acceso)',dinero:'Pide dinero o un pago por una vía inusual',codigo:'Pide un código, una clave o iniciar sesión por un enlace',canal:'Llega por un canal o desde un número que no es el habitual',secreto:'Pide no comentarlo ni verificarlo'};
+const M=[
+{c:'Correo',meta:[['De','Clínica Ejemplo, citas <citas@clinica.ejemplo.com>'],['Para','tú'],['Asunto','Recordatorio de tu cita']],t:'Hola. Te recordamos tu cita del martes 15-12-2026 a las 10:30, Consultorio 2 (Consulta general).\n\nSi no puedes asistir, avísanos con 24 horas de anticipación respondiendo este correo o llamando a la clínica.\n\nGracias.',real:true,
+ bien:['La dirección es de la clínica (termina en clinica.ejemplo.com)','No pide datos, pagos ni claves, y no trae enlaces','Los datos coinciden con tu agenda'],ex:'Un recordatorio normal: informa, no pide nada raro y no mete prisa.'},
+{c:'SMS',meta:[['De','Clínica Ejemplo (número corto)']],t:'Clínica Ejemplo: registramos tu inasistencia a la cita del [fecha de tu última cita]. Paga la multa de 12,50 USD hoy o se bloqueará tu historia clínica: https://clinica-ejemplo-pagos.example/p/8fK3',real:false,
+ s:['dominio','urgencia','amenaza','dinero'],ex:'La clínica no cobra multas por enlace ni bloquea historias clínicas. Que el mensaje traiga tu cita exacta no prueba nada: esos datos pueden haberse filtrado.'},
+{c:'Correo',meta:[['De','Joaquín Ferrer <joaquin.ferrer@clinica-ejemplo.example>'],['Para','la contadora'],['Asunto','Pago urgente']],t:'Estoy en una reunión y no puedo llamar. Necesito que pagues hoy 4.800 USD a un proveedor nuevo; te dejo la cuenta abajo.\n\nEs confidencial, no lo comentes con nadie. Avísame cuando esté hecho.',real:false,
+ s:['dominio','urgencia','dinero','secreto'],ex:'Es el fraude del jefe: dirección casi igual a la de la clínica, un pago urgente a un proveedor nuevo y la orden de no verificar. Se confirma llamando al número conocido de Joaquín.'},
+{c:'Correo',meta:[['De','Soporte del portal <soporte@portal-clinica-ejemplo.example>'],['Para','tú'],['Asunto','Tu contraseña vence hoy']],t:'Tu contraseña del portal de pacientes vence hoy a las 18:00. Para no perder el acceso, inicia sesión y confírmala aquí:\n\nhttps://portal.clinica.ejemplo.com.citas-pago.example/ingresar',real:false,
+ s:['dominio','urgencia','amenaza','codigo'],ex:'El enlace parece del portal, pero su dominio real es citas-pago.example. Además, una buena práctica ya no hace vencer las contraseñas por calendario.'},
+{c:'Correo',meta:[['De','Facturación <facturacion@clinica.ejemplo.com>'],['Para','tú'],['Asunto','Tu factura de diciembre']],t:'Tu factura del 03-12-2026 ya está disponible en el portal de pacientes. Para verla, entra tú al portal escribiendo portal.clinica.ejemplo.com en tu navegador.\n\nEste correo no incluye enlaces ni archivos adjuntos, y no te pediremos tu contraseña por ningún medio.',real:true,
+ bien:['Dominio de la clínica','Te manda a escribir tú la dirección, no a hacer clic','Dice que no pide contraseñas y no trae enlaces ni adjuntos'],ex:'Es un aviso que, incluso así, no te pide nada que tengas que hacer por el mensaje.'},
+{c:'WhatsApp',meta:[['De','Número no guardado en tus contactos'],['Para','la recepcionista']],t:'Hola, soy la doctora del Consultorio 2. Cambié de número, guarda este.\n\n¿Me ayudas con una transferencia urgente? Es solo por hoy y te la devuelvo mañana.',real:false,
+ s:['canal','urgencia','dinero'],ex:'Un número nuevo que dice ser alguien conocido y pide dinero con prisa. Se verifica llamando al número que ya tenías de la doctora.'},
+{c:'Correo',meta:[['De','Contabilidad <contabilidad@estudio-contable.ejemplo.com>'],['Para','Joaquín Ferrer'],['Asunto','Acuse de la planilla de noviembre']],t:'Recibimos la planilla nomina-2026-11.xlsx. La abrimos con la clave que nos enviaste por SMS, como siempre.\n\nNo hace falta que respondas.',real:true,
+ bien:['Dominio del estudio contable, el mismo de siempre','Sigue el proceso habitual (la clave por otro canal)','No pide nada'],ex:'Confirma lo que ya hicieron las dos partes, por el canal de siempre.'},
+{c:'SMS',meta:[['De','Clínica Ejemplo (número corto)']],t:'Clínica Ejemplo: recordatorio de tu cita de mañana, 10:30, Consultorio 2. Para cambiarla, llama a la clínica. No te pediremos datos por este medio.',real:true,
+ bien:['Sin enlaces y sin pedir datos','La cita existe en tu agenda','Te manda a llamar tú a la clínica'],ex:'Un recordatorio por SMS: es el uso normal de ese canal.'},
+{c:'Llamada',meta:[['De','Número que dice ser el del banco'],['Para','la contadora']],t:'«Buenas tardes, le habla el área de seguridad de su banco. Detectamos un cargo sospechoso de 900 USD en la cuenta de la clínica. Para cancelarlo necesito que me lea el código de seis dígitos que acaba de recibir por SMS. Es urgente: el cargo se procesa en minutos.»',real:false,
+ s:['codigo','urgencia','canal','amenaza'],ex:'Ningún banco pide por teléfono un código de un solo uso. Ese código es la llave de la cuenta. Se cuelga y se llama al número de la tarjeta.'},
+{c:'Correo',meta:[['De','Técnico de sistemas <tecnico@soporte-ti.ejemplo.com>'],['Para','todo el personal'],['Asunto','Mantenimiento del portal']],t:'Mañana a las 18:00 el portal estará fuera de servicio unos 20 minutos por mantenimiento.\n\nNo necesitas hacer nada ni abrir ningún enlace.',real:true,
+ bien:['Dominio del técnico, el de siempre','Avisa con anticipación y sin prisa','No pide nada ni trae enlaces'],ex:'Informa y no pide nada: no hay nada que verificar con urgencia.'}
+];
+let k,res,hecho;
+function ini(){k=0;res=[];hecho=false;pinta();}
+function pinta(){
+  const pun=$('#pd8l1-pun');pun.textContent='';
+  M.forEach((m,i)=>{const e=document.createElement('i');e.textContent=i+1;
+    if(i<res.length)e.className=res[i].ok?'ok':'mal';else if(i===k)e.className='act';pun.appendChild(e);});
+  const fin=k>=M.length;
+  $('#pd8l1-resumen').hidden=!fin;
+  ['#pd8l1-r','#pd8l1-f'].forEach(s=>$(s).hidden=fin||hecho);
+  $('#pd8l1-sig').hidden=fin||!hecho;
+  const fb=$('#pd8l1-fb');
+  if(fin){
+    $('#pd8l1-can').textContent='Fin';$('#pd8l1-meta').textContent='';
+    $('#pd8l1-cuerpo').textContent='Terminaste los diez mensajes.';fb.hidden=true;resumen();return;}
+  const m=M[k];
+  $('#pd8l1-can').textContent='Mensaje '+(k+1)+' de '+M.length+' · '+m.c;
+  const meta=$('#pd8l1-meta');meta.textContent='';
+  m.meta.forEach(p=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=p[0]+': ';d.appendChild(b);d.appendChild(document.createTextNode(p[1]));meta.appendChild(d);});
+  $('#pd8l1-cuerpo').textContent=m.t;
+  const out=$('#pd8l1-out');out.textContent='';const sp=document.createElement('span');
+  if(hecho){
+    const r=res[k];fb.hidden=false;fb.className='pd8l1-fb '+(r.ok?'ok':'mal');fb.textContent='';
+    const b=document.createElement('b');b.textContent=(r.ok?'Acertaste. ':'No era eso. ')+'Este mensaje es '+(m.real?'REAL':'FALSO')+'.';fb.appendChild(b);
+    const p=document.createElement('div');p.textContent=m.ex;fb.appendChild(p);
+    const ul=document.createElement('ul');(m.real?m.bien:m.s.map(x=>SEN[x])).forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});fb.appendChild(ul);
+    sp.textContent=r.ok?'Bien. Pulsa «Siguiente».':(m.real?'Era real: desconfiar de todo también cuesta. Mira por qué se sostiene.':'Era falso: mira las señales que se te pasaron.');
+  }else{fb.hidden=true;sp.textContent='Decide si es real o falso. Mira primero la dirección, la petición y la prisa.';}
+  out.appendChild(sp);
+}
+function resumen(){
+  const ul=$('#pd8l1-sum');ul.textContent='';
+  const ok=res.filter(r=>r.ok).length;
+  const falsos=M.filter(m=>!m.real),perdidos=res.map((r,i)=>(!r.ok&&!M[i].real)?i:-1).filter(i=>i>=0);
+  const alarmas=res.map((r,i)=>(!r.ok&&M[i].real)?i:-1).filter(i=>i>=0);
+  const li=t=>{const e=document.createElement('li');e.textContent=t;ul.appendChild(e);};
+  li('Acertaste '+ok+' de '+M.length+'.');
+  li('Falsos que diste por reales: '+perdidos.length+' de '+falsos.length+'. Son los peligrosos: dejarían pasar el engaño.');
+  li('Reales que diste por falsos: '+alarmas.length+' de '+(M.length-falsos.length)+'. Son menos graves, pero desconfiar de todo cuesta tiempo y confianza.');
+  const cuenta={};perdidos.forEach(i=>M[i].s.forEach(s=>cuenta[s]=(cuenta[s]||0)+1));
+  const ks=Object.keys(cuenta).sort((a,b)=>cuenta[b]-cuenta[a]);
+  if(ks.length){li('Señales que se te pasaron, de más a menos:');ks.forEach(s=>li('  · '+SEN[s]+' ('+cuenta[s]+')'));}
+  else li('No se te pasó ningún falso.');
+  const out=$('#pd8l1-out');out.textContent='';const sp=document.createElement('span');
+  sp.textContent='Acertaste '+ok+' de '+M.length+'. '+(perdidos.length?'Lo que más se repite en los falsos es la combinación de prisa y una petición de dinero o de un código: ante eso, verifica por otro canal.':'Los falsos tienen en común la prisa y la petición de dinero o de un código: ante eso, verifica siempre por otro canal.');
+  out.appendChild(sp);
+}
+function responde(dice){
+  if(hecho||k>=M.length)return;
+  res[k]={ok:dice===M[k].real};hecho=true;pinta();
+}
+$('#pd8l1-r').addEventListener('click',()=>responde(true));
+$('#pd8l1-f').addEventListener('click',()=>responde(false));
+$('#pd8l1-sig').addEventListener('click',()=>{k++;hecho=false;pinta();});
+$('#pd8l1-rs').addEventListener('click',ini);
+ini();
+})();
+</script>
+</body>
+</html>

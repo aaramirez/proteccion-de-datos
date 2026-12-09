@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anonimizar de verdad · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="anonimizar-de-verdad">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 14</span><h1>Anonimizar de verdad: seudónimos, k-anonimato y privacidad diferencial</h1><p class="lede">La clínica quiere compartir con una universidad una tabla de sus pacientes para estudiar enfermedades por edad y por barrio. Le quita los nombres y la llama «anónima». Este capítulo, el más técnico del curso, muestra por qué eso no basta: cruzas esa tabla con un padrón público y 14 de 20 pacientes recuperan su nombre. Luego aprendes las técnicas que sí protegen: generalizar hasta que cada persona se confunda con al menos otras cuatro (k-anonimato), ver dónde falla esa idea (l-diversidad) y agregar ruido medido para que ninguna persona cambie el resultado (privacidad diferencial, con el parámetro ε). Cada idea va primero con un dibujo y un ejemplo, y después con su fórmula corta.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Seudonimizar no es anonimizar: el dato sigue siendo personal</h2><div class="prose"><p>Compartir datos tiene mucho valor: una universidad puede descubrir que cierta enfermedad se concentra en un barrio, o un ministerio puede planear dónde abrir un consultorio. Pero los datos de salud de una persona no se regalan. La salida que casi todo el mundo imagina es «le quito el nombre y listo». Este capítulo explica por qué esa salida no funciona, y qué hay que hacer en cambio.</p><p>Conviene empezar por separar dos palabras que se confunden. <b>Seudonimizar</b> (<i>pseudonymise</i>) es reemplazar lo que identifica directamente (el nombre, la cédula) por un código: donde decía «Rosalba Quintero» ahora dice <code>P-0042</code>. Quien guarda la tabla de equivalencias entre códigos y nombres puede volver atrás. <b>Anonimizar</b> (<i>anonymise</i>) es lograr que <b>nadie</b> pueda volver a la persona, ni con esa tabla ni cruzando los datos con otras fuentes. La primera es una medida de seguridad útil; la segunda es un estado casi imposible de alcanzar a medias.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un baile de máscaras. Si todos llevan antifaz, nadie sabe quién es quién... hasta que alguien se fija en la estatura, en el traje, en cómo camina, en con quién llegó. El antifaz oculta el nombre, no a la persona. Los datos seudonimizados son el baile de máscaras: el código tapa el nombre, pero la edad, el barrio y el sexo siguen señalando a alguien.</p></div><div class="prose"><p>La ley hace la misma distinción. El RGPD (Reglamento General de Protección de Datos, del capítulo 11) define la seudonimización en el artículo 4, apartado 5, y aclara en el Considerando 26 que los datos seudonimizados <b>siguen siendo datos personales</b>: se les aplican todas las reglas del curso. Solo los datos anónimos, aquellos de los que ya no es posible identificar a nadie con medios razonablemente probables, quedan fuera. Pero «razonablemente probables» incluye cruzar con otras fuentes que existan hoy y que puedan existir mañana.</p><p>Hay una trampa parecida con los <b>hashes</b> del capítulo 3. Reemplazar la cédula por su huella SHA-256 parece anónimo, porque la huella no se puede invertir. Pero una cédula de 10 dígitos admite como mucho diez mil millones de valores: un atacante calcula la huella de todos y compara, y con un hash rápido una tarjeta gráfica lo hace en segundos (las velocidades del capítulo 6). Una huella de un dato con pocas posibilidades es un seudónimo débil, no un anonimato.</p><p>Para pensar con orden conviene clasificar las columnas de una tabla en tres grupos:</p><ul><li><b>Identificadores directos</b>: apuntan a una persona por sí solos (nombre, cédula, correo, teléfono). Se quitan o se sustituyen siempre.</li><li><b>Cuasi-identificadores</b> (<i>quasi-identifiers</i>): no identifican solos, pero <b>juntos</b> sí (edad, código postal, sexo, profesión). Es el grupo traicionero.</li><li><b>Atributos sensibles</b>: lo que se quiere estudiar y proteger (el diagnóstico).</li></ul></div><figure class="fig fig-esquema" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 440" style="min-width:700px" role="img" aria-label="Cruzar dos tablas. A la izquierda, la tabla «anónima» de la clínica, sin nombres: edad, código postal, sexo y diagnóstico. A la derecha, un padrón público: nombre, edad, código postal y sexo. La fila de 26 años, código 17031, mujer, con anemia, coincide con una sola persona del padrón, Maite Quintero: queda identificada. La de 21 años, 17012, mujer, con depresión, coincide solo con Celeste Duarte: identificada. La de 28 años, 18012, mujer, con depresión, coincide con dos personas, Maite Benítez y Rosalba Duarte: el cruce no puede decidir. Con los datos por defecto del laboratorio, 14 de 20 pacientes quedan identificados." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f13d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="f13d1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f13d1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">CRUZAR DOS TABLAS: EDAD + CÓDIGO POSTAL + SEXO</text>
+<rect x="20" y="34" width="340" height="220" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="36" y="56" class="t t-s t-b" text-anchor="start">Tabla «anónima» de la clínica (sin nombres)</text>
+<text x="36" y="80" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">edad</text>
+<text x="84" y="80" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">c. postal</text>
+<text x="156" y="80" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">sexo</text>
+<text x="198" y="80" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">diagnóstico</text>
+<rect x="28" y="96" width="324" height="32" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="36" y="116" class="t t-s t-mono" text-anchor="start">26</text>
+<text x="84" y="116" class="t t-s t-mono" text-anchor="start">17031</text>
+<text x="156" y="116" class="t t-s t-mono" text-anchor="start">F</text>
+<text x="198" y="116" class="t t-s t-mono" text-anchor="start">anemia</text>
+<rect x="28" y="140" width="324" height="32" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="36" y="160" class="t t-s t-mono" text-anchor="start">21</text>
+<text x="84" y="160" class="t t-s t-mono" text-anchor="start">17012</text>
+<text x="156" y="160" class="t t-s t-mono" text-anchor="start">F</text>
+<text x="198" y="160" class="t t-s t-mono" text-anchor="start">depresión</text>
+<rect x="28" y="184" width="324" height="32" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="36" y="204" class="t t-s t-mono" text-anchor="start">28</text>
+<text x="84" y="204" class="t t-s t-mono" text-anchor="start">18012</text>
+<text x="156" y="204" class="t t-s t-mono" text-anchor="start">F</text>
+<text x="198" y="204" class="t t-s t-mono" text-anchor="start">depresión</text>
+<text x="36" y="238" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">… 17 filas más</text>
+<rect x="500" y="34" width="340" height="246" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="516" y="56" class="t t-s t-b" text-anchor="start">Padrón público (nombre, edad, código postal, sexo)</text>
+<text x="516" y="80" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">nombre</text>
+<text x="676" y="80" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">edad</text>
+<text x="716" y="80" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">c. postal</text>
+<text x="788" y="80" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">sexo</text>
+<rect x="508" y="96" width="324" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="516" y="116" class="t t-s t-b" text-anchor="start">Maite Quintero</text>
+<text x="676" y="116" class="t t-s t-mono" text-anchor="start">26</text>
+<text x="716" y="116" class="t t-s t-mono" text-anchor="start">17031</text>
+<text x="788" y="116" class="t t-s t-mono" text-anchor="start">F</text>
+<rect x="508" y="140" width="324" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="516" y="160" class="t t-s t-b" text-anchor="start">Celeste Duarte</text>
+<text x="676" y="160" class="t t-s t-mono" text-anchor="start">21</text>
+<text x="716" y="160" class="t t-s t-mono" text-anchor="start">17012</text>
+<text x="788" y="160" class="t t-s t-mono" text-anchor="start">F</text>
+<rect x="508" y="184" width="324" height="32" rx="5" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="516" y="204" class="t t-s t-b" text-anchor="start">Maite Benítez</text>
+<text x="676" y="204" class="t t-s t-mono" text-anchor="start">28</text>
+<text x="716" y="204" class="t t-s t-mono" text-anchor="start">18012</text>
+<text x="788" y="204" class="t t-s t-mono" text-anchor="start">F</text>
+<rect x="508" y="224" width="324" height="32" rx="5" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="516" y="244" class="t t-s t-b" text-anchor="start">Rosalba Duarte</text>
+<text x="676" y="244" class="t t-s t-mono" text-anchor="start">28</text>
+<text x="716" y="244" class="t t-s t-mono" text-anchor="start">18012</text>
+<text x="788" y="244" class="t t-s t-mono" text-anchor="start">F</text>
+<path d="M352 112 L508 112" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#f13d1-g)"/>
+<path d="M352 156 L508 156" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#f13d1-g)"/>
+<path d="M352 200 L508 200" class="ln ln-d" style="stroke:var(--warm);stroke-width:2" marker-end="url(#f13d1-w)"/>
+<path d="M352 200 L508 240" class="ln ln-d" style="stroke:var(--warm);stroke-width:2" marker-end="url(#f13d1-w)"/>
+<text x="430" y="104" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0;fill:var(--good)">coincide con 1</text>
+<text x="430" y="148" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0;fill:var(--good)">coincide con 1</text>
+<text x="430" y="192" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0;fill:var(--warm)">coincide con 2</text>
+<text x="20" y="306" class="t t-xs t-b t-m" text-anchor="start">LO QUE SE LEE DESPUÉS DEL CRUCE (lo ve un tercero)</text>
+<rect x="20" y="318" width="270" height="62" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="155" y="342" class="t t-s t-b" text-anchor="middle">Maite Quintero tiene anemia</text>
+<text x="155" y="362" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">identificada: su combinación es única</text>
+<rect x="302" y="318" width="270" height="62" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="437" y="342" class="t t-s t-b" text-anchor="middle">Celeste Duarte tiene depresión</text>
+<text x="437" y="362" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">identificada: su combinación es única</text>
+<rect x="584" y="318" width="270" height="62" rx="8" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="719" y="342" class="t t-s t-b" text-anchor="middle">Una de dos tiene depresión</text>
+<text x="719" y="362" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">no se puede decidir cuál: se salva por ahora</text>
+<text x="430" y="412" class="t t-s t-b" text-anchor="middle">Con los datos por defecto del laboratorio: 14 de 20 pacientes quedan identificados.</text>
+</svg></div><figcaption><b>Cruzar dos tablas.</b> A la izquierda, la tabla «anónima» de la clínica (edad, código postal, sexo y diagnóstico, sin nombre). A la derecha, un padrón público (nombre, edad, código postal y sexo). Donde una fila de la izquierda coincide en los tres campos con una sola fila de la derecha, el cruce le pone nombre al diagnóstico. Donde coinciden dos personas, el cruce no puede decidir: esa fila se salva por ahora.</figcaption></figure><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reidentifica a un paciente: una tabla «anónima» de la clínica cruzada con un padrón público; mira cuántos quedan identificados</h3></div><p class="hint">Hay dos tablas: 20 pacientes sin nombre (edad, código postal de 5 dígitos, sexo y diagnóstico) y un padrón público de 29 vecinos con nombre, edad, código postal y sexo. Marca con qué campos cruzas. Con los tres a la vez (edad, código postal y sexo), 14 de los 20 pacientes quedan identificados: su combinación aparece una sola vez en el padrón y el diagnóstico recibe un nombre. Los 6 restantes comparten su combinación con otra persona del padrón, y el cruce no puede decidir entre ellas. Cruza solo con el sexo, o solo con la edad, y prácticamente nadie queda identificado: son los <b>tres juntos</b> los que identifican. Pulsa una fila para ver a quién apunta.</p><style>
+[id="13-lab-1"] .pd13l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="13-lab-1"] .pd13l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="13-lab-1"] .pd13l1-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;align-items:start;margin-top:12px}
+[id="13-lab-1"] .pd13l1-tbl{width:100%;font:500 .76rem var(--f-mono);border-collapse:collapse}
+[id="13-lab-1"] .pd13l1-tbl th,[id="13-lab-1"] .pd13l1-tbl td{padding:3px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+[id="13-lab-1"] .pd13l1-tbl th{color:var(--muted);font-weight:700}
+[id="13-lab-1"] .pd13l1-tbl td.nm{font-family:var(--f-display);font-weight:700;overflow-wrap:anywhere}
+[id="13-lab-1"] .pd13l1-tbl tr.id td{background:var(--warm-soft)}
+[id="13-lab-1"] .pd13l1-tbl tr.am td{background:var(--paper)}
+[id="13-lab-1"] .pd13l1-tbl tr.sel td{outline:2px solid var(--accent);outline-offset:-2px}
+[id="13-lab-1"] .pd13l1-tbl tr.co td{background:var(--accent-soft)}
+[id="13-lab-1"] .pd13l1-fb{font:700 .74rem var(--f-mono);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:5px;padding:2px 6px;cursor:pointer}
+[id="13-lab-1"] .pd13l1-sc{max-height:520px;overflow:auto}
+[id="13-lab-1"] .pd13l1-chk{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 .86rem var(--f-display)}
+[id="13-lab-1"] .pd13l1-chk label{display:flex;align-items:center;gap:6px}
+[id="13-lab-1"] .pd13l1-cnt{font:700 1.5rem var(--f-display);color:var(--warm);margin:4px 0 0}
+[id="13-lab-1"] .pd13l1-cnt small{font:500 .85rem var(--f-body);color:var(--muted)}
+</style>
+<div class="pd13l1-caja">
+  <span class="pd13l1-rot">Cruza las dos tablas por…</span>
+  <div class="pd13l1-chk" role="group" aria-label="Campos del cruce">
+    <label><input type="checkbox" id="pd13l1-e" checked> edad</label>
+    <label><input type="checkbox" id="pd13l1-c" checked> código postal</label>
+    <label><input type="checkbox" id="pd13l1-s" checked> sexo</label>
+  </div>
+  <p class="pd13l1-cnt" id="pd13l1-n" aria-live="polite"></p>
+</div>
+<div class="pd13l1-pan">
+  <div class="pd13l1-caja"><span class="pd13l1-rot">Tabla «anónima» de la clínica (20 pacientes)</span>
+    <div class="pd13l1-sc"><table class="pd13l1-tbl" id="pd13l1-t"></table></div></div>
+  <div class="pd13l1-caja"><span class="pd13l1-rot">Padrón público (29 vecinos)</span>
+    <div class="pd13l1-sc"><table class="pd13l1-tbl" id="pd13l1-p"></table></div></div>
+</div>
+<div class="readout texto" id="pd13l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Todos los nombres y datos son inventados. Una fila queda «identificada» cuando su combinación de campos aparece exactamente una vez en el padrón: ahí el diagnóstico recibe un nombre. Pulsa el número de una fila de la tabla de la clínica para ver con quién coincide (se pintan en azul las filas del padrón que coinciden). Las filas en naranja son las identificadas. Fíjate en que el sexo solo, o la edad solo, casi no identifican: es la combinación la que lo hace.</p></div></section>
+<section><h2>Reidentificaciones famosas: el gobernador de Massachusetts (Sweeney, 1997) y el Premio Netflix (2008)</h2><div class="prose"><p>La idea de que unos pocos datos corrientes identifican no es teoría. En 1997, <b>Latanya Sweeney</b>, entonces estudiante de posgrado en el MIT, hizo la demostración que cambió la conversación. La Comisión de Seguros de Grupo (GIC, <i>Group Insurance Commission</i>) de Massachusetts había publicado, para investigación, los registros hospitalarios de los empleados del estado, sin nombres, direcciones ni números de seguro social: «anónimos». Sweeney consiguió la lista de votantes de Cambridge (la ciudad donde vivía el gobernador William Weld), que traía nombre, dirección, fecha de nacimiento, sexo y código postal, y cruzó las dos tablas. En su artículo de 2002 cuenta que seis personas tenían la fecha de nacimiento del gobernador, tres de ellas eran hombres y solo una vivía en su código postal. Su historial médico estaba en el archivo «anónimo».</p></div><figure class="fig fig-esquema" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 860 285" style="min-width:700px" role="img" aria-label="Cómo se encontró al gobernador Weld en tres filtros, según Sweeney. De todos los votantes de Cambridge, seis tenían su fecha de nacimiento; al exigir también el sexo, quedan tres hombres; al exigir además su código postal, queda uno solo: el gobernador. Cada dato por separado es inofensivo; los tres juntos son una huella. El archivo del seguro de salud de los empleados del estado (GIC) se publicó sin nombres, y el cruce con la lista de votantes le puso nombre al historial médico." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f13d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="f13d2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f13d2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">EL EMBUDO DE SWEENEY (MASSACHUSETTS, 1997)</text>
+<rect x="20" y="40" width="230" height="50" rx="7" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="135" y="61" class="t t-s t-b" text-anchor="middle">Lista de votantes de Cambridge</text>
+<text x="135" y="76" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">nombre, dirección, nacimiento, sexo y</text>
+<text x="135" y="87" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">código postal</text>
+<circle cx="290" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="312" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="334" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="356" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="378" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="400" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="422" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="444" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="466" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="488" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="510" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="532" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="554" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<circle cx="576" cy="65" r="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="610" y="69" class="t t-s t-m" text-anchor="start">… miles</text>
+<path d="M135 92 L135 100" class="ln" marker-end="url(#f13d2-m)"/>
+<rect x="20" y="102" width="230" height="50" rx="7" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="135" y="123" class="t t-s t-b" text-anchor="middle">Con la fecha de nacimiento del gobernador</text>
+<text x="135" y="138" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">6 personas</text>
+<circle cx="290" cy="127" r="11" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<circle cx="320" cy="127" r="11" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<circle cx="350" cy="127" r="11" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<circle cx="380" cy="127" r="11" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<circle cx="410" cy="127" r="11" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<circle cx="440" cy="127" r="11" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<path d="M135 154 L135 162" class="ln" marker-end="url(#f13d2-m)"/>
+<rect x="20" y="164" width="230" height="50" rx="7" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="135" y="185" class="t t-s t-b" text-anchor="middle">Y además hombres</text>
+<text x="135" y="200" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">3 personas</text>
+<circle cx="290" cy="189" r="11" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<circle cx="320" cy="189" r="11" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<circle cx="350" cy="189" r="11" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<path d="M135 216 L135 224" class="ln" marker-end="url(#f13d2-m)"/>
+<rect x="20" y="226" width="230" height="50" rx="7" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="135" y="247" class="t t-s t-b" text-anchor="middle">Y además su código postal</text>
+<text x="135" y="262" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">1 persona: el gobernador Weld</text>
+<circle cx="290" cy="251" r="11" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<rect x="560" y="100" width="280" height="160" rx="10" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="700" y="124" class="t t-s t-b" text-anchor="middle">El archivo del seguro (GIC)</text>
+<text x="700" y="144" class="t t-s t-m" text-anchor="middle">Historial médico de los empleados del</text>
+<text x="700" y="157" class="t t-s t-m" text-anchor="middle">estado, publicado «sin nombres»: fecha de</text>
+<text x="700" y="170" class="t t-s t-m" text-anchor="middle">nacimiento, sexo, código postal,</text>
+<text x="700" y="183" class="t t-s t-m" text-anchor="middle">diagnósticos y procedimientos.</text>
+<text x="700" y="214" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">El cruce con la lista de votantes le</text>
+<text x="700" y="227" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">pone nombre al historial.</text>
+</svg></div><figcaption><b>Cómo se encontró al gobernador, en tres filtros.</b> De todos los votantes de Cambridge, seis tenían su fecha de nacimiento; al exigir también el sexo quedan tres; al exigir el código postal, queda uno. Cada dato es inofensivo; los tres juntos son una huella. Es el mismo embudo del laboratorio de la sección anterior.</figcaption></figure><div class="prose"><p>Años más tarde, Sweeney midió cuánta gente podía ser identificada así. Con datos del censo de Estados Unidos de 1990, mostró que <b>el 87 %</b> de la población (216 millones de 248 millones) era única en la combinación de <b>fecha de nacimiento completa, sexo y código postal de 5 dígitos</b> («Simple Demographics Often Identify People Uniquely», Carnegie Mellon, 2000). Es la cifra que abre el curso: con tres datos, casi todos somos «únicos».</p><p>El segundo caso muestra que no hace falta un nombre en ninguna tabla. En 2006 Netflix publicó, para un concurso de recomendación de películas, las calificaciones de unos 500.000 suscriptores, sin nombres: solo códigos. En 2008, <b>Arvind Narayanan y Vitaly Shmatikov</b> (Universidad de Texas) demostraron que quien conociera <b>un poco</b> de las calificaciones de alguien (por ejemplo, las que había publicado en IMDb, un sitio público de reseñas) podía encontrar su registro en el conjunto y descubrir todo lo demás que había calificado, incluidas películas que revelaban opiniones políticas o su orientación sexual. El método toleraba errores en lo que el atacante sabía: no hacía falta coincidir exactamente. Según el propio anuncio de Netflix en 2010, la empresa canceló la segunda edición del concurso, en parte por preocupaciones de privacidad.</p><p>Dos lecciones. Una: los datos de <b>comportamiento</b> (qué ves, qué compras, adónde vas) son tan identificadores como los demográficos, porque cada persona deja un patrón único. Otra: la identificación no depende de lo que tú sabes hoy, sino de <b>qué otras tablas existen</b>. Cada fuente nueva que se publica o se filtra hace «menos anónimas» a todas las anteriores.</p></div></section>
+<section><h2>Generalizar y suprimir: el k-anonimato y sus límites (l-diversidad)</h2><div class="prose"><p>Si el problema es que la combinación de cuasi-identificadores es única, la solución parece clara: <b>hacerla menos única</b>. Eso es el <b>k-anonimato</b> (<i>k-anonymity</i>), propuesto por Pierangela Samarati y Latanya Sweeney (1998) y desarrollado por Sweeney (2002). Una tabla es k-anónima si cada combinación de cuasi-identificadores aparece <b>en al menos k filas</b>. Con <span class="math">k = 5</span>, cada persona se confunde con al menos otras cuatro que tienen exactamente los mismos datos visibles, y quien intente identificarla tiene, a lo sumo, una probabilidad de <span class="math">1/k = 20\,\%</span> de acertar. Dicho con una fórmula, para cada fila <span class="math">r</span> de la tabla:</p><div class="math-display">|\{\, r' : q(r') = q(r) \,\}| \;\ge\; k,</div><p>donde <span class="math">q(r)</span> es el conjunto de cuasi-identificadores de la fila. Lo que dice, en palabras: en cualquier fila que mires, hay al menos <span class="math">k</span> filas (contándola a ella) que se ven idénticas.</p><p>Dos operaciones logran eso:</p><ul><li><b>Generalizar</b> (<i>generalise</i>): hacer menos precisos los datos. La edad exacta, 26, pasa a ser «20 a 29» (una década). El código postal <code>17031</code> pasa a ser <code>170**</code> (los tres primeros dígitos, una zona más grande).</li><li><b>Suprimir</b> (<i>suppress</i>): quitar un valor o una fila entera que no se puede confundir con nadie, por rara.</li></ul></div><figure class="fig fig-comparacion" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 860 448" style="min-width:700px" role="img" aria-label="De datos exactos a cuatro grupos de cinco, k = 5. A la izquierda, ocho filas de la tabla de la clínica con edad exacta, código postal de cinco dígitos, sexo y diagnóstico. A la derecha, la tabla generalizada, con las edades en décadas y el código postal en sus tres primeros dígitos, forma cuatro grupos de cinco personas. Grupo de mujeres de 20 a 29 años en 170: anemia, migraña, gastritis, alergia estacional y depresión, cinco diagnósticos distintos. Grupo de mujeres de 20 a 29 años en 180: cinco diagnósticos distintos. Grupo de hombres de 20 a 29 años en 170: asma las cinco veces, l-diversidad igual a 1. Grupo de mujeres de 40 a 49 años en 170: hipotiroidismo las cinco veces, l igual a 1." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f13d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="f13d3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f13d3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">ANTES: DATOS EXACTOS (k = 1)</text>
+<text x="400" y="22" class="t t-xs t-b t-m" text-anchor="start">DESPUÉS: EDAD EN DÉCADAS, CÓDIGO POSTAL EN 3 DÍGITOS (k = 5)</text>
+<rect x="20" y="34" width="300" height="276" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="56" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">edad</text>
+<text x="80" y="56" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">c. postal</text>
+<text x="150" y="56" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">sexo</text>
+<text x="196" y="56" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">diagnóstico</text>
+<rect x="28" y="64" width="284" height="24" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="80" class="t t-s t-mono" text-anchor="start">26</text>
+<text x="80" y="80" class="t t-s t-mono" text-anchor="start">17031</text>
+<text x="150" y="80" class="t t-s t-mono" text-anchor="start">F</text>
+<text x="196" y="80" class="t t-s t-mono" text-anchor="start">anemia</text>
+<rect x="28" y="92" width="284" height="24" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="108" class="t t-s t-mono" text-anchor="start">22</text>
+<text x="80" y="108" class="t t-s t-mono" text-anchor="start">17022</text>
+<text x="150" y="108" class="t t-s t-mono" text-anchor="start">F</text>
+<text x="196" y="108" class="t t-s t-mono" text-anchor="start">migraña</text>
+<rect x="28" y="120" width="284" height="24" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="136" class="t t-s t-mono" text-anchor="start">22</text>
+<text x="80" y="136" class="t t-s t-mono" text-anchor="start">17011</text>
+<text x="150" y="136" class="t t-s t-mono" text-anchor="start">F</text>
+<text x="196" y="136" class="t t-s t-mono" text-anchor="start">gastritis</text>
+<rect x="28" y="148" width="284" height="24" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="164" class="t t-s t-mono" text-anchor="start">27</text>
+<text x="80" y="164" class="t t-s t-mono" text-anchor="start">18031</text>
+<text x="150" y="164" class="t t-s t-mono" text-anchor="start">F</text>
+<text x="196" y="164" class="t t-s t-mono" text-anchor="start">migraña</text>
+<rect x="28" y="176" width="284" height="24" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="192" class="t t-s t-mono" text-anchor="start">28</text>
+<text x="80" y="192" class="t t-s t-mono" text-anchor="start">18012</text>
+<text x="150" y="192" class="t t-s t-mono" text-anchor="start">F</text>
+<text x="196" y="192" class="t t-s t-mono" text-anchor="start">depresión</text>
+<rect x="28" y="204" width="284" height="24" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="220" class="t t-s t-mono" text-anchor="start">22</text>
+<text x="80" y="220" class="t t-s t-mono" text-anchor="start">17022</text>
+<text x="150" y="220" class="t t-s t-mono" text-anchor="start">M</text>
+<text x="196" y="220" class="t t-s t-mono" text-anchor="start">asma</text>
+<rect x="28" y="232" width="284" height="24" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="248" class="t t-s t-mono" text-anchor="start">26</text>
+<text x="80" y="248" class="t t-s t-mono" text-anchor="start">17031</text>
+<text x="150" y="248" class="t t-s t-mono" text-anchor="start">M</text>
+<text x="196" y="248" class="t t-s t-mono" text-anchor="start">asma</text>
+<rect x="28" y="260" width="284" height="24" rx="4" style="fill:var(--paper);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="276" class="t t-s t-mono" text-anchor="start">46</text>
+<text x="80" y="276" class="t t-s t-mono" text-anchor="start">17022</text>
+<text x="150" y="276" class="t t-s t-mono" text-anchor="start">F</text>
+<text x="196" y="276" class="t t-s t-mono" text-anchor="start">hipotiroidismo</text>
+<text x="34" y="300" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">… 12 filas más</text>
+<path d="M322 160 L392 160" class="ln" style="stroke-width:2.4" marker-end="url(#f13d3-m)"/>
+<text x="357" y="148" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">generalizar</text>
+<rect x="400" y="34" width="218" height="124" rx="9" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="412" y="56" class="t t-s t-b" text-anchor="start">20–29 · 170** · mujer</text>
+<text x="412" y="74" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">k = 5</text>
+<text x="412" y="94" class="t t-s" text-anchor="start">anemia, migraña, gastritis,</text>
+<text x="412" y="107" class="t t-s" text-anchor="start">alergia estacional, depresión</text>
+<text x="412" y="130" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">l = 5: cinco diagnósticos</text>
+<text x="412" y="143" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">distintos</text>
+<rect x="628" y="34" width="218" height="124" rx="9" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="640" y="56" class="t t-s t-b" text-anchor="start">20–29 · 180** · mujer</text>
+<text x="640" y="74" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">k = 5</text>
+<text x="640" y="94" class="t t-s" text-anchor="start">migraña, depresión, anemia,</text>
+<text x="640" y="107" class="t t-s" text-anchor="start">gastritis, lumbalgia</text>
+<text x="640" y="130" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">l = 5: cinco diagnósticos</text>
+<text x="640" y="143" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">distintos</text>
+<rect x="400" y="168" width="218" height="124" rx="9" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="412" y="190" class="t t-s t-b" text-anchor="start">20–29 · 170** · hombre</text>
+<text x="412" y="208" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">k = 5</text>
+<text x="412" y="228" class="t t-s" text-anchor="start">asma, asma, asma, asma, asma</text>
+<text x="412" y="251" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">l = 1: todos tienen asma</text>
+<rect x="628" y="168" width="218" height="124" rx="9" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="640" y="190" class="t t-s t-b" text-anchor="start">40–49 · 170** · mujer</text>
+<text x="640" y="208" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">k = 5</text>
+<text x="640" y="228" class="t t-s" text-anchor="start">hipotiroidismo ×5</text>
+<text x="640" y="251" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">l = 1: todos tienen</text>
+<text x="640" y="264" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">hipotiroidismo</text>
+<rect x="20" y="330" width="820" height="100" rx="10" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="430" y="356" class="t t-s t-b" text-anchor="middle">k = 5: cada persona se confunde con al menos otras cuatro, y quien intenta identificarla acierta, como mucho, 1 de</text>
+<text x="430" y="371" class="t t-s t-b" text-anchor="middle">cada 5 veces.</text>
+<text x="430" y="392" class="t t-s" text-anchor="middle">Pero en dos de los cuatro grupos las cinco personas tienen el mismo diagnóstico: quien sepa que alguien está ahí conoce su</text>
+<text x="430" y="407" class="t t-s" text-anchor="middle">diagnóstico sin saber cuál de las cinco es. Por eso hace falta l-diversidad.</text>
+</svg></div><figcaption><b>De datos exactos a cuatro grupos de cinco.</b> A la izquierda, algunas filas con datos exactos (edad, código postal, sexo, diagnóstico). A la derecha, la tabla ya generalizada con las edades en décadas y el código postal en sus tres primeros dígitos: quedan cuatro grupos de cinco personas, k = 5. Dos de los grupos tienen el mismo diagnóstico en las cinco filas: ahí el k-anonimato no basta (l-diversidad = 1).</figcaption></figure><div class="prose"><p>El costo es que se <b>pierde información</b>: un estudio que necesite edades exactas ya no puede hacerse. Siempre hay un equilibrio entre protección (k grande) y utilidad (datos precisos), y el trabajo del anonimizador es encontrar la generalización <b>mínima</b> que alcanza el k elegido. Para tablas grandes se usan herramientas: <b>ARX</b> es un programa libre y gratuito de la Universidad Técnica de Múnich que busca esa generalización mínima y mide la pérdida de información; ejemplo del mercado, hay más.</p></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sube k: generaliza edades y códigos postales hasta llegar a k = 5 y mira cuánta información se pierde</h3></div><p class="hint">Tres controles: cuánto generalizar la edad (exacta, rangos de 5 años, décadas, rangos de 20 años o toda), cuántos dígitos del código postal mostrar y si se muestra el sexo. La tabla de la derecha se agrupa sola y se pinta por grupos. Con la edad en décadas y el código postal en sus 3 primeros dígitos se llega a <b>k = 5</b>, con cuatro grupos de cinco personas, y la información conservada es del 70 %. Con datos exactos, k = 1 (cada fila es única). Mira que, aun con k = 5, hay grupos donde las cinco personas tienen el mismo diagnóstico.</p><style>
+[id="13-lab-2"] .pd13l2-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="13-lab-2"] .pd13l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="13-lab-2"] .pd13l2-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;align-items:start;margin-top:12px}
+[id="13-lab-2"] .pd13l2-tbl{width:100%;font:500 .76rem var(--f-mono);border-collapse:collapse}
+[id="13-lab-2"] .pd13l2-tbl th,[id="13-lab-2"] .pd13l2-tbl td{padding:3px 5px;border-bottom:1px solid var(--line);text-align:left}
+[id="13-lab-2"] .pd13l2-tbl th{color:var(--muted);font-weight:700}
+[id="13-lab-2"] .pd13l2-tbl tr.g0 td{background:var(--accent-soft)}
+[id="13-lab-2"] .pd13l2-tbl tr.g1 td{background:var(--good-soft)}
+[id="13-lab-2"] .pd13l2-tbl tr.g2 td{background:var(--warm-soft)}
+[id="13-lab-2"] .pd13l2-tbl tr.g3 td{background:var(--paper)}
+[id="13-lab-2"] .pd13l2-tbl tr.ini td{border-top:2px solid var(--ink)}
+[id="13-lab-2"] .pd13l2-sc{max-height:560px;overflow:auto}
+[id="13-lab-2"] .pd13l2-med{margin:0 0 10px}
+[id="13-lab-2"] .pd13l2-med p{margin:0 0 3px;font:600 .82rem var(--f-display);color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+[id="13-lab-2"] .pd13l2-med p span{font-family:var(--f-mono);font-weight:700}
+[id="13-lab-2"] .pd13l2-barra{height:18px;border-radius:6px;border:1px solid var(--line);background:var(--paper);overflow:hidden}
+[id="13-lab-2"] .pd13l2-barra i{display:block;height:100%;transition:width .25s}
+@media (prefers-reduced-motion:reduce){[id="13-lab-2"] .pd13l2-barra i{transition:none}}
+[id="13-lab-2"] .pd13l2-ok{color:var(--good);font-weight:700}
+[id="13-lab-2"] .pd13l2-no{color:var(--warm);font-weight:700}
+</style>
+<div class="opciones">
+  <label>Edad
+    <select id="pd13l2-a"><option value="0" selected>Exacta (26)</option><option value="1">Rangos de 5 años (25–29)</option><option value="2">Décadas (20–29)</option><option value="3">Rangos de 20 años (20–39)</option><option value="4">Cualquiera (0–100)</option></select></label>
+  <label>Código postal
+    <select id="pd13l2-c"><option value="0" selected>5 dígitos (17031)</option><option value="1">4 dígitos (1703*)</option><option value="2">3 dígitos (170**)</option><option value="3">2 dígitos (17***)</option><option value="4">1 dígito (1****)</option><option value="5">Ninguno (*****)</option></select></label>
+  <label>Sexo
+    <select id="pd13l2-s"><option value="0" selected>Se muestra</option><option value="1">Se suprime (*)</option></select></label>
+</div>
+<div class="btns" role="group" aria-label="Atajos">
+  <button type="button" id="pd13l2-ex">Datos exactos</button>
+  <button type="button" class="primary" id="pd13l2-mn">Generalización mínima para k = 5</button>
+  <button type="button" id="pd13l2-rs">Reiniciar</button>
+</div>
+<div class="pd13l2-pan">
+  <div class="pd13l2-caja"><span class="pd13l2-rot">Tabla publicada (agrupada)</span><div class="pd13l2-sc"><table class="pd13l2-tbl" id="pd13l2-t"></table></div></div>
+  <div class="pd13l2-caja">
+    <span class="pd13l2-rot">Qué se gana y qué se pierde</span>
+    <div class="pd13l2-med"><p>k: el grupo más pequeño <span id="pd13l2-vk"></span></p><div class="pd13l2-barra"><i id="pd13l2-bk" style="background:var(--good)"></i></div></div>
+    <div class="pd13l2-med"><p>Información conservada <span id="pd13l2-vi"></span></p><div class="pd13l2-barra"><i id="pd13l2-bi" style="background:var(--accent)"></i></div></div>
+    <div class="pd13l2-med"><p>l: diagnósticos distintos en el peor grupo <span id="pd13l2-vl"></span></p><div class="pd13l2-barra"><i id="pd13l2-bl" style="background:var(--warm)"></i></div></div>
+    <p id="pd13l2-g" style="margin:0;font:500 .82rem var(--f-display);color:var(--muted)"></p>
+  </div>
+</div>
+<div class="readout texto" id="pd13l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Cada color es un grupo de filas que se ven idénticas. «Información conservada» es 100 % menos el promedio de lo que generalizaste cada campo (la edad sobre 4 niveles, el código postal sobre 5 y el sexo sobre 1), una medida sencilla pensada para el laboratorio. En la barra de k, el límite es 5. La barra de l muestra el grupo con menos diagnósticos distintos: si vale 1, hay un grupo donde saber que alguien pertenece a él revela su diagnóstico.</p></div><div class="prose"><p>El k-anonimato tiene <b>límites</b> que conviene conocer:</p><ul><li><b>Ataque de homogeneidad</b> (<i>homogeneity attack</i>): si las cinco personas de un grupo tienen el mismo diagnóstico, saber que alguien está en ese grupo basta para saber su diagnóstico, aunque nadie pueda decir cuál de las cinco es. En nuestra tabla pasa en dos grupos: los cinco del grupo de hombres de 20 a 29 años tienen asma, y las cinco mujeres de 40 a 49 años, hipotiroidismo.</li><li><b>Conocimiento previo</b> (<i>background knowledge attack</i>): si el atacante sabe que cierta persona no tiene diabetes, la elimina del grupo y las demás probabilidades suben.</li><li><b>Muchas columnas</b>: cuantos más cuasi-identificadores hay, más difícil es agrupar sin destruir los datos; con docenas de columnas, el k-anonimato exige generalizar tanto que no queda nada útil.</li></ul><p>La respuesta al primer límite es la <b>l-diversidad</b> (<i>l-diversity</i>, Machanavajjhala y otros, 2006): además de ser k-anónimo, cada grupo debe tener <b>al menos <span class="math">l</span> valores distintos</b> del atributo sensible. En la clínica, un grupo con cinco diagnósticos distintos tiene <span class="math">l = 5</span>; uno con asma cinco veces, <span class="math">l = 1</span>, y ese no pasa. Una versión más fina, la <b>t-cercanía</b> (<i>t-closeness</i>), pide que la distribución del atributo sensible en cada grupo se parezca a la de toda la tabla. Pero todas estas técnicas comparten una debilidad: <b>dependen de qué sabe el atacante</b>, y eso no se puede acotar. Por eso nació otra idea, que no depende de él.</p></div></section>
+<section><h2>Privacidad diferencial: agregar ruido medido para que ninguna persona cambie el resultado</h2><div class="prose"><p>Cambia de enfoque: en vez de transformar la tabla, protege <b>la respuesta</b>. Una <b>estadística</b> (un promedio, un conteo) se publica con un poco de ruido al azar, y ese ruido se mide para que el resultado sea casi el mismo con una persona o sin ella. Se llama <b>privacidad diferencial</b> (<i>differential privacy</i>) y la propusieron Cynthia Dwork, Frank McSherry, Kobbi Nissim y Adam Smith en 2006.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una encuesta sobre algo incómodo, por ejemplo «¿has faltado a la consulta sin avisar?». Cada persona lanza una moneda en secreto. Si sale cara, responde la verdad; si sale sello, lanza otra vez y responde «sí» con cara y «no» con sello. Nadie sabe si cada «sí» es verdad o fue la moneda, así que <b>cada persona tiene una excusa creíble</b>. Pero con mil respuestas, la proporción real se puede estimar con bastante precisión, porque el azar de la moneda se conoce y se compensa. Es una variante (la de «respuesta forzada») de la <b>respuesta aleatorizada</b> que propuso el estadístico Stanley Warner en 1965, y es el germen de la privacidad diferencial.</p></div><div class="prose"><p>La definición formal usa dos conjuntos de datos <b>vecinos</b>, <span class="math">D</span> y <span class="math">D'</span>, que difieren en una sola persona. Un mecanismo aleatorio <span class="math">M</span> es <span class="math">\varepsilon</span>-diferencialmente privado si, para cualquier conjunto <span class="math">S</span> de posibles resultados:</p><div class="math-display">\Pr[M(D) \in S] \;\le\; e^{\varepsilon}\,\Pr[M(D') \in S].</div><p>En palabras: la probabilidad de ver cualquier resultado cambia, a lo sumo, en un factor <span class="math">e^{\varepsilon}</span> si una persona entra o sale. Con <span class="math">\varepsilon</span> pequeño, ese factor está cerca de 1, y mirando el resultado es imposible saber si alguien en particular estaba en los datos. Fíjate en lo que <b>no</b> promete: no dice que nadie aprenda nada del grupo (que fumar se asocia a cierta enfermedad es un hecho del grupo), sino que <b>tu participación</b> no cambia lo que se aprende.</p><p>La forma más sencilla de lograrlo es el <b>mecanismo de Laplace</b>. Se necesita saber cuánto puede cambiar la estadística si una sola persona cambia sus datos: esa es la <b>sensibilidad</b> <span class="math">\Delta</span>. Se suma ruido que sigue la <b>distribución de Laplace</b> de escala <span class="math">b</span> (una campana con colas más pesadas que la normal, centrada en cero) con</p><div class="math-display">b = \frac{\Delta}{\varepsilon}.</div><p>Veámoslo con el ejemplo de la clínica: el promedio de edad de sus 3.200 pacientes. Si las edades están acotadas entre 0 y 100, una persona que cambie su edad de 0 a 100 mueve el promedio, a lo sumo, <span class="math">\Delta = 100/3\,200 = 0{,}03125</span> años. El promedio verdadero es de <b>41,6 años</b>. Con <span class="math">\varepsilon = 1</span>, la escala es <span class="math">b = 0{,}03125</span>: el promedio publicado se aparta del verdadero, en promedio, unos 0,03 años (menos de 12 días). Con <span class="math">\varepsilon = 0{,}01</span>, <span class="math">b = 3{,}125</span>: el error típico es de unos 3 años, y la protección es mucho mayor.</p></div><figure class="fig fig-comparacion" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 860 340" style="min-width:700px" role="img" aria-label="Dos mundos casi iguales, en tres paneles, uno por cada valor de ε. En cada panel, dos curvas de Laplace con escala b igual a Δ sobre ε: el promedio de edad publicado si una persona está en los datos y si no está, separadas por Δ igual a 0,03125 años. Con ε igual a 0,1 las curvas se superponen casi por completo: el resultado no delata a nadie, pero el ruido es grande (escala 0,3125 años). Con ε igual a 1 se parecen pero se distinguen (escala 0,03125). Con ε igual a 10 las curvas casi se separan (escala 0,003125): el resultado es preciso pero permite distinguir un mundo del otro. El factor máximo entre las dos probabilidades es e elevado a ε: 1,1; 2,7 y 22.026." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f13d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="f13d4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f13d4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">EL MISMO PROMEDIO, CON Y SIN UNA PERSONA (Δ = 0,03125 AÑOS)</text>
+<rect x="20" y="34" width="268" height="262" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="34" y="58" class="t t-b" text-anchor="start">ε = 0,1</text>
+<text x="274" y="58" class="t t-s t-b t-mono" text-anchor="end">e^ε = 1,1</text>
+<path d="M34.0 219.1 L36.0 219.1 L38.0 219.0 L40.0 218.9 L42.0 218.8 L44.0 218.7 L46.0 218.6 L48.0 218.4 L50.0 218.3 L52.0 218.2 L54.0 218.0 L56.0 217.8 L58.0 217.6 L60.0 217.4 L62.0 217.2 L64.0 217.0 L66.0 216.7 L68.0 216.4 L70.0 216.1 L72.0 215.7 L74.0 215.4 L76.0 214.9 L78.0 214.5 L80.0 214.0 L82.0 213.5 L84.0 212.9 L86.0 212.3 L88.0 211.6 L90.0 210.9 L92.0 210.1 L94.0 209.2 L96.0 208.3 L98.0 207.3 L100.0 206.1 L102.0 204.9 L104.0 203.6 L106.0 202.1 L108.0 200.6 L110.0 198.9 L112.0 197.0 L114.0 195.0 L116.0 192.8 L118.0 190.4 L120.0 187.8 L122.0 185.0 L124.0 181.9 L126.0 178.6 L128.0 174.9 L130.0 171.0 L132.0 166.7 L134.0 162.0 L136.0 156.9 L138.0 151.4 L140.0 145.3 L142.0 138.8 L144.0 131.7 L146.0 123.9 L148.0 115.5 L150.0 106.3 L152.0 96.3 L154.0 98.2 L156.0 108.1 L158.0 117.1 L160.0 125.4 L162.0 133.0 L164.0 140.1 L166.0 146.5 L168.0 152.5 L170.0 157.9 L172.0 162.9 L174.0 167.5 L176.0 171.8 L178.0 175.7 L180.0 179.2 L182.0 182.5 L184.0 185.5 L186.0 188.3 L188.0 190.9 L190.0 193.2 L192.0 195.4 L194.0 197.4 L196.0 199.2 L198.0 200.9 L200.0 202.4 L202.0 203.8 L204.0 205.2 L206.0 206.4 L208.0 207.5 L210.0 208.5 L212.0 209.4 L214.0 210.3 L216.0 211.0 L218.0 211.8 L220.0 212.4 L222.0 213.0 L224.0 213.6 L226.0 214.1 L228.0 214.6 L230.0 215.0 L232.0 215.4 L234.0 215.8 L236.0 216.1 L238.0 216.4 L240.0 216.7 L242.0 217.0 L244.0 217.2 L246.0 217.5 L248.0 217.7 L250.0 217.9 L252.0 218.0 L254.0 218.2 L256.0 218.3 L258.0 218.5 L260.0 218.6 L262.0 218.7 L264.0 218.8 L266.0 218.9 L268.0 219.0 L270.0 219.1 L272.0 219.2 L274.0 219.2 " class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<path d="M34.0 219.2 L36.0 219.2 L38.0 219.1 L40.0 219.0 L42.0 218.9 L44.0 218.8 L46.0 218.7 L48.0 218.6 L50.0 218.5 L52.0 218.3 L54.0 218.2 L56.0 218.0 L58.0 217.9 L60.0 217.7 L62.0 217.5 L64.0 217.2 L66.0 217.0 L68.0 216.7 L70.0 216.4 L72.0 216.1 L74.0 215.8 L76.0 215.4 L78.0 215.0 L80.0 214.6 L82.0 214.1 L84.0 213.6 L86.0 213.0 L88.0 212.4 L90.0 211.8 L92.0 211.0 L94.0 210.3 L96.0 209.4 L98.0 208.5 L100.0 207.5 L102.0 206.4 L104.0 205.2 L106.0 203.8 L108.0 202.4 L110.0 200.9 L112.0 199.2 L114.0 197.4 L116.0 195.4 L118.0 193.2 L120.0 190.9 L122.0 188.3 L124.0 185.5 L126.0 182.5 L128.0 179.2 L130.0 175.7 L132.0 171.8 L134.0 167.5 L136.0 162.9 L138.0 157.9 L140.0 152.5 L142.0 146.5 L144.0 140.1 L146.0 133.0 L148.0 125.4 L150.0 117.1 L152.0 108.1 L154.0 98.2 L156.0 96.3 L158.0 106.3 L160.0 115.5 L162.0 123.9 L164.0 131.7 L166.0 138.8 L168.0 145.3 L170.0 151.4 L172.0 156.9 L174.0 162.0 L176.0 166.7 L178.0 171.0 L180.0 174.9 L182.0 178.6 L184.0 181.9 L186.0 185.0 L188.0 187.8 L190.0 190.4 L192.0 192.8 L194.0 195.0 L196.0 197.0 L198.0 198.9 L200.0 200.6 L202.0 202.1 L204.0 203.6 L206.0 204.9 L208.0 206.1 L210.0 207.3 L212.0 208.3 L214.0 209.2 L216.0 210.1 L218.0 210.9 L220.0 211.6 L222.0 212.3 L224.0 212.9 L226.0 213.5 L228.0 214.0 L230.0 214.5 L232.0 214.9 L234.0 215.4 L236.0 215.7 L238.0 216.1 L240.0 216.4 L242.0 216.7 L244.0 217.0 L246.0 217.2 L248.0 217.4 L250.0 217.6 L252.0 217.8 L254.0 218.0 L256.0 218.2 L258.0 218.3 L260.0 218.4 L262.0 218.6 L264.0 218.7 L266.0 218.8 L268.0 218.9 L270.0 219.0 L272.0 219.1 L274.0 219.1 " class="ln" style="stroke:var(--warm);stroke-width:2.4"/>
+<path d="M34 220 L274 220" class="ln"/>
+<text x="154.0" y="246" class="t t-s t-b" text-anchor="middle">curvas casi iguales: no se nota</text>
+<text x="154.0" y="264" class="t t-s t-m" text-anchor="middle">protección fuerte, mucho ruido</text>
+<text x="154.0" y="284" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">escala b = 0,3125 años</text>
+<rect x="298" y="34" width="268" height="262" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="312" y="58" class="t t-b" text-anchor="start">ε = 1</text>
+<text x="552" y="58" class="t t-s t-b t-mono" text-anchor="end">e^ε = 2,7</text>
+<path d="M312.0 219.1 L314.0 219.1 L316.0 219.0 L318.0 218.9 L320.0 218.8 L322.0 218.6 L324.0 218.5 L326.0 218.4 L328.0 218.2 L330.0 218.0 L332.0 217.8 L334.0 217.6 L336.0 217.4 L338.0 217.2 L340.0 216.9 L342.0 216.6 L344.0 216.3 L346.0 215.9 L348.0 215.5 L350.0 215.1 L352.0 214.6 L354.0 214.1 L356.0 213.5 L358.0 212.9 L360.0 212.2 L362.0 211.5 L364.0 210.7 L366.0 209.8 L368.0 208.8 L370.0 207.7 L372.0 206.5 L374.0 205.2 L376.0 203.8 L378.0 202.2 L380.0 200.5 L382.0 198.7 L384.0 196.6 L386.0 194.4 L388.0 191.9 L390.0 189.2 L392.0 186.3 L394.0 183.0 L396.0 179.5 L398.0 175.6 L400.0 171.3 L402.0 166.6 L404.0 161.5 L406.0 155.9 L408.0 149.8 L410.0 143.0 L412.0 135.6 L414.0 127.5 L416.0 118.6 L418.0 108.9 L420.0 98.2 L422.0 97.2 L424.0 108.0 L426.0 117.8 L428.0 126.7 L430.0 134.9 L432.0 142.4 L434.0 149.2 L436.0 155.4 L438.0 161.0 L440.0 166.2 L442.0 170.9 L444.0 175.2 L446.0 179.1 L448.0 182.7 L450.0 186.0 L452.0 189.0 L454.0 191.7 L456.0 194.2 L458.0 196.4 L460.0 198.5 L462.0 200.4 L464.0 202.1 L466.0 203.7 L468.0 205.1 L470.0 206.4 L472.0 207.6 L474.0 208.7 L476.0 209.7 L478.0 210.6 L480.0 211.4 L482.0 212.2 L484.0 212.8 L486.0 213.5 L488.0 214.0 L490.0 214.6 L492.0 215.0 L494.0 215.5 L496.0 215.9 L498.0 216.2 L500.0 216.6 L502.0 216.9 L504.0 217.1 L506.0 217.4 L508.0 217.6 L510.0 217.8 L512.0 218.0 L514.0 218.2 L516.0 218.3 L518.0 218.5 L520.0 218.6 L522.0 218.7 L524.0 218.9 L526.0 219.0 L528.0 219.0 L530.0 219.1 L532.0 219.2 L534.0 219.3 L536.0 219.3 L538.0 219.4 L540.0 219.5 L542.0 219.5 L544.0 219.5 L546.0 219.6 L548.0 219.6 L550.0 219.7 L552.0 219.7 " class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<path d="M312.0 219.7 L314.0 219.7 L316.0 219.6 L318.0 219.6 L320.0 219.5 L322.0 219.5 L324.0 219.5 L326.0 219.4 L328.0 219.3 L330.0 219.3 L332.0 219.2 L334.0 219.1 L336.0 219.0 L338.0 219.0 L340.0 218.9 L342.0 218.7 L344.0 218.6 L346.0 218.5 L348.0 218.3 L350.0 218.2 L352.0 218.0 L354.0 217.8 L356.0 217.6 L358.0 217.4 L360.0 217.1 L362.0 216.9 L364.0 216.6 L366.0 216.2 L368.0 215.9 L370.0 215.5 L372.0 215.0 L374.0 214.6 L376.0 214.0 L378.0 213.5 L380.0 212.8 L382.0 212.2 L384.0 211.4 L386.0 210.6 L388.0 209.7 L390.0 208.7 L392.0 207.6 L394.0 206.4 L396.0 205.1 L398.0 203.7 L400.0 202.1 L402.0 200.4 L404.0 198.5 L406.0 196.4 L408.0 194.2 L410.0 191.7 L412.0 189.0 L414.0 186.0 L416.0 182.7 L418.0 179.1 L420.0 175.2 L422.0 170.9 L424.0 166.2 L426.0 161.0 L428.0 155.4 L430.0 149.2 L432.0 142.4 L434.0 134.9 L436.0 126.7 L438.0 117.8 L440.0 108.0 L442.0 97.2 L444.0 98.2 L446.0 108.9 L448.0 118.6 L450.0 127.5 L452.0 135.6 L454.0 143.0 L456.0 149.8 L458.0 155.9 L460.0 161.5 L462.0 166.6 L464.0 171.3 L466.0 175.6 L468.0 179.5 L470.0 183.0 L472.0 186.3 L474.0 189.2 L476.0 191.9 L478.0 194.4 L480.0 196.6 L482.0 198.7 L484.0 200.5 L486.0 202.2 L488.0 203.8 L490.0 205.2 L492.0 206.5 L494.0 207.7 L496.0 208.8 L498.0 209.8 L500.0 210.7 L502.0 211.5 L504.0 212.2 L506.0 212.9 L508.0 213.5 L510.0 214.1 L512.0 214.6 L514.0 215.1 L516.0 215.5 L518.0 215.9 L520.0 216.3 L522.0 216.6 L524.0 216.9 L526.0 217.2 L528.0 217.4 L530.0 217.6 L532.0 217.8 L534.0 218.0 L536.0 218.2 L538.0 218.4 L540.0 218.5 L542.0 218.6 L544.0 218.8 L546.0 218.9 L548.0 219.0 L550.0 219.1 L552.0 219.1 " class="ln" style="stroke:var(--warm);stroke-width:2.4"/>
+<path d="M312 220 L552 220" class="ln"/>
+<text x="432.0" y="246" class="t t-s t-b" text-anchor="middle">curvas parecidas pero distintas</text>
+<text x="432.0" y="264" class="t t-s t-m" text-anchor="middle">valor corriente en la práctica</text>
+<text x="432.0" y="284" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">escala b = 0,03125 años</text>
+<rect x="576" y="34" width="268" height="262" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="590" y="58" class="t t-b" text-anchor="start">ε = 10</text>
+<text x="830" y="58" class="t t-s t-b t-mono" text-anchor="end">e^ε = 22.026</text>
+<path d="M590.0 219.1 L592.0 219.0 L594.0 218.8 L596.0 218.6 L598.0 218.3 L600.0 218.0 L602.0 217.7 L604.0 217.2 L606.0 216.7 L608.0 216.1 L610.0 215.4 L612.0 214.6 L614.0 213.6 L616.0 212.5 L618.0 211.1 L620.0 209.5 L622.0 207.6 L624.0 205.3 L626.0 202.7 L628.0 199.5 L630.0 195.8 L632.0 191.4 L634.0 186.3 L636.0 180.1 L638.0 172.9 L640.0 164.4 L642.0 154.3 L644.0 142.4 L646.0 128.3 L648.0 111.7 L650.0 92.0 L652.0 111.7 L654.0 128.3 L656.0 142.4 L658.0 154.3 L660.0 164.4 L662.0 172.9 L664.0 180.1 L666.0 186.3 L668.0 191.4 L670.0 195.8 L672.0 199.5 L674.0 202.7 L676.0 205.3 L678.0 207.6 L680.0 209.5 L682.0 211.1 L684.0 212.5 L686.0 213.6 L688.0 214.6 L690.0 215.4 L692.0 216.1 L694.0 216.7 L696.0 217.2 L698.0 217.7 L700.0 218.0 L702.0 218.3 L704.0 218.6 L706.0 218.8 L708.0 219.0 L710.0 219.1 L712.0 219.3 L714.0 219.4 L716.0 219.5 L718.0 219.6 L720.0 219.6 L722.0 219.7 L724.0 219.7 L726.0 219.8 L728.0 219.8 L730.0 219.8 L732.0 219.9 L734.0 219.9 L736.0 219.9 L738.0 219.9 L740.0 219.9 L742.0 219.9 L744.0 219.9 L746.0 220.0 L748.0 220.0 L750.0 220.0 L752.0 220.0 L754.0 220.0 L756.0 220.0 L758.0 220.0 L760.0 220.0 L762.0 220.0 L764.0 220.0 L766.0 220.0 L768.0 220.0 L770.0 220.0 L772.0 220.0 L774.0 220.0 L776.0 220.0 L778.0 220.0 L780.0 220.0 L782.0 220.0 L784.0 220.0 L786.0 220.0 L788.0 220.0 L790.0 220.0 L792.0 220.0 L794.0 220.0 L796.0 220.0 L798.0 220.0 L800.0 220.0 L802.0 220.0 L804.0 220.0 L806.0 220.0 L808.0 220.0 L810.0 220.0 L812.0 220.0 L814.0 220.0 L816.0 220.0 L818.0 220.0 L820.0 220.0 L822.0 220.0 L824.0 220.0 L826.0 220.0 L828.0 220.0 L830.0 220.0 " class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<path d="M590.0 220.0 L592.0 220.0 L594.0 220.0 L596.0 220.0 L598.0 220.0 L600.0 220.0 L602.0 220.0 L604.0 220.0 L606.0 220.0 L608.0 220.0 L610.0 220.0 L612.0 220.0 L614.0 220.0 L616.0 220.0 L618.0 220.0 L620.0 220.0 L622.0 220.0 L624.0 220.0 L626.0 220.0 L628.0 220.0 L630.0 220.0 L632.0 220.0 L634.0 220.0 L636.0 220.0 L638.0 220.0 L640.0 220.0 L642.0 220.0 L644.0 220.0 L646.0 220.0 L648.0 220.0 L650.0 220.0 L652.0 220.0 L654.0 220.0 L656.0 220.0 L658.0 220.0 L660.0 220.0 L662.0 220.0 L664.0 220.0 L666.0 220.0 L668.0 220.0 L670.0 220.0 L672.0 220.0 L674.0 220.0 L676.0 219.9 L678.0 219.9 L680.0 219.9 L682.0 219.9 L684.0 219.9 L686.0 219.9 L688.0 219.9 L690.0 219.8 L692.0 219.8 L694.0 219.8 L696.0 219.7 L698.0 219.7 L700.0 219.6 L702.0 219.6 L704.0 219.5 L706.0 219.4 L708.0 219.3 L710.0 219.1 L712.0 219.0 L714.0 218.8 L716.0 218.6 L718.0 218.3 L720.0 218.0 L722.0 217.7 L724.0 217.2 L726.0 216.7 L728.0 216.1 L730.0 215.4 L732.0 214.6 L734.0 213.6 L736.0 212.5 L738.0 211.1 L740.0 209.5 L742.0 207.6 L744.0 205.3 L746.0 202.7 L748.0 199.5 L750.0 195.8 L752.0 191.4 L754.0 186.3 L756.0 180.1 L758.0 172.9 L760.0 164.4 L762.0 154.3 L764.0 142.4 L766.0 128.3 L768.0 111.7 L770.0 92.0 L772.0 111.7 L774.0 128.3 L776.0 142.4 L778.0 154.3 L780.0 164.4 L782.0 172.9 L784.0 180.1 L786.0 186.3 L788.0 191.4 L790.0 195.8 L792.0 199.5 L794.0 202.7 L796.0 205.3 L798.0 207.6 L800.0 209.5 L802.0 211.1 L804.0 212.5 L806.0 213.6 L808.0 214.6 L810.0 215.4 L812.0 216.1 L814.0 216.7 L816.0 217.2 L818.0 217.7 L820.0 218.0 L822.0 218.3 L824.0 218.6 L826.0 218.8 L828.0 219.0 L830.0 219.1 " class="ln" style="stroke:var(--warm);stroke-width:2.4"/>
+<path d="M590 220 L830 220" class="ln"/>
+<text x="710.0" y="246" class="t t-s t-b" text-anchor="middle">curvas casi separadas: se nota</text>
+<text x="710.0" y="264" class="t t-s t-m" text-anchor="middle">protección débil, poco ruido</text>
+<text x="710.0" y="284" class="t t-xs t-m" text-anchor="middle" style="letter-spacing:0">escala b = 0,003125 años</text>
+<rect x="20" y="304" width="14" height="4" rx="2" style="fill:var(--accent)"/>
+<text x="40" y="310" class="t t-s" text-anchor="start">con la persona</text>
+<rect x="150" y="304" width="14" height="4" rx="2" style="fill:var(--warm)"/>
+<text x="170" y="310" class="t t-s" text-anchor="start">sin ella</text>
+<text x="840" y="326" class="t t-xs t-m" text-anchor="end" style="letter-spacing:0">Cada panel usa su propia escala horizontal.</text>
+</svg></div><figcaption><b>Dos mundos casi iguales.</b> Tres paneles, uno por cada valor de ε (0,1, 1 y 10). En cada uno, dos curvas de Laplace: el resultado publicado si una persona está en los datos y si no está (separadas por Δ = 0,03125 años). Con ε = 0,1 las curvas se superponen casi por completo: el resultado no delata a nadie, pero tiene mucho ruido. Con ε = 10 las curvas están casi separadas: el resultado es preciso, pero distingue con facilidad un mundo del otro. El factor máximo entre las dos probabilidades es e^ε: 1,1; 2,7 y 22.026.</figcaption></figure><div class="prose"><p>Hay dos hipótesis escondidas que conviene decir en voz alta. La primera: el rango de edades (0 a 100) debe ser <b>público y fijo</b>, no calculado de los datos, porque si no, el rango mismo delataría a alguien. La segunda: la protección vale para <b>una</b> publicación. Si publicas muchas estadísticas sobre los mismos datos, los errores se promedian y el ruido se cancela: por eso la garantía se <b>acumula</b>. Publicar dos veces con <span class="math">\varepsilon</span> cuesta <span class="math">2\varepsilon</span> en total. Es la idea del presupuesto.</p></div></section>
+<section><h2>El presupuesto de privacidad ε: cuánta exactitud se cambia por cuánta protección</h2><div class="prose"><p>El parámetro <span class="math">\varepsilon</span> es el botón entre dos perillas que no se pueden tener al máximo a la vez: <b>más protección</b> (menor <span class="math">\varepsilon</span>, más ruido, menos exactitud) o <b>más exactitud</b> (mayor <span class="math">\varepsilon</span>, menos ruido, menos protección). Se le llama <b>presupuesto de privacidad</b> (<i>privacy budget</i>) porque cada publicación gasta una parte, y cuando se agota, no se publica más sobre esos datos. Para el promedio de edad de la clínica:</p><div class="tbl"><table><thead><tr><th>ε</th><th>Escala del ruido <span class="math">b = 0{,}03125/\varepsilon</span></th><th>Error típico</th><th>Factor <span class="math">e^{\varepsilon}</span></th><th>Lectura</th></tr></thead><tbody><tr><td>0,01</td><td>3,125 años</td><td>unos 3 años</td><td>1,01</td><td>Protección muy fuerte, dato todavía útil</td></tr><tr><td>0,1</td><td>0,3125 años</td><td>unos 4 meses</td><td>1,11</td><td>Fuerte</td></tr><tr><td>1</td><td>0,03125 años</td><td>unos 11 días</td><td>2,72</td><td>Valor corriente en la práctica</td></tr><tr><td>10</td><td>0,003125 años</td><td>unas 27 horas</td><td>22.026</td><td>Protección muy débil</td></tr></tbody></table></div><p>El tamaño del grupo importa muchísimo. Con 3.200 pacientes, una persona mueve poco el promedio y se puede proteger sin dañarlo. Si la clínica quisiera publicar el promedio de edad <b>de un grupo de 32 personas</b> (los vacunados de un día), <span class="math">\Delta = 100/32 = 3{,}125</span> años y, con <span class="math">\varepsilon = 1</span>, el error típico sería de 3 años; con <span class="math">\varepsilon = 0{,}1</span>, de 31 años, y el promedio no serviría para nada. Las estadísticas de grupos pequeños son siempre las más caras de proteger. No hay una regla universal para elegir <span class="math">\varepsilon</span>: es una decisión de política (cuánta protección se exige y cuánta exactitud se necesita), y quien publica debería decir qué valor usó.</p></div><div class="lab" id="13-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve ε: el promedio de edad de los pacientes publicado con privacidad diferencial, y cómo cambian el error y la protección</h3></div><p class="hint">Un deslizador mueve ε de 0,01 a 10 (en escala logarítmica). Para cada valor, el laboratorio suma al promedio verdadero (41,6 años) un ruido de Laplace de escala 0,03125/ε, con una semilla fija: siempre verás los mismos números. Pulsa «Publicar otra vez» para ver cómo cambia el valor publicado y cuánto presupuesto se gasta. Las curvas de abajo muestran el mundo «con esta persona» y «sin ella»: cuanto más se superponen, más protegida está. Cambia el tamaño del grupo (3.200, 320 o 32) para ver por qué los grupos pequeños cuestan más.</p><style>
+[id="13-lab-3"] .pd13l3-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="13-lab-3"] .pd13l3-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="13-lab-3"] .pd13l3-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:start;margin-top:12px}
+[id="13-lab-3"] .pd13l3-kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font:500 .86rem var(--f-display);margin:0}
+[id="13-lab-3"] .pd13l3-kv dt{color:var(--muted)}
+[id="13-lab-3"] .pd13l3-kv dd{margin:0;font-family:var(--f-mono);font-weight:700;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+[id="13-lab-3"] .pd13l3-big{font:700 1.7rem var(--f-display);color:var(--accent);margin:0}
+[id="13-lab-3"] .pd13l3-big small{font:500 .85rem var(--f-body);color:var(--muted);display:block}
+[id="13-lab-3"] svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="13-lab-3"] .pd13l3-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .8rem var(--f-display);color:var(--muted);margin:6px 0 0}
+[id="13-lab-3"] .pd13l3-leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:3px}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="pd13l3-e">ε, el presupuesto de privacidad (más bajo = más protección)</label><output id="pd13l3-eo" for="pd13l3-e"></output>
+    <input type="range" id="pd13l3-e" min="0" max="300" step="1" value="200" aria-label="Valor de épsilon, en escala logarítmica de 0,01 a 10"></div>
+  <div class="opciones"><label>Tamaño del grupo del que se publica el promedio
+    <select id="pd13l3-n"><option value="3200" selected>3.200 pacientes (todos)</option><option value="320">320 pacientes</option><option value="32">32 pacientes</option></select></label></div>
+</div>
+<div class="btns" role="group" aria-label="Publicaciones">
+  <button type="button" class="primary" id="pd13l3-pub">Publicar otra vez</button>
+  <button type="button" id="pd13l3-rs">Reiniciar</button>
+</div>
+<div class="pd13l3-pan">
+  <div class="pd13l3-caja">
+    <span class="pd13l3-rot">Lo que publica la clínica</span>
+    <p class="pd13l3-big" id="pd13l3-pv"></p>
+    <dl class="pd13l3-kv" id="pd13l3-kv"></dl>
+  </div>
+  <div class="pd13l3-caja">
+    <span class="pd13l3-rot">¿Se nota si una persona está en los datos?</span>
+    <div id="pd13l3-svg" role="img" aria-label="Dos curvas de Laplace: el resultado publicado si una persona está en los datos y si no está"></div>
+    <p class="pd13l3-leg" aria-hidden="true"><span><i style="background:var(--accent)"></i>con la persona</span><span><i style="background:var(--warm)"></i>sin ella</span><span><i style="background:var(--ink)"></i>valor publicado</span></p>
+  </div>
+</div>
+<div class="readout texto" id="pd13l3-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">El promedio verdadero de edad es 41,6 años, con edades acotadas de 0 a 100. Una persona puede mover el promedio como mucho Δ = 100/n (con n = 3.200, Δ = 0,03125 años). El ruido es de Laplace con escala b = Δ/ε y la semilla es fija (mulberry32 con la semilla 2026), así que cada publicación numerada da siempre el mismo resultado. Con los tamaños de 320 y 32 pacientes el promedio verdadero se sigue tomando como 41,6 para poder comparar.</p></div></section>
+<section><h2>Donde ya se usa: el censo de Estados Unidos de 2020 y las estadísticas de los teléfonos</h2><div class="prose"><p>La privacidad diferencial no es solo teoría de laboratorio. El caso más grande es el <b>censo de Estados Unidos de 2020</b>. La oficina del censo comprobó, con pruebas internas, que las tablas publicadas en 2010 permitían reconstruir buena parte de los registros individuales: bastaba combinar miles de tablas publicadas sobre cada manzana. Para 2020 adoptó la privacidad diferencial. En junio de 2021 fijó el presupuesto total de los datos de redistribución de distritos en <span class="math">\varepsilon = 19{,}61</span> (17,14 para los datos de personas y 2,47 para los de viviendas), y lo repartió entre niveles geográficos y tablas con un algoritmo propio llamado TopDown.</p></div><div class="caso"><b>Un caso real</b><p>El censo de 2020 es el ejemplo de lo que cuesta. Un valor de <span class="math">\varepsilon</span> de 19,61 es alto frente a lo que se recomienda para publicar una sola estadística, pero se aplica a una cantidad enorme de tablas y niveles geográficos. Los usuarios del censo, como los planificadores de pueblos pequeños, advirtieron que el ruido afectaba a los datos de áreas pequeñas y de poblaciones minoritarias, justo donde más importa la exactitud. La oficina publicó datos de demostración con varios valores de ε para que los usuarios compararan. Es una discusión abierta: dónde poner el equilibrio entre privacidad y exactitud es una decisión política tanto como técnica.</p></div><div class="prose"><p>En los teléfonos y navegadores se usa la variante <b>local</b>: el ruido se añade <b>en tu dispositivo, antes de enviar nada</b>, como en la moneda de la encuesta. Así la empresa no ve nunca el dato verdadero de nadie y aun así puede estimar tendencias. Google lo usó desde 2014 en Chrome con una técnica llamada RAPPOR (<i>Randomized Aggregatable Privacy-Preserving Ordinal Response</i>) para saber qué configuraciones cambian los usuarios, y Apple describe un sistema parecido para sus estadísticas de uso (por ejemplo, qué emojis se usan más). Para quien quiera programar, hay bibliotecas de código abierto como la <b>biblioteca de privacidad diferencial de Google</b> y <b>OpenDP</b> (de la Universidad de Harvard y colaboradores), que ya traen el mecanismo de Laplace y la contabilidad del presupuesto.</p></div></section>
+<section><h2>Datos sintéticos: promesas y riesgos</h2><div class="prose"><p>Una última idea, popular y a menudo mal entendida: en vez de publicar los datos reales (aunque sean anonimizados), se publican <b>datos sintéticos</b> (<i>synthetic data</i>): filas inventadas por un modelo que aprendió, de los datos reales, cómo se relacionan la edad, el barrio y los diagnósticos. Si el modelo es bueno, la tabla nueva se parece estadísticamente a la real y <b>ninguna fila corresponde a una persona real</b>.</p><p>La promesa es atractiva: los investigadores reciben datos que se comportan como los verdaderos, sin el riesgo de buscar a una persona concreta. Pero «sintético» no es lo mismo que «anónimo». Los riesgos son tres:</p><ul><li><b>El modelo puede memorizar.</b> Si aprende demasiado bien un caso raro (un paciente de 105 años con una enfermedad poco común), lo reproduce casi igual, y la fila «inventada» es la de una persona real.</li><li><b>Ataques de pertenencia</b> (<i>membership inference</i>): con acceso al modelo o a los datos sintéticos, a veces se puede decir si una persona estuvo en los datos de entrenamiento.</li><li><b>Pérdida de lo que el modelo no vio.</b> Solo aparecen las relaciones que el modelo aprendió; lo inesperado, que es lo que un estudio quiere descubrir, puede perderse.</li></ul><p>Por eso los datos sintéticos serios se <b>combinan con las otras técnicas</b>: se entrenan con privacidad diferencial y se prueban midiendo cuánto se parece cada fila sintética a alguna real. Hay bibliotecas libres para generarlos (por ejemplo, SDV, <i>Synthetic Data Vault</i>), pero la regla es la misma de todo el capítulo: nada se llama anónimo hasta que se intentó reidentificar y no se pudo.</p></div><div class="ml"><b>En la práctica</b><p>La clínica recibe una solicitud de la universidad. Su delegado de protección de datos propone esta secuencia: (1) quitar nombre, cédula, teléfono y correo; (2) generalizar edad y código postal hasta k = 5 con una herramienta como ARX, y comprobar que ningún grupo tiene un solo diagnóstico; (3) si la universidad solo necesita estadísticas (cuántos casos por zona), publicar esas con privacidad diferencial en lugar de la tabla; (4) firmar un contrato que <b>prohíba intentar reidentificar</b> y limite el uso; y (5) guardar en el registro de actividades de tratamiento (capítulo 12) qué se compartió, con quién y con qué técnica. Ninguna técnica sola alcanza; juntas, sí reducen mucho el riesgo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Calcula tu k en una hoja de cálculo</h3></div><p>Vas a repetir, con fórmulas, lo que hace el laboratorio 13-lab-2: contar cuántas personas comparten cada combinación de datos (el k) y subirlo generalizando. Usa Google Sheets o Excel en línea, con una hoja nueva. Los datos son inventados: no uses datos reales.</p><ol class="steps"><li><span>Copia estas 20 filas, con su encabezado, y pégalas en la celda A1 (las cuatro columnas quedan en A, B, C y D, de la fila 1 a la 21). Si al pegar todo queda en una sola columna, usa «Datos &gt; Dividir texto en columnas» (en Excel, «Datos &gt; Texto en columnas»).</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">edad	cp	sexo	diagnostico</span>
+<span class="ln">26	17031	F	anemia</span>
+<span class="ln">22	17022	F	migraña</span>
+<span class="ln">22	17011	F	gastritis</span>
+<span class="ln">24	17011	F	alergia estacional</span>
+<span class="ln">21	17012	F	depresión</span>
+<span class="ln">27	18031	F	migraña</span>
+<span class="ln">28	18012	F	depresión</span>
+<span class="ln">22	18031	F	anemia</span>
+<span class="ln">21	18022	F	gastritis</span>
+<span class="ln">27	18012	F	lumbalgia</span>
+<span class="ln">22	17022	M	asma</span>
+<span class="ln">26	17031	M	asma</span>
+<span class="ln">21	17031	M	asma</span>
+<span class="ln">27	17031	M	asma</span>
+<span class="ln">28	17011	M	asma</span>
+<span class="ln">46	17022	F	hipotiroidismo</span>
+<span class="ln">42	17031	F	hipotiroidismo</span>
+<span class="ln">42	17021	F	hipotiroidismo</span>
+<span class="ln">42	17031	F	hipotiroidismo</span>
+<span class="ln">41	17021	F	hipotiroidismo</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 21 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>En E1 escribe «k» y en E2 esta fórmula, que cuenta cuántas filas tienen la misma edad, código postal y sexo que la fila 2. Arrástrala hasta E21. En Google Sheets en español usa <code>CONTAR.SI.CONJUNTO</code> y separa con punto y coma; en inglés es <code>COUNTIFS</code> y se separa con comas.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">=CONTAR.SI.CONJUNTO($A$2:$A$21;A2;$B$2:$B$21;B2;$C$2:$C$21;C2)</span>
+<span class="ln">=COUNTIFS($A$2:$A$21,A2,$B$2:$B$21,B2,$C$2:$C$21,C2)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>En F1 escribe «k mínimo» y en F2 <code>=MIN(E2:E21)</code>. Mira el resultado: es el k de la tabla tal como está.</span></li><li><span>Generaliza. En G1 escribe «década» y en G2 <code>=ENTERO(A2/10)*10</code> (en inglés, <code>=INT(A2/10)*10</code>). En H1 escribe «zona» y en H2 <code>=IZQUIERDA(B2;3)</code> (en inglés, <code>=LEFT(B2,3)</code>). Arrastra las dos hasta la fila 21.</span></li><li><span>En I1 escribe «k nuevo» y en I2 la misma cuenta de antes, pero sobre las columnas G, H y C: <code>=CONTAR.SI.CONJUNTO($G$2:$G$21;G2;$H$2:$H$21;H2;$C$2:$C$21;C2)</code> (en inglés, <code>=COUNTIFS($G$2:$G$21,G2,$H$2:$H$21,H2,$C$2:$C$21,C2)</code>). Arrástrala y calcula el mínimo en J2 con <code>=MIN(I2:I21)</code>.</span></li><li><span>Mira la diversidad. En K1 escribe «mismo diagnóstico» y en K2 <code>=CONTAR.SI.CONJUNTO($G$2:$G$21;G2;$H$2:$H$21;H2;$C$2:$C$21;C2;$D$2:$D$21;D2)</code> (en inglés, <code>COUNTIFS</code> con comas). Arrástrala. Donde K sea igual a I, todo el grupo comparte el mismo diagnóstico.</span></li></ol><p><b>Qué observar:</b> al principio, 18 de las 20 filas tienen k = 1 (el k mínimo es 1): cada una es única por su edad, código postal y sexo. Tras generalizar, el k mínimo es 5, en cuatro grupos de cinco filas. Pero en dos de esos grupos (los cinco hombres de veintitantos y las cinco mujeres de cuarenta y tantos) K también vale 5: las cinco filas tienen el mismo diagnóstico, asma y hipotiroidismo. Su l es 1: son k-anónimos y aun así revelan el diagnóstico de quien esté ahí. Es la razón de la l-diversidad. Si tus números no coinciden, revisa el separador de las fórmulas y que los datos empiecen en A1.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Publica un promedio con ruido de Laplace en tu computador, con Python</h3></div><p>Vas a escribir un programa corto que hace lo que hace el laboratorio 13-lab-3 y que no usa ninguna biblioteca. Necesitas Python 3 (si nunca abriste una terminal, mira <a href="https://aaramirez.github.io/linea-de-comandos/01-que-es-la-terminal.html" target="_blank" rel="noopener">Línea de comandos</a>). Trabaja con datos inventados: no uses datos reales.</p><p>Guarda este programa como <code>ruido.py</code>. Si no tienes un editor, abre el Bloc de notas (en macOS, TextEdit en modo «texto sin formato»; en Linux, cualquier editor de texto), pega el programa, elige «Guardar como», escribe <code>ruido.py</code> entre comillas y en «Tipo» elige «Todos los archivos»: así no queda como <code>ruido.py.txt</code>. Guárdalo en una carpeta que puedas abrir con la terminal, como Documentos, y colócate en ella antes de ejecutarlo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import math</span>
+<span class="ln">import random</span>
+<span class="ln"></span>
+<span class="ln">verdadero = 41.6            # promedio de edad de los 3.200 pacientes (dato de ejemplo)</span>
+<span class="ln">n = 3200</span>
+<span class="ln">sensibilidad = 100 / n      # una persona mueve el promedio, a lo sumo, 100/3200 = 0,03125</span>
+<span class="ln">azar = random.Random(2026)  # semilla fija: siempre salen los mismos números</span>
+<span class="ln"></span>
+<span class="ln">def laplace(escala):</span>
+<span class="ln">    u = azar.random() - 0.5</span>
+<span class="ln">    return -escala * math.copysign(1, u) * math.log(1 - 2 * abs(u))</span>
+<span class="ln"></span>
+<span class="ln">for epsilon in (0.01, 0.1, 1, 10):</span>
+<span class="ln">    escala = sensibilidad / epsilon</span>
+<span class="ln">    print(f"epsilon={epsilon:&lt;5} escala={escala:.5f} publicado={verdadero + laplace(escala):.3f}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python ruido.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 ruido.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Después cambia <code>n = 3200</code> por <code>n = 32</code> y vuelve a ejecutarlo.</p><p><b>Qué observar:</b> con <code>n = 3200</code> y la semilla 2026, <code>epsilon=0.01</code> publica 37.117 (unos 4,5 años por debajo del verdadero, coherente con una escala de 3,125) y con 0.1, 1 y 10 el valor sale entre 41.601 y 41.604. Cuidado con esa coincidencia: es un efecto de esta semilla, que da números al azar muy pequeños, y no la regla. Con <code>epsilon=0.1</code> la escala es 0,3125 y el error típico es de unos 0,3 años (unos 4 meses); con 1 es de unos 0,03 años y con 10, de unos 0,003. Cambia la semilla y verás errores de ese tamaño, no siempre tan cercanos a 41,6. Con <code>n = 32</code> la escala del ruido es cien veces mayor y con <code>epsilon=0.01</code> sale −406.674, una edad imposible: los grupos pequeños se pagan caro. Tu salida debe coincidir con estas cifras, porque la semilla es fija; cambia el número de <code>Random(2026)</code> y verás otros valores con la misma escala.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p>Anonimizar no es borrar el nombre: es garantizar que nadie pueda volver a la persona, ni cruzando con otros datos. Quitar el nombre es seudonimizar, y el dato sigue siendo personal. El k-anonimato generaliza hasta que cada persona se confunde con otras, la l-diversidad vigila que ese grupo no comparta el mismo diagnóstico, y la privacidad diferencial protege la respuesta con ruido medido por un presupuesto ε. Ninguna técnica sola alcanza, y ningún dato se llama anónimo antes de intentar reidentificarlo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre seudonimizar y anonimizar, y por qué la ley trata distinto a cada una?</summary><p>Seudonimizar reemplaza identificadores por códigos y quien tiene la tabla puede revertirlo, así que el dato sigue siendo personal; anonimizar hace imposible volver a la persona y por eso queda fuera de la ley.</p></details><details><summary>¿Por qué reemplazar la cédula por su hash SHA-256 no anonimiza?</summary><p>Porque hay pocas cédulas posibles: se calcula el hash de todas y se compara.</p></details><details><summary>En el laboratorio, ¿por qué cruzar solo por sexo no identifica a nadie y cruzar por edad, código postal y sexo identifica a 14?</summary><p>Porque el sexo tiene solo dos valores y todos se repiten muchas veces; la combinación de los tres campos aparece pocas veces, y en 14 casos una sola vez.</p></details><details><summary>Una tabla es 5-anónima pero en un grupo las cinco personas tienen asma. ¿Qué se puede saber de alguien de ese grupo y qué técnica lo evita?</summary><p>Se sabe que tiene asma, aunque no cuál de las cinco es; lo evita pedir l-diversidad (al menos l valores distintos del atributo sensible por grupo).</p></details><details><summary>¿Qué significa que un promedio se publique con ε = 0,1?</summary><p>Que la probabilidad de ver cualquier resultado cambia como mucho en un factor e^0,1 ≈ 1,1 si una persona entra o sale de los datos: el ruido es grande y la protección fuerte.</p></details><details><summary>¿Por qué publicar el mismo promedio muchas veces con ruido nuevo daña la privacidad?</summary><p>Porque el promedio de los valores publicados cancela el ruido y se acerca al verdadero: cada publicación gasta parte del presupuesto.</p></details><details><summary>¿Por qué un dato sintético puede no ser anónimo?</summary><p>Porque el modelo puede memorizar y reproducir filas reales, sobre todo las raras.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la distribución de Laplace y en qué se diferencia de la normal?<small>Pista: busca «Laplace distribution double exponential».</small></li><li>¿Qué es el «mecanismo gaussiano» y cuándo se prefiere a Laplace?<small>Pista: busca «Gaussian mechanism differential privacy (ε, δ)».</small></li><li>¿Qué es un ataque de reconstrucción de una base de datos a partir de estadísticas publicadas?<small>Pista: busca «Dinur Nissim reconstruction attack».</small></li><li>¿Cómo funciona DP-SGD (<i>differentially private stochastic gradient descent</i>) para entrenar modelos con privacidad diferencial?<small>Pista: busca «Abadi deep learning with differential privacy».</small></li><li>¿Qué decía la guía del Grupo de Trabajo del Artículo 29 sobre técnicas de anonimización (2014) y qué tres riesgos señalaba?<small>Pista: busca «Opinion 05/2014 on anonymisation techniques singling out linkability inference».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://dataprivacylab.org/projects/identifiability/paper1.pdf" target="_blank" rel="noopener">Sweeney: «Simple Demographics Often Identify People Uniquely» (2000) <small>la cifra del 87 %, en inglés</small></a><a class="vid" href="https://epic.org/wp-content/uploads/privacy/reidentification/Sweeney_Article.pdf" target="_blank" rel="noopener">Sweeney: «k-anonymity: a model for protecting privacy» (2002) <small>incluye el caso del gobernador Weld, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/cs/0610105" target="_blank" rel="noopener">Narayanan y Shmatikov sobre el conjunto de datos del Premio Netflix <small>la desanonimización de 500.000 suscriptores, en inglés</small></a><a class="vid" href="https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf" target="_blank" rel="noopener">Dwork y Roth: «The Algorithmic Foundations of Differential Privacy» <small>el libro de referencia, en inglés</small></a><a class="vid" href="https://www.census.gov/newsroom/press-releases/2021/2020-census-key-parameters.html" target="_blank" rel="noopener">Oficina del Censo de EE. UU.: parámetros clave del censo de 2020 <small>el presupuesto ε = 19,61, en inglés</small></a><a class="vid" href="https://arx.deidentifier.org/" target="_blank" rel="noopener">ARX, herramienta de anonimización de datos <small>programa libre con k-anonimato, l-diversidad y t-cercanía, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="13-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const TABLA=[[26, "17031", "F", "anemia"], [22, "17022", "F", "migraña"], [22, "17011", "F", "gastritis"], [24, "17011", "F", "alergia estacional"], [21, "17012", "F", "depresión"], [27, "18031", "F", "migraña"], [28, "18012", "F", "depresión"], [22, "18031", "F", "anemia"], [21, "18022", "F", "gastritis"], [27, "18012", "F", "lumbalgia"], [22, "17022", "M", "asma"], [26, "17031", "M", "asma"], [21, "17031", "M", "asma"], [27, "17031", "M", "asma"], [28, "17011", "M", "asma"], [46, "17022", "F", "hipotiroidismo"], [42, "17031", "F", "hipotiroidismo"], [42, "17021", "F", "hipotiroidismo"], [42, "17031", "F", "hipotiroidismo"], [41, "17021", "F", "hipotiroidismo"]];
+const PADRON=[["Celeste Benítez", 46, "17021", "F"], ["Maite Benítez", 28, "18012", "F"], ["Norberto Benítez", 24, "17011", "M"], ["Rosalba Benítez", 42, "17031", "F"], ["Celeste Cárdenas", 27, "18012", "F"], ["Fabián Cárdenas", 24, "17012", "M"], ["Maite Cárdenas", 22, "17011", "F"], ["Rosalba Cárdenas", 22, "18031", "F"], ["Celeste Duarte", 21, "17012", "F"], ["Fabián Duarte", 28, "17011", "M"], ["Maite Duarte", 42, "17021", "F"], ["Rosalba Duarte", 28, "18012", "F"], ["Celeste Lozada", 21, "18022", "F"], ["Maite Lozada", 22, "18031", "F"], ["Norberto Lozada", 22, "17022", "M"], ["Rosalba Lozada", 46, "17022", "F"], ["Celeste Ochoa", 41, "17021", "F"], ["Leandro Ochoa", 27, "17031", "M"], ["Maite Ochoa", 21, "18022", "F"], ["Rosalba Ochoa", 24, "17011", "F"], ["Celeste Quintero", 42, "17031", "F"], ["Maite Quintero", 26, "17031", "F"], ["Rosalba Quintero", 46, "17040", "F"], ["Ulises Quintero", 21, "17031", "M"], ["Celeste Rengifo", 27, "18031", "F"], ["Leandro Rengifo", 26, "17031", "M"], ["Maite Rengifo", 41, "17021", "F"], ["Norberto Rengifo", 23, "17012", "M"], ["Rosalba Rengifo", 22, "17022", "F"]];
+let sel=-1;
+function campos(){return [$('#pd13l1-e').checked,$('#pd13l1-c').checked,$('#pd13l1-s').checked];}
+function clave(r,u){return (u[0]?r[0]:'')+'|'+(u[1]?r[1]:'')+'|'+(u[2]?r[2]:'');}
+/* PADRON: [nombre, edad, cp, sexo]; TABLA: [edad, cp, sexo, dx] */
+function coincide(i,u){const k=clave(TABLA[i],u);const m=[];PADRON.forEach((p,j)=>{if(clave([p[1],p[2],p[3]],u)===k)m.push(j);});return m;}
+function th(tr,t){const e=document.createElement('th');e.textContent=t;tr.appendChild(e);}
+function td(tr,t,c){const e=document.createElement('td');e.textContent=t;if(c)e.className=c;tr.appendChild(e);return e;}
+function pinta(){
+  const u=campos();
+  const t=$('#pd13l1-t');t.textContent='';
+  let h=document.createElement('tr');['n.º','edad','cód. postal','sexo','diagnóstico','nombre'].forEach(x=>th(h,x));t.appendChild(h);
+  let ident=0;const co=sel>=0?coincide(sel,u):[];
+  TABLA.forEach((r,i)=>{
+    const m=coincide(i,u);const id=m.length===1;if(id)ident++;
+    const tr=document.createElement('tr');tr.className=(id?'id':'am')+(i===sel?' sel':'');
+    const c0=document.createElement('td');const b=document.createElement('button');b.type='button';b.className='pd13l1-fb';b.textContent=String(i+1);
+    b.setAttribute('aria-label','Fila '+(i+1)+', ver con quién coincide');b.addEventListener('click',()=>{sel=i;pinta();});c0.appendChild(b);tr.appendChild(c0);
+    td(tr,String(r[0]));td(tr,r[1]);td(tr,r[2]);td(tr,r[3]);
+    td(tr,id?PADRON[m[0]][0]:(m.length?m.length+' posibles':'—'),id?'nm':'');
+    t.appendChild(tr);
+  });
+  const p=$('#pd13l1-p');p.textContent='';
+  h=document.createElement('tr');['nombre','edad','cód. postal','sexo'].forEach(x=>th(h,x));p.appendChild(h);
+  PADRON.forEach((r,j)=>{const tr=document.createElement('tr');if(co.indexOf(j)>=0)tr.className='co';td(tr,r[0],'nm');td(tr,String(r[1]));td(tr,r[2]);td(tr,r[3]);p.appendChild(tr);});
+  const n=$('#pd13l1-n');n.textContent='';n.appendChild(document.createTextNode(ident+' de 20 identificados '));
+  const sm=document.createElement('small');sm.textContent='(el diagnóstico de esas personas ya tiene nombre)';n.appendChild(sm);
+  const o=$('#pd13l1-out');o.textContent='';const sp=document.createElement('span');
+  const us=[u[0]?'edad':null,u[1]?'código postal':null,u[2]?'sexo':null].filter(Boolean);
+  let tx=us.length?('Cruzas por '+us.join(', ')+': '+ident+' de 20 pacientes quedan identificados. '):'No cruzas por ningún campo: todos coinciden con todos y nadie queda identificado. ';
+  if(us.length===3)tx+='Los otros '+(20-ident)+' comparten su combinación con otra persona del padrón y el cruce no puede decidir entre ellas.';
+  else if(us.length&&ident<3)tx+='Con tan pocos campos casi nadie es único: son los tres juntos los que identifican.';
+  else if(us.length)tx+='Con '+us.length+' campos ya hay personas únicas; agregar el que falta suma más.';
+  if(sel>=0){const m=co;tx+=' Fila '+(sel+1)+' ('+TABLA[sel][3]+'): '+(m.length===1?'apunta solo a '+PADRON[m[0]][0]+', y su diagnóstico queda a la vista.':(m.length?'coincide con '+m.length+' personas del padrón ('+m.map(j=>PADRON[j][0]).join(', ')+'): no se puede decidir cuál.':'no coincide con nadie.'));}
+  sp.textContent=tx;o.appendChild(sp);
+}
+['e','c','s'].forEach(x=>$('#pd13l1-'+x).addEventListener('change',pinta));
+pinta();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="13-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const TABLA=[[26, "17031", "F", "anemia"], [22, "17022", "F", "migraña"], [22, "17011", "F", "gastritis"], [24, "17011", "F", "alergia estacional"], [21, "17012", "F", "depresión"], [27, "18031", "F", "migraña"], [28, "18012", "F", "depresión"], [22, "18031", "F", "anemia"], [21, "18022", "F", "gastritis"], [27, "18012", "F", "lumbalgia"], [22, "17022", "M", "asma"], [26, "17031", "M", "asma"], [21, "17031", "M", "asma"], [27, "17031", "M", "asma"], [28, "17011", "M", "asma"], [46, "17022", "F", "hipotiroidismo"], [42, "17031", "F", "hipotiroidismo"], [42, "17021", "F", "hipotiroidismo"], [42, "17031", "F", "hipotiroidismo"], [41, "17021", "F", "hipotiroidismo"]];
+function ga(e,l){if(l===0)return String(e);if(l===1){const a=5*Math.floor(e/5);return a+'–'+(a+4);}if(l===2){const a=10*Math.floor(e/10);return a+'–'+(a+9);}if(l===3){const a=20*Math.floor(e/20);return a+'–'+(a+19);}return '0–100';}
+function gc(c,l){return c.slice(0,5-l)+'*'.repeat(l);}
+function pinta(){
+  const la=+$('#pd13l2-a').value,lc=+$('#pd13l2-c').value,ls=+$('#pd13l2-s').value;
+  const filas=TABLA.map((r,i)=>({i:i,a:ga(r[0],la),c:gc(r[1],lc),s:ls?'*':r[2],d:r[3]}));
+  const grupos={};
+  filas.forEach(f=>{const k=f.a+'|'+f.c+'|'+f.s;(grupos[k]=grupos[k]||[]).push(f);});
+  const claves=Object.keys(grupos).sort();
+  const k=Math.min.apply(null,claves.map(x=>grupos[x].length));
+  let lmin=99;claves.forEach(x=>{const n=new Set(grupos[x].map(f=>f.d)).size;if(n<lmin)lmin=n;});
+  const info=100*(1-(la/4+lc/5+ls)/3);
+  const t=$('#pd13l2-t');t.textContent='';
+  let h=document.createElement('tr');['grupo','edad','cód. postal','sexo','diagnóstico'].forEach(x=>{const e=document.createElement('th');e.textContent=x;h.appendChild(e);});t.appendChild(h);
+  claves.forEach((x,gi)=>{
+    grupos[x].forEach((f,j)=>{
+      const tr=document.createElement('tr');tr.className='g'+(gi%4)+(j===0?' ini':'');
+      [j===0?'n='+grupos[x].length:'',f.a,f.c,f.s,f.d].forEach(v=>{const e=document.createElement('td');e.textContent=v;tr.appendChild(e);});
+      t.appendChild(tr);
+    });
+  });
+  $('#pd13l2-vk').textContent=k+(k>=5?' (llega a 5)':' (falta para 5)');
+  $('#pd13l2-bk').style.width=Math.min(100,100*k/5)+'%';
+  $('#pd13l2-vi').textContent=info.toLocaleString('es',{maximumFractionDigits:0})+' %';
+  $('#pd13l2-bi').style.width=info+'%';
+  $('#pd13l2-vl').textContent=String(lmin);
+  $('#pd13l2-bl').style.width=Math.min(100,100*lmin/5)+'%';
+  $('#pd13l2-g').textContent=claves.length+' grupos de entre '+Math.min.apply(null,claves.map(x=>grupos[x].length))+' y '+Math.max.apply(null,claves.map(x=>grupos[x].length))+' personas.';
+  const homog=claves.filter(x=>new Set(grupos[x].map(f=>f.d)).size===1&&grupos[x].length>1).length;
+  const o=$('#pd13l2-out');o.textContent='';const sp=document.createElement('span');
+  let tx;
+  if(k===1)tx='k = 1: hay filas únicas. Sigue siendo la tabla del laboratorio anterior: quien conozca la edad, el código postal y el sexo de alguien encuentra su fila.';
+  else if(k<5)tx='k = '+k+': cada persona se confunde con al menos '+(k-1)+' más, pero todavía no con cuatro. Generaliza un poco más para llegar a 5.';
+  else tx='k = '+k+' con '+claves.length+' grupos y '+info.toLocaleString('es',{maximumFractionDigits:0})+' % de la información conservada. Quien intente identificar a alguien acierta, como mucho, 1 de cada '+k+' veces.';
+  if(k>=5&&la===2&&lc===2&&ls===0)tx+=' Es la generalización mínima: con menos no se llega a k = 5.';
+  else if(k>=5)tx+=' Se puede llegar a k = 5 con más información conservada: prueba con menos generalización.';
+  if(k>=5&&homog>0)tx+=' Aun así, en '+homog+' grupo'+(homog>1?'s':'')+' las cinco personas tienen el mismo diagnóstico (l = 1): quien sepa que alguien está ahí sabe su diagnóstico sin saber cuál de las cinco es. Por eso hace falta l-diversidad.';
+  sp.textContent=tx;o.appendChild(sp);
+}
+['a','c','s'].forEach(x=>$('#pd13l2-'+x).addEventListener('change',pinta));
+function pon(a,c,s){$('#pd13l2-a').value=a;$('#pd13l2-c').value=c;$('#pd13l2-s').value=s;pinta();}
+$('#pd13l2-ex').addEventListener('click',()=>pon(0,0,0));
+$('#pd13l2-mn').addEventListener('click',()=>pon(2,2,0));
+$('#pd13l2-rs').addEventListener('click',()=>pon(0,0,0));
+pinta();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="13-lab-3"]');
+const $=s=>raiz.querySelector(s);
+const VERD=41.6;
+function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const R=mul(2026);const U=[];for(let i=0;i<400;i++)U.push(R());
+function lap(u){const v=u-0.5;return -Math.sign(v)*Math.log(1-2*Math.abs(v));}  /* Laplace de escala 1 */
+let j=0;
+const fm=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+function eps(){return Math.pow(10,(+$('#pd13l3-e').value)/100-2);}
+function fe(e){return e<0.1?f(e,3):(e<1?f(e,2):f(e,1));}
+function fmtErr(b){if(b>=1)return f(b,1)+' años';const d=b*365;if(d>=1)return f(d,d<10?1:0)+' días';return f(d*24,1)+' horas';}
+const NS='http://www.w3.org/2000/svg';
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function dib(b,delta,ruido){
+  const c=$('#pd13l3-svg');c.textContent='';
+  const W=420,H=190,x0=20,x1=400,yb=150,ya=26;
+  const s=el('svg',{viewBox:'0 0 '+W+' '+H},c);
+  const xmin=-5*b,xmax=5*b+delta;const X=x=>x0+(x-xmin)/(xmax-xmin)*(x1-x0);
+  const pico=1/(2*b);const Y=d=>yb-d/pico*(yb-ya);
+  [[0,'var(--accent)'],[delta,'var(--warm)']].forEach(a=>{
+    let d='';for(let i=0;i<=120;i++){const x=xmin+(xmax-xmin)*i/120;const v=1/(2*b)*Math.exp(-Math.abs(x-a[0])/b);d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(v).toFixed(1);}
+    el('path',{d:d,fill:'none',style:'stroke:'+a[1]+';stroke-width:2.4'},s);
+  });
+  el('line',{x1:x0,y1:yb,x2:x1,y2:yb,style:'stroke:var(--line);stroke-width:1.4'},s);
+  const pr=Math.max(xmin,Math.min(xmax,ruido));
+  el('line',{x1:X(pr),y1:ya-8,x2:X(pr),y2:yb,style:'stroke:var(--ink);stroke-width:1.8;stroke-dasharray:4 3'},s);
+  const t1=el('text',{x:Math.min(Math.max(X(pr),70),W-70),y:ya-12,'text-anchor':'middle',style:'fill:var(--ink);font-size:11px;font-weight:700'},s);t1.textContent='publicado: '+f(VERD+ruido,3);
+  const t2=el('text',{x:x0,y:yb+16,'text-anchor':'start',style:'fill:var(--muted);font-size:10px'},s);t2.textContent=f(VERD+xmin,delta>b*4?4:2);
+  const t3=el('text',{x:x1,y:yb+16,'text-anchor':'end',style:'fill:var(--muted);font-size:10px'},s);t3.textContent=f(VERD+xmax,delta>b*4?4:2);
+  const t4=el('text',{x:(x0+x1)/2,y:yb+32,'text-anchor':'middle',style:'fill:var(--muted);font-size:11px'},s);t4.textContent='promedio de edad publicado (años)';
+  const dx=X(delta)-X(0);
+  if(dx>26){el('line',{x1:X(0),y1:yb-6,x2:X(delta),y2:yb-6,style:'stroke:var(--muted);stroke-width:1.4'},s);const t5=el('text',{x:(X(0)+X(delta))/2,y:yb-10,'text-anchor':'middle',style:'fill:var(--muted);font-size:10px'},s);t5.textContent='Δ';}
+}
+function pinta(){
+  const e=eps(),n=+$('#pd13l3-n').value,delta=100/n,b=delta/e;
+  $('#pd13l3-eo').textContent='ε = '+fe(e);
+  const ruidos=[];for(let i=0;i<=j;i++)ruidos.push(b*lap(U[i]));
+  const ult=ruidos[j];const pubs=ruidos.map(r=>VERD+r);const media=pubs.reduce((a,x)=>a+x,0)/pubs.length;
+  const pv=$('#pd13l3-pv');pv.textContent='';pv.appendChild(document.createTextNode(f(VERD+ult,3)+' años'));
+  const sm=document.createElement('small');sm.textContent='publicación n.º '+(j+1)+' · el promedio verdadero es 41,6';pv.appendChild(sm);
+  const kv=$('#pd13l3-kv');kv.textContent='';
+  [['Error de esta publicación',fmtErr(Math.abs(ult))],['Error típico (la escala b = Δ/ε)',fmtErr(b)],['Sensibilidad Δ = 100/'+fm(n),f(delta,5)+' años'],
+   ['Mayor razón entre «con» y «sin» (e^ε)',e<2?f(Math.exp(e),2):f(Math.exp(e),0)],['Publicaciones hechas',String(j+1)],['Presupuesto gastado',f((j+1)*e,e<0.1?3:2)],
+   ['Promedio de las '+(j+1)+' publicaciones',f(media,3)+' años']].forEach(a=>{const dt=document.createElement('dt');dt.textContent=a[0];const dd=document.createElement('dd');dd.textContent=a[1];kv.appendChild(dt);kv.appendChild(dd);});
+  dib(b,delta,ult);
+  const o=$('#pd13l3-out');o.textContent='';const sp=document.createElement('span');
+  let tx='Con ε = '+fe(e)+' y '+fm(n)+' pacientes, el ruido típico es de '+fmtErr(b)+'. ';
+  if(e<=0.05)tx+='Protección muy fuerte: las dos curvas casi coinciden, y mirando el resultado no se puede decir si una persona estaba en los datos. ';
+  else if(e<=0.5)tx+='Protección fuerte: las curvas se superponen casi por completo. ';
+  else if(e<=3)tx+='Protección moderada: las curvas se parecen, pero se ven distintas. Es el rango que se usa en muchos despliegues. ';
+  else tx+='Protección débil: las curvas casi se separan, y el resultado permite distinguir con facilidad el mundo «con ella» del mundo «sin ella». ';
+  if(b>3)tx+='Pero el ruido ('+fmtErr(b)+') ya es grande frente a un promedio de 41,6 años: el dato casi no sirve.';
+  else if(b<0.1)tx+='Y el error es pequeño: la clínica casi no pierde exactitud.';
+  if(n<3200)tx+=' Con un grupo más pequeño una persona pesa más en el promedio (Δ = '+f(delta,3)+'), así que el mismo ε da más ruido.';
+  if(j>0)tx+=' Llevas '+(j+1)+' publicaciones: su promedio es '+f(media,3)+', más cerca de 41,6 que cada una sola, y ya gastaste '+f((j+1)*e,2)+' de presupuesto.';
+  sp.textContent=tx;o.appendChild(sp);
+}
+$('#pd13l3-e').addEventListener('input',pinta);
+$('#pd13l3-n').addEventListener('change',pinta);
+$('#pd13l3-pub').addEventListener('click',()=>{if(j<U.length-1)j++;pinta();});
+$('#pd13l3-rs').addEventListener('click',()=>{j=0;$('#pd13l3-e').value=200;$('#pd13l3-n').value='3200';pinta();});
+pinta();
+})();
+</script>
+</body>
+</html>

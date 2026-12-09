@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cifrado en reposo · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cifrado-en-reposo">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 14</span><h1>Cifrado en reposo: discos, archivos, copias y la nube</h1><p class="lede">El capítulo anterior cuidó el camino. Este cuida el lugar donde el dato duerme: el disco del portátil que alguien olvida en un taxi, el teléfono que se cae del bolsillo, la planilla de nómina que viaja por correo, las copias de seguridad y la carpeta de la nube. Verás qué es cifrar un disco y un archivo, por qué la clave nunca debe viajar en el mismo correo que el archivo, quién tiene las llaves de lo que guardas en la nube, cuántas copias hacen falta para que un incendio o un ransomware no acabe con todo, y por qué «borrar» casi nunca borra.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>El portátil olvidado en el taxi: cifrado de disco con BitLocker, FileVault y LUKS</h2><div class="prose"><p>Un dato <b>en reposo</b> (<i>data at rest</i>) es el que está guardado: en el disco de un computador, en la memoria de un teléfono, en un archivo, en una copia de seguridad, en un servidor. Es el compañero del dato en tránsito del capítulo 4. Y tiene un riesgo distinto: no lo escucha nadie por el camino, <b>lo lleva quien se lleva el aparato</b>.</p><p>Piensa en una médica de la clínica que olvida su portátil en un taxi. Dentro hay correo, la agenda, hojas de cálculo con datos de pacientes y, quizá, la planilla de nómina. Quien lo encuentre puede no saber la contraseña de Windows, pero eso no importa: <b>saca el disco, lo conecta a otro computador como si fuera una memoria USB y lo lee entero</b>. La contraseña del sistema protege la puerta de entrada; el disco, por detrás, está abierto.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una casa con puerta blindada y todas las paredes de papel. La contraseña de inicio de sesión es la puerta: sirve si entras por ahí. Pero quien lleva la casa entera a otro lugar no entra por la puerta, rompe la pared. Cifrar el disco es <b>construir las paredes con una caja fuerte</b>: da igual por dónde intentes entrar si no tienes la llave.</p></div><div class="prose"><p>El <b>cifrado de disco completo</b> (<i>full-disk encryption</i>) cierra con AES (<i>Advanced Encryption Standard</i>, capítulo 3) todo lo que hay en el disco: cuando el sistema está apagado o bloqueado, el contenido es una masa de bytes sin sentido. Cada sistema trae el suyo, y los tres son el mismo candado con distinto nombre:</p><ul><li><b>BitLocker</b>, de Windows. Viene en las ediciones Pro, Enterprise y Education; Windows Home y muchos equipos nuevos traen una versión llamada «Cifrado del dispositivo» (<i>device encryption</i>), que se activa al iniciar sesión con una cuenta de Microsoft. La llave de cifrado la guarda un chip del equipo, el <b>TPM</b> (<i>Trusted Platform Module</i>, módulo de plataforma confiable), y solo la entrega si el sistema arranca sin alteraciones.</li><li><b>FileVault</b>, de macOS. Cifra el disco con AES en modo XTS (el modo pensado para discos) y la llave se protege con la contraseña de tu cuenta.</li><li><b>LUKS</b> (<i>Linux Unified Key Setup</i>), de Linux, con el módulo <code>dm-crypt</code>. Muchas distribuciones ofrecen activarlo al instalar el sistema.</li></ul><p>Los tres crean además una <b>clave de recuperación</b> (<i>recovery key</i>), un código largo que sirve si olvidas la contraseña o el equipo falla. Esa clave es como una llave de repuesto: <b>no la guardes en el mismo portátil</b>, y no la pierdas: sin ella y sin contraseña, nadie abre el disco, ni tú ni el fabricante.</p></div><figure class="fig fig-comparacion" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:760px" role="img" aria-label="El portátil olvidado en el taxi, con y sin cifrado de disco. A la izquierda, sin cifrar: el ladrón saca el disco, lo conecta a su equipo y lee la planilla de nómina y las historias clínicas. A la derecha, con BitLocker, FileVault o LUKS: el ladrón hace lo mismo pero solo ve bytes sin sentido, porque la llave no está en el disco: la protegen el chip de seguridad del equipo y la contraseña de quien inicia sesión." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f051-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f051-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f051-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f051-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f051-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">DISCO SIN CIFRAR Y CON CIFRAR: LO QUE LEE QUIEN SE QUEDA CON EL PORTÁTIL</text>
+<text x="20" y="52" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">SIN CIFRAR</text>
+<rect x="10" y="62" width="430" height="60" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="225.0" y="96.0" class="t t-s t-b" text-anchor="middle">Portátil de la clínica, olvidado en el taxi</text>
+<line x1="225" y1="124" x2="225" y2="152" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f051-w)"/>
+<rect x="10" y="154" width="430" height="60" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="225.0" y="188.0" class="t t-s t-b" text-anchor="middle">El ladrón saca el disco y lo conecta a su equipo</text>
+<line x1="225" y1="216" x2="225" y2="244" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f051-w)"/>
+<text x="470" y="52" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">CON BITLOCKER, FILEVAULT O LUKS</text>
+<rect x="460" y="62" width="430" height="60" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="675.0" y="96.0" class="t t-s t-b" text-anchor="middle">Portátil de la clínica, olvidado en el taxi</text>
+<line x1="675" y1="124" x2="675" y2="152" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f051-g)"/>
+<rect x="460" y="154" width="430" height="60" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="675.0" y="188.0" class="t t-s t-b" text-anchor="middle">El ladrón saca el disco y lo conecta a su equipo</text>
+<line x1="675" y1="216" x2="675" y2="244" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f051-g)"/>
+<rect x="10" y="246" width="430" height="84" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="225.0" y="272" class="t t-s t-b" text-anchor="middle">Lee todo</text>
+<text x="225.0" y="288" class="t t-s" text-anchor="middle">nomina-2026-11.xlsx</text>
+<text x="225.0" y="304" class="t t-s" text-anchor="middle">historias clínicas, correo guardado</text>
+<rect x="460" y="246" width="430" height="84" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="675.0" y="272" class="t t-s t-b" text-anchor="middle">Solo ve bytes sin sentido</text>
+<text x="675.0" y="288" class="t t-s" text-anchor="middle">9f 3a c1 07 e4 b2 5d 88…</text>
+<text x="675.0" y="304" class="t t-s" text-anchor="middle">sin la llave no se puede abrir</text>
+<use href="#i-candado" x="850" y="250" width="26" height="26" class="ico" style="color:var(--good)"/>
+<text x="450" y="358" class="t t-s t-b" text-anchor="middle">La llave no está en el disco: la protegen el chip de seguridad del equipo (TPM) y tu contraseña o PIN.</text>
+<text x="450" y="380" class="t t-s" text-anchor="middle">Por eso un portátil perdido es un susto y no una filtración de datos.</text>
+</svg></div><figcaption><b>El portátil en el taxi.</b> A la izquierda, un disco sin cifrar: el ladrón lo conecta a su equipo y lee la planilla de nómina y las historias clínicas. A la derecha, con BitLocker, FileVault o LUKS: el ladrón hace lo mismo y solo ve bytes sin sentido, porque la llave no está en el disco (la protegen el chip TPM y la contraseña de quien inicia sesión).</figcaption></figure><div class="prose"><p>Hay algo que el cifrado de disco <b>no</b> hace, y conviene entenderlo: protege el equipo <b>apagado o bloqueado</b>. Si el portátil está encendido y con la sesión abierta, el disco ya está abierto para quien lo use. Por eso se combina con bloqueo automático de pantalla y, en los equipos de la clínica, con la regla de apagar o bloquear al levantarse. Y desde el punto de vista de la ley: en muchas regulaciones, perder un equipo con los datos <b>cifrados</b> de forma adecuada, y con la llave a salvo, no suele exigir avisar a las personas afectadas (en el RGPD, art. 34.3.a) ni, normalmente, a la autoridad si el riesgo es improbable; el incidente se documenta igual. Perderlo sin cifrar sí obliga a avisar (lo ves en el capítulo 14, y la regla exacta depende de cada país).</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Comprueba si el disco de tu computador está cifrado</h3></div><p>Solo vas a mirar, no a cambiar nada. Elige tu sistema. Si nunca abriste una terminal, lee antes <a href="https://aaramirez.github.io/linea-de-comandos/01-que-es-la-terminal.html" target="_blank" rel="noopener">Qué es la terminal</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac">macOS</button><button type="button" role="tab" data-so="linux">Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell, como administrador)</p><div class="cmd-l"><code>manage-bde -status C:</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac"><div class="cmd-l"><code>fdesetup status</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="linux"><div class="cmd-l"><code>lsblk -f</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Sin terminal: en Windows 11, <b>Configuración › Privacidad y seguridad › Cifrado del dispositivo</b> (si tu edición lo ofrece; en Pro, busca «Administrar BitLocker» en el menú Inicio); en macOS, <b>Ajustes del Sistema › Privacidad y seguridad › FileVault</b>. En un computador de trabajo, solo mira: no lo actives ni lo apagues sin hablar con quien lo administra.</p><p><b>Qué observar:</b> en Windows, <code>manage-bde</code> indica «Estado de conversión: Totalmente cifrado» (o «Totalmente descifrado»); en macOS, «FileVault is On» u «Off»; en Linux, <code>lsblk -f</code> muestra <code>crypto_LUKS</code> en la columna del tipo de sistema de archivos de la partición cifrada y, debajo, el volumen abierto. La pregunta que debes poder contestar: si un ladrón se llevara este equipo, ¿podría leer mis archivos? Si el disco no está cifrado, la respuesta es sí.</p></div></section>
+<section><h2>El teléfono ya viene cifrado: lo que protege el código de bloqueo</h2><div class="prose"><p>Buena noticia: tu teléfono ya hizo este trabajo. Los <b>iPhone</b> cifran todos sus datos con una llave que combina tu código con un secreto grabado en el chip del aparato, y los <b>Android</b> modernos (obligatorio en los equipos nuevos desde hace años) cifran cada archivo con llaves ligadas a tu bloqueo de pantalla. No hay que activar nada: el cifrado ya está, y lo que falta es la llave.</p><p>Esa llave <b>eres tú</b>: tu código, tu patrón, tu contraseña. Y de ahí un hecho poco intuitivo: el cifrado del teléfono es tan fuerte como tu código de bloqueo. Un código de <b>cuatro dígitos</b> tiene 10.000 combinaciones; uno de <b>seis</b>, un millón; una <b>contraseña alfanumérica</b> de ocho caracteres, muchísimas más. El teléfono ayuda porque <b>limita los intentos</b>: tras varios fallos exige esperas cada vez más largas, y se puede activar que, tras diez intentos fallidos, borre los datos (en iPhone, la opción «Borrar datos»). Esa limitación vive dentro del chip, de modo que un ladrón no puede saltarse el bloqueo probando códigos en otro computador.</p><p>Algunas decisiones sencillas, entonces: un <b>código de seis dígitos o más</b> (mejor, alfanumérico); <b>bloqueo automático</b> corto; la <b>huella o el rostro</b> para comodidad (desbloquean la llave, pero siempre existe el código y el teléfono lo pide tras reiniciarse); y, si lo perdiste, <b>bloquear o borrar a distancia</b> con las herramientas del fabricante («Buscar» en iPhone, «Encontrar mi dispositivo» en Android). Un teléfono reiniciado está más protegido que uno que acabas de desbloquear.</p></div></section>
+<section><h2>Cifrar un archivo antes de enviarlo: la planilla de nómina de la clínica</h2><div class="prose"><p>El cifrado de disco protege el equipo. Pero cuando el archivo <b>sale</b> del equipo, por correo, memoria USB (<i>Universal Serial Bus</i>) o nube, ese cifrado ya no lo acompaña. Para eso se cifra <b>el archivo mismo</b>, con una clave propia.</p><p>Mira el caso de la clínica. Cada mes Joaquín Ferrer, el administrador, envía por correo al estudio contable externo la planilla de nómina: <code>nomina-2026-11.xlsx</code>, con 14 filas, una por empleado, con cargo, cédula, sueldo y cuenta bancaria. Es el dato de empleados del inventario del capítulo 1, y de los más delicados que tiene la clínica. Hay tres maneras de enviarla:</p></div><figure class="fig fig-comparacion" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="La planilla de nómina nomina-2026-11.xlsx enviada por correo de tres formas. Forma A: sin protección, quien intercepta el correo obtiene los 14 sueldos, cuentas y cédulas. Forma B: archivo cifrado pero con la clave en el mismo correo, quien intercepta el correo obtiene la clave junto con el archivo y lo abre. Forma C: archivo cifrado y la clave enviada por otro canal, por ejemplo un SMS; quien solo intercepta el correo ve bytes sin sentido y tendría que interceptar también el SMS." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f052-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f052-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f052-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f052-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f052-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">LA NÓMINA DE NOVIEMBRE POR CORREO: TRES FORMAS, TRES RESULTADOS</text>
+<rect x="20" y="40" width="280" height="34" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="160.0" y="61.0" class="t t-s t-b" text-anchor="middle">A. Sin protección</text>
+<line x1="160" y1="76" x2="160" y2="92" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f052-n)"/>
+<rect x="20" y="94" width="280" height="74" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<rect x="310" y="40" width="280" height="34" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="450.0" y="61.0" class="t t-s t-b" text-anchor="middle">B. Con clave, en el mismo correo</text>
+<line x1="450" y1="76" x2="450" y2="92" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f052-n)"/>
+<rect x="310" y="94" width="280" height="74" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<rect x="600" y="40" width="280" height="34" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="740.0" y="61.0" class="t t-s t-b" text-anchor="middle">C. Con clave, por otro canal</text>
+<line x1="740" y1="76" x2="740" y2="92" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f052-n)"/>
+<rect x="600" y="94" width="280" height="74" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="160" y="114" class="t t-xs t-b" text-anchor="middle">Correo al estudio contable</text>
+<text x="160" y="136" class="t t-s t-mono" text-anchor="middle">adjunto: nomina-2026-11.xlsx</text>
+<text x="160" y="154" class="t t-xs" text-anchor="middle">(sin cifrar)</text>
+<text x="450" y="114" class="t t-xs t-b" text-anchor="middle">Correo al estudio contable</text>
+<text x="450" y="132" class="t t-s t-mono" text-anchor="middle">adjunto: nomina-2026-11.7z (cifrado)</text>
+<text x="450" y="148" class="t t-xs" text-anchor="middle">y en el texto, la clave:</text>
+<text x="450" y="162" class="t t-xs t-mono" text-anchor="middle">ciruela-farol-marea-bisonte</text>
+<text x="740" y="114" class="t t-xs t-b" text-anchor="middle">Correo al estudio contable</text>
+<text x="740" y="136" class="t t-s t-mono" text-anchor="middle">adjunto: nomina-2026-11.7z (cifrado)</text>
+<text x="740" y="154" class="t t-xs" text-anchor="middle">(sin la clave)</text>
+<rect x="20" y="184" width="280" height="50" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="160.0" y="205.0" class="t t-s t-b" text-anchor="middle">Segundo canal</text>
+<text x="160.0" y="221.0" class="t t-s" text-anchor="middle">ninguno</text>
+<rect x="310" y="184" width="280" height="50" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="450.0" y="205.0" class="t t-s t-b" text-anchor="middle">Segundo canal</text>
+<text x="450.0" y="221.0" class="t t-s" text-anchor="middle">ninguno: la clave va en el correo</text>
+<rect x="600" y="184" width="280" height="50" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="740.0" y="205.0" class="t t-s t-b" text-anchor="middle">Segundo canal: SMS o llamada</text>
+<text x="740.0" y="221.0" class="t t-s" text-anchor="middle">«ciruela-farol-marea-bisonte»</text>
+<line x1="160" y1="236" x2="160" y2="262" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f052-w)"/>
+<line x1="450" y1="236" x2="450" y2="262" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f052-w)"/>
+<line x1="740" y1="236" x2="740" y2="262" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f052-g)"/>
+<rect x="20" y="264" width="280" height="110" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="160.0" y="300" class="t t-s t-b" text-anchor="middle">Todo</text>
+<text x="160.0" y="316" class="t t-s" text-anchor="middle">14 sueldos, cuentas</text>
+<text x="160.0" y="332" class="t t-s" text-anchor="middle">bancarias y cédulas</text>
+<rect x="310" y="264" width="280" height="110" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="450.0" y="300" class="t t-s t-b" text-anchor="middle">Todo</text>
+<text x="450.0" y="316" class="t t-s" text-anchor="middle">abre el archivo con la clave</text>
+<text x="450.0" y="332" class="t t-s" text-anchor="middle">que venía en el mismo correo</text>
+<rect x="600" y="264" width="280" height="110" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="740.0" y="300" class="t t-s t-b" text-anchor="middle">Bytes sin sentido</text>
+<text x="740.0" y="316" class="t t-s" text-anchor="middle">tendría que interceptar</text>
+<text x="740.0" y="332" class="t t-s" text-anchor="middle">también el SMS</text>
+<use href="#i-candado" x="848" y="270" width="24" height="24" class="ico" style="color:var(--good)"/>
+<text x="450" y="402" class="t t-s t-b" text-anchor="middle">Cifrar sin separar los canales protege menos de lo que parece: la clave es lo que se roba.</text>
+<text x="450" y="424" class="t t-s" text-anchor="middle">La clave de ejemplo es una frase de contraseña: cuatro palabras al azar, fácil de decir por teléfono (capítulo 6).</text>
+</svg></div><figcaption><b>La nómina de noviembre por correo.</b> A: sin protección, quien intercepta el correo obtiene todo. B: archivo cifrado pero con la clave en el mismo correo, quien intercepta obtiene el archivo y la clave y lo abre. C: archivo cifrado y la clave por otro canal (mensaje de texto, <i>Short Message Service</i>, SMS, o llamada): quien intercepta el correo solo tiene bytes sin sentido.</figcaption></figure><div class="prose"><p>La <b>forma A</b> es la costumbre de muchas organizaciones: el archivo adjunto, tal cual. Cualquiera con acceso al correo (el servidor de salida, el del estudio, una cuenta comprometida, un reenvío equivocado) lee la nómina entera. La <b>forma B</b> parece segura y no lo es: el archivo está cifrado, pero la clave va escrita en el cuerpo del mismo correo. Es como mandar la caja con candado y la llave pegada con cinta en la tapa. La <b>forma C</b> es la correcta: el archivo cifrado viaja por correo y la clave llega por <b>otro canal</b>, de modo que quien espía uno no tiene el otro.</p><p>Cifrar un archivo es fácil. <b>Excel</b> y <b>Word</b> modernos lo hacen desde el menú (Archivo › Información › Proteger libro › Cifrar con contraseña) y usan AES. <b>7-Zip</b> (gratuito y de código abierto) lo hace con cualquier archivo, con AES-256 (AES con una llave de 256 bits). Cuidado con las «protecciones» que no cifran, que son del capítulo 3: la opción de proteger una hoja o la estructura del libro, o poner una contraseña de «solo lectura», <b>no cifra</b> nada, solo impide editar con el programa; quien abre el archivo con otro programa lo lee igual.</p><p>Tu turno: el laboratorio cifra de verdad la nómina de ejemplo con AES-256 y te deja ser, a la vez, Joaquín y el atacante.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El caso de la nómina: la clínica envía la planilla por correo de tres formas y mira qué obtiene quien intercepta el correo en cada una</h3></div><p class="hint">Elige la forma de envío (A sin protección, B con la clave en el mismo correo, C con la clave por SMS), la clave (la frase de cuatro palabras o <code>clinica2026</code>) y qué intercepta el atacante (solo el correo, o también el SMS). Pulsa «Enviar nomina-2026-11». El laboratorio cifra de verdad la planilla de 14 filas con AES-256 y deja que el atacante intente abrirla. Prueba la forma C con la clave corta: el atacante tiene solo el correo y la adivina igual.</p><style>
+[id="05-lab-1"] .pd5l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="05-lab-1"] .pd5l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="05-lab-1"] .pd5l1-sv{overflow-x:auto;max-width:100%}
+[id="05-lab-1"] svg.pd5l1-svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--f-display)}
+[id="05-lab-1"] .pd5l1-n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+[id="05-lab-1"] .pd5l1-v{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5}
+[id="05-lab-1"] .pd5l1-vg{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+[id="05-lab-1"] .pd5l1-tx{fill:var(--ink);font:700 12.5px var(--f-display)}
+[id="05-lab-1"] .pd5l1-ts{fill:var(--muted);font:500 10.5px var(--f-display)}
+[id="05-lab-1"] .pd5l1-a{stroke:var(--muted);stroke-width:2;fill:none}
+[id="05-lab-1"] .pd5l1-a.w{stroke:var(--warm)}
+[id="05-lab-1"] .pd5l1-a.g{stroke:var(--good)}
+[id="05-lab-1"] .pd5l1-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start;margin-top:12px}
+[id="05-lab-1"] pre.pd5l1-cap{margin:0;padding:8px 10px;border-radius:8px;background:var(--paper);font:500 .76rem/1.45 var(--f-mono);color:var(--ink);white-space:pre-wrap;word-break:break-all;min-height:8em}
+[id="05-lab-1"] pre.pd5l1-cap.w{background:var(--warm-soft)}
+[id="05-lab-1"] pre.pd5l1-cap.g{background:var(--good-soft)}
+</style>
+<div class="opciones">
+  <label>Cómo envía Joaquín la nómina
+    <select id="pd5l1-for">
+      <option value="A" selected>A. Sin protección</option>
+      <option value="B">B. Cifrada, con la clave en el mismo correo</option>
+      <option value="C">C. Cifrada, con la clave por otro canal (SMS)</option>
+    </select>
+  </label>
+  <label>La clave elegida
+    <select id="pd5l1-cla"><option value="ciruela-farol-marea-bisonte" selected>ciruela-farol-marea-bisonte (cuatro palabras)</option><option value="clinica2026">clinica2026 (corta y previsible)</option></select>
+  </label>
+  <label>Qué intercepta el atacante
+    <select id="pd5l1-int"><option value="correo" selected>Solo el correo</option><option value="ambos">El correo y el SMS</option></select>
+  </label>
+</div>
+<div class="btns" role="group" aria-label="Acciones">
+  <button type="button" class="primary" id="pd5l1-env">Enviar nomina-2026-11</button>
+  <button type="button" id="pd5l1-rs">Reiniciar</button>
+</div>
+<div class="pd5l1-caja" style="margin-top:12px"><span class="pd5l1-rot">De Joaquín al estudio contable, y quien escucha</span><div class="pd5l1-sv"><svg id="pd5l1-svg" class="pd5l1-svg" viewBox="0 0 760 200" role="img" aria-label="Joaquín envía la planilla de nómina por correo al estudio contable; un atacante intercepta el correo y quizá el SMS con la clave"></svg></div></div>
+<div class="pd5l1-pan">
+  <div class="pd5l1-caja"><span class="pd5l1-rot">Lo que viaja en el correo</span><pre class="pd5l1-cap" id="pd5l1-cor">Todavía no enviaste nada.</pre></div>
+  <div class="pd5l1-caja"><span class="pd5l1-rot">Lo que obtiene el atacante</span><pre class="pd5l1-cap" id="pd5l1-atq">Todavía no enviaste nada.</pre></div>
+</div>
+<div class="readout texto" id="pd5l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">El cifrado es real: AES-256 en modo GCM con una llave derivada de la clave (PBKDF2, 100.000 vueltas), calculado en tu navegador con <code>crypto.subtle</code>. La sal y el vector de inicio son fijos para que el resultado se repita; en un programa real son al azar. La nómina de ejemplo no tiene nombres, ni cuentas reales. Si el atacante solo tiene el correo, prueba una lista de ocho claves comunes: con la clave corta la adivina, con la frase no.</p></div><div class="prose"><p>La tercera prueba del laboratorio enseña lo que muchos olvidan: la <b>clave</b> también tiene que ser buena. Una clave corta y previsible como <code>clinica2026</code> cae en una lista de claves comunes en segundos, aunque viaje por otro canal. La que usa Joaquín es una <b>frase de contraseña</b> (<i>passphrase</i>) de cuatro palabras al azar, <code>ciruela-farol-marea-bisonte</code>: larga, fácil de decir por teléfono y de recordar, y muy difícil de adivinar. En el capítulo 6 verás por qué cuatro palabras valen más que una contraseña «con símbolos».</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cifra un archivo de prueba con 7-Zip y ábrelo con la clave equivocada</h3></div><p>Vas a crear un archivo de prueba (no uses datos reales de ninguna persona), cifrarlo con una clave y ver qué pasa al abrirlo con otra. Instala 7-Zip desde <code>https://www.7-zip.org/</code> (Windows) y, si usas macOS o Linux, trabaja con <code>zip</code> (viene instalado) y compara. Si nunca abriste una terminal, lee antes <a href="https://aaramirez.github.io/linea-de-comandos/01-que-es-la-terminal.html" target="_blank" rel="noopener">Qué es la terminal</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac">macOS</button><button type="button" role="tab" data-so="linux">Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>Set-Content -Path prueba.txt -Value "Sueldo de prueba: 1.000 USD"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>&amp; "C:\Program Files\7-Zip\7z.exe" a -t7z -mhe=on -p prueba.7z prueba.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>&amp; "C:\Program Files\7-Zip\7z.exe" l prueba.7z</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>&amp; "C:\Program Files\7-Zip\7z.exe" x prueba.7z -oabierto</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac"><div class="cmd-l"><code>echo "Sueldo de prueba: 1.000 USD" &gt; prueba.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>zip -e prueba.zip prueba.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip -l prueba.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip prueba.zip -d abierto</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="linux"><div class="cmd-l"><code>echo "Sueldo de prueba: 1.000 USD" &gt; prueba.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>zip -e prueba.zip prueba.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip -l prueba.zip</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>unzip prueba.zip -d abierto</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Los comandos de creación (<code>7z a …</code> con <code>-p</code>, y <code>zip -e</code>) te piden la clave dos veces (no se muestra al escribir). Usa una frase de prueba, por ejemplo <code>estrella-lunes-pino-tomate</code>. Después, en el listado y en la extracción, escribe una clave <b>equivocada</b> primero y la buena después. Con la interfaz gráfica de 7-Zip (clic derecho en el archivo › 7-Zip › Añadir al archivo…) eliges el formato <code>7z</code>, escribes la contraseña, el método de cifrado <code>AES-256</code> y marcas «Cifrar nombres de archivo».</p><p><b>Qué observar:</b> con la clave equivocada el programa responde «contraseña incorrecta» o «Wrong password» y no extrae nada: sin la clave el contenido no se puede leer. Pero fíjate en el listado: con <code>zip -e</code> el comando <code>unzip -l</code> muestra <b>el nombre del archivo sin pedir ninguna clave</b>, y con <code>7z</code> y la opción <code>-mhe=on</code> (cifrar nombres) te la pide también para listar. Es decir: el nombre del archivo puede quedar a la vista según el formato. Y una advertencia: <code>zip -e</code> usa el cifrado tradicional del formato ZIP, que es débil (capítulo 3); para algo sensible, prefiere 7-Zip con AES-256.</p></div></section>
+<section><h2>Dónde va la clave: nunca en el mismo correo que el archivo</h2><div class="prose"><p>La regla de oro del cifrado en la oficina cabe en una línea: <b>la clave viaja por un canal distinto al del archivo</b>. Si el archivo va por correo, la clave va por una llamada, por un mensaje con cifrado de extremo a extremo (capítulo 4) o se acordó antes en persona. El <b>canal</b> es el camino: dos correos distintos son dos mensajes pero <b>un solo canal</b>, porque quien controla la bandeja del destinatario los ve ambos.</p><p>El SMS, el canal del ejemplo, es mejor que el mismo correo y todavía no es el mejor: los mensajes de texto no van cifrados de extremo a extremo y se pueden desviar con el engaño del cambio de tarjeta SIM (que verás en el capítulo 7). Para una nómina, una <b>llamada</b> al contador, o un mensaje por una aplicación con cifrado de extremo a extremo (<i>end-to-end encryption</i>, E2EE), es más fuerte; y mejor aún si <b>cada mes se cambia la clave</b>, de modo que una clave filtrada abra solo un archivo.</p><p>Y la clave no es una nota pegada al monitor. Se guarda en un <b>gestor de contraseñas</b> (capítulo 6), no en el escritorio ni en un archivo llamado <code>claves.txt</code>. Una regla simple para el equipo: ninguna clave de un archivo sensible viaja dentro del mismo mensaje, hilo de correo o carpeta compartida que el archivo.</p></div></section>
+<section><h2>La nube: quién tiene las llaves de lo que guardas ahí</h2><div class="prose"><p>«Nube» es una forma amable de decir <b>el computador de otra empresa</b>. La clínica guarda su agenda y su facturación en Nube Ejemplo, un proveedor con centros de datos en otro país (de las consecuencias de eso trata el capítulo 11). Casi todos los proveedores grandes cifran en reposo los datos que guardan, con AES-256, <b>por defecto</b>. Es importante, y por eso la pregunta que importa es otra: <b>¿quién tiene la llave?</b></p></div><figure class="fig fig-comparacion" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:760px" role="img" aria-label="Quién tiene las llaves de lo que guardas en la nube. A la izquierda, el proveedor cifra el archivo con su propia llave: el archivo se guarda cifrado en disco, pero el proveedor puede abrirlo, y también un juez que se lo ordene o un atacante que robe sus llaves. A la derecha, tú cifras el archivo en tu equipo antes de subirlo: el proveedor solo guarda bytes sin sentido y no puede leerlo ni entregar su contenido; a cambio, si pierdes la llave nadie puede recuperarla." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f053-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f053-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f053-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f053-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f053-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">LA NUBE: QUIÉN TIENE LA LLAVE DE LO QUE GUARDAS AHÍ</text>
+<text x="20" y="52" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">EL PROVEEDOR CIFRA (la llave es suya)</text>
+<text x="470" y="52" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">TÚ CIFRAS ANTES DE SUBIR (la llave es tuya)</text>
+<rect x="10" y="62" width="430" height="54" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="225.0" y="93.0" class="t t-s t-b" text-anchor="middle">Tu archivo, en claro</text>
+<line x1="225" y1="118" x2="225" y2="146" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f053-w)"/>
+<text x="330" y="136" class="t t-xs" text-anchor="middle">viaja con HTTPS</text>
+<rect x="10" y="148" width="430" height="60" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="225.0" y="174.0" class="t t-s t-b" text-anchor="middle">Nube Ejemplo</text>
+<text x="225.0" y="190.0" class="t t-s" text-anchor="middle">cifra con SU llave y guarda</text>
+<line x1="225" y1="210" x2="225" y2="238" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f053-w)"/>
+<rect x="10" y="240" width="430" height="100" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="225.0" y="270" class="t t-s t-b" text-anchor="middle">El proveedor puede abrirlo</text>
+<text x="225.0" y="286" class="t t-s" text-anchor="middle">por orden de un juez, por un empleado</text>
+<text x="225.0" y="302" class="t t-s" text-anchor="middle">o por un atacante que le robe las llaves</text>
+<rect x="460" y="62" width="430" height="54" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="675.0" y="93.0" class="t t-s t-b" text-anchor="middle">Tu archivo, cifrado en tu equipo con tu llave</text>
+<line x1="675" y1="118" x2="675" y2="146" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f053-g)"/>
+<text x="780" y="136" class="t t-xs" text-anchor="middle">sube bytes sin sentido</text>
+<rect x="460" y="148" width="430" height="60" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="675.0" y="174.0" class="t t-s t-b" text-anchor="middle">Nube Ejemplo</text>
+<text x="675.0" y="190.0" class="t t-s" text-anchor="middle">guarda bytes que no puede leer</text>
+<line x1="675" y1="210" x2="675" y2="238" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f053-g)"/>
+<rect x="460" y="240" width="430" height="100" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="675.0" y="270" class="t t-s t-b" text-anchor="middle">El proveedor no puede leerlo</text>
+<text x="675.0" y="286" class="t t-s" text-anchor="middle">ni entregar su contenido</text>
+<text x="675.0" y="302" class="t t-s" text-anchor="middle">Si pierdes tu llave, nadie la recupera</text>
+<text x="450" y="372" class="t t-s" text-anchor="middle">Ejemplos del mercado de cifrado antes de subir: Cryptomator sobre cualquier nube, o servicios como Proton Drive.</text>
+<text x="450" y="394" class="t t-s" text-anchor="middle">Casi todas las nubes cifran «en reposo» con su llave: protege el disco robado, no la mirada del proveedor.</text>
+</svg></div><figcaption><b>Dos modelos de nube.</b> A la izquierda, el proveedor cifra con su propia llave: el disco robado de su centro de datos no sirve, pero el proveedor puede abrir el archivo, y también un juez que se lo ordene, un empleado malicioso o un atacante que le robe las llaves. A la derecha, tú cifras antes de subir, con tu llave: el proveedor guarda bytes sin sentido y no puede leerlos ni entregarlos; a cambio, si pierdes la llave nadie la recupera.</figcaption></figure><div class="prose"><p>En el modelo habitual, <b>el proveedor cifra y el proveedor tiene la llave</b>. Protege contra el robo físico de los discos y contra ciertos errores, pero no contra el propio proveedor ni contra quien le pueda exigir o robar las llaves. Algunos servicios ofrecen que <b>tú administres la llave</b> (en el mercado se llama «llaves administradas por el cliente»), con más control pero con el proveedor aún capaz de usarla. En el otro extremo está el cifrado <b>antes de subir</b>, con una llave que solo tienes tú, a veces llamado <i>zero-knowledge</i> («conocimiento cero»): herramientas como Cryptomator, que cifra una carpeta antes de que la nube la vea, o servicios como Proton Drive y la protección avanzada de datos de iCloud, funcionan así.</p><p>La decisión es un equilibrio. Con la llave del proveedor, recuperas tu cuenta si olvidas la contraseña, la nube puede buscar dentro de tus archivos, previsualizar fotos y compartir enlaces. Con tu propia llave, el proveedor no puede ayudarte a recuperar nada, y las funciones de búsqueda y de compartir se complican. Para datos de salud o de nómina conviene <b>cifrar antes de subir</b> lo más delicado, o al menos saber con claridad cuál de los dos modelos tiene el servicio que usas. Y un detalle de higiene ajeno al cifrado: una carpeta de la nube compartida con «cualquiera con el enlace» no está protegida por ningún cifrado, porque el que tiene el enlace tiene acceso (es justo lo que sale mal en la brecha del capítulo 14).</p></div></section>
+<section><h2>Copias de seguridad: la regla 3-2-1, copias cifradas y probar que se pueden restaurar</h2><div class="prose"><p>Una <b>copia de seguridad</b> (<i>backup</i>) es una copia de tus datos guardada aparte para recuperarlos si el original se pierde. Se pierde por muchas razones: un disco que falla, un robo, un incendio, un borrado por error y, cada vez más, el <i>ransomware</i> (<i>ransom</i>, rescate): un programa malicioso que <b>cifra tus archivos</b> (con los mismos algoritmos de este capítulo, pero con una llave que solo tiene el atacante) y pide dinero a cambio de la llave. Una copia a la que el ransomware llega queda cifrada también, y entonces no hay a dónde volver.</p><p>La regla clásica para repartir las copias se llama <b>3-2-1</b> y se atribuye al fotógrafo Peter Krogh, que la propuso para sus archivos digitales; la recogió después, entre otros, una guía de US-CERT (el equipo de respuesta a emergencias informáticas de Estados Unidos) de 2012. Dice: <b>3</b> copias de los datos (el original y dos más), en <b>2</b> tipos de medio distintos (por ejemplo, el disco del servidor y un disco externo), con <b>1</b> copia fuera del sitio (en otra ciudad o en la nube). Cada número cubre un riesgo: tres copias porque dos pueden fallar a la vez; dos medios porque un fallo de fabricación puede afectar a todos los discos de un tipo; una fuera del sitio porque un incendio o un robo se llevan todo lo que está en el local.</p></div><figure class="fig fig-esquema" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 410" style="min-width:760px" role="img" aria-label="La regla 3-2-1 de copias de seguridad. Tres copias de los datos: el original en el servidor de la clínica, una copia en un disco externo y una copia cifrada en la nube de otra ciudad. Dos medios distintos: el disco del servidor y el disco externo, más la nube. Una copia fuera del sitio: la de la nube, que sobrevive a un incendio, un robo o un desastre en la clínica. Además, una de las copias debe estar desconectada o ser inmutable para resistir al ransomware, y hay que probar que se puede restaurar." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f054-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f054-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f054-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f054-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f054-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">REGLA 3-2-1: TRES COPIAS, DOS MEDIOS, UNA FUERA DEL SITIO</text>
+<rect x="20" y="55" width="250" height="100" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="145.0" y="95" class="t t-s t-b" text-anchor="middle">Copia 1: el original</text>
+<text x="145.0" y="111" class="t t-s" text-anchor="middle">servidor de la clínica</text>
+<text x="145.0" y="127" class="t t-s" text-anchor="middle">disco interno</text>
+<use href="#i-servidor" x="232" y="58" width="24" height="24" class="ico"/>
+<rect x="325" y="55" width="250" height="100" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450.0" y="95" class="t t-s t-b" text-anchor="middle">Copia 2</text>
+<text x="450.0" y="111" class="t t-s" text-anchor="middle">disco externo</text>
+<text x="450.0" y="127" class="t t-s" text-anchor="middle">se desconecta tras la copia</text>
+<use href="#i-monitor" x="537" y="58" width="24" height="24" class="ico"/>
+<rect x="630" y="55" width="250" height="100" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="755.0" y="95" class="t t-s t-b" text-anchor="middle">Copia 3</text>
+<text x="755.0" y="111" class="t t-s" text-anchor="middle">nube cifrada, otra ciudad</text>
+<text x="755.0" y="127" class="t t-s" text-anchor="middle">versiones inmutables</text>
+<use href="#i-nube" x="842" y="58" width="24" height="24" class="ico"/>
+<line x1="272" y1="105" x2="323" y2="105" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f054-g)"/>
+<line x1="577" y1="105" x2="628" y2="105" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f054-g)"/>
+<rect x="20" y="180" width="860" height="26" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="450" y="198" class="t t-s t-b" text-anchor="middle">3 copias en total: el original y dos más</text>
+<rect x="20" y="214" width="555" height="26" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="297" y="232" class="t t-s t-b" text-anchor="middle">2 medios distintos (el disco interno y el externo)</text>
+<rect x="630" y="248" width="250" height="26" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="755" y="266" class="t t-s t-b" text-anchor="middle">1 fuera del sitio</text>
+<rect x="20" y="298" width="420" height="92" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="230.0" y="316" class="t t-s t-b" text-anchor="middle">Qué sobrevive</text>
+<text x="230.0" y="332" class="t t-s" text-anchor="middle">Robo: las copias 2 y 3</text>
+<text x="230.0" y="348" class="t t-s" text-anchor="middle">Incendio: la copia 3</text>
+<text x="230.0" y="364" class="t t-s" text-anchor="middle">Ransomware: la copia desconectada o inmutable</text>
+<rect x="460" y="298" width="420" height="92" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="670.0" y="316" class="t t-s t-b" text-anchor="middle">Lo que se olvida</text>
+<text x="670.0" y="332" class="t t-s" text-anchor="middle">Una copia que nunca se restauró es una esperanza.</text>
+<text x="670.0" y="348" class="t t-s" text-anchor="middle">Prueba cada trimestre restaurar un archivo.</text>
+<text x="670.0" y="364" class="t t-s" text-anchor="middle">Cifra las copias: también se pierden o se roban.</text>
+</svg></div><figcaption><b>La regla 3-2-1.</b> Tres copias: el original en el servidor de la clínica, una copia en un disco externo que se desconecta después de copiar, y una copia cifrada en la nube de otra ciudad, con versiones que no se pueden borrar. Dos medios distintos. Una copia fuera del sitio. Abajo, qué sobrevive a cada desastre y qué se olvida con frecuencia.</figcaption></figure><div class="prose"><p>Hoy suele añadirse algo que la regla original no decía: que <b>al menos una copia esté fuera del alcance del ransomware</b>. Por eso importa la diferencia entre <b>sincronizar</b> y <b>respaldar</b>. Una carpeta sincronizada con la nube refleja cada cambio: si el ransomware cifra el original, la nube sincroniza los archivos cifrados. Una verdadera copia guarda <b>versiones</b> (y mejor aún, versiones <b>inmutables</b>, que nadie puede borrar ni modificar durante un tiempo) o queda <b>desconectada</b> (un disco que solo se enchufa para copiar y se guarda aparte).</p><p>Dos reglas finales, que son las que más se descuidan. <b>Cifra las copias</b>: una copia sin cifrar de la historia clínica perdida o robada es una brecha igual que el original. Y <b>prueba que se puede restaurar</b>: una copia que nunca se restauró es una esperanza, no una copia. Elige un archivo al azar cada trimestre y recupéralo. Hay clínicas que descubren, el día del desastre, que sus copias llevaban meses fallando sin avisar.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Simulador de copias 3-2-1: provoca un robo, un incendio y un ransomware y mira qué copias sobreviven</h3></div><p class="hint">Elige cómo guarda la clínica sus copias (disco externo conectado o desconectado, nube sincronizada o con versiones inmutables, copias cifradas o no) y provoca los desastres: robo, incendio, ransomware y falla del disco. Las pérdidas se acumulan hasta que pulses «Reiniciar». Prueba dos configuraciones: la que viene por defecto (disco externo siempre conectado y nube sincronizada) y la que cumple la regla completa (disco desconectado y nube con versiones inmutables).</p><style>
+[id="05-lab-2"] .pd5l2-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="05-lab-2"] .pd5l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="05-lab-2"] .pd5l2-sv{overflow-x:auto;max-width:100%}
+[id="05-lab-2"] svg.pd5l2-svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--f-display)}
+[id="05-lab-2"] .pd5l2-ok{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+[id="05-lab-2"] .pd5l2-mal{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6}
+[id="05-lab-2"] .pd5l2-no{fill:var(--paper);stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}
+[id="05-lab-2"] .pd5l2-mar{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:6 4}
+[id="05-lab-2"] .pd5l2-tx{fill:var(--ink);font:700 12.5px var(--f-display)}
+[id="05-lab-2"] .pd5l2-ts{fill:var(--muted);font:500 10.5px var(--f-display)}
+[id="05-lab-2"] .pd5l2-cr{stroke:var(--warm);stroke-width:2.5;stroke-linecap:round}
+[id="05-lab-2"] .pd5l2-lis{list-style:none;margin:0;padding:0;font:500 .82rem var(--f-display);display:grid;gap:4px}
+[id="05-lab-2"] .pd5l2-lis li{padding:4px 8px;border-radius:6px;background:var(--paper);word-break:break-word}
+[id="05-lab-2"] .pd5l2-lis li.si{background:var(--warm-soft);font-weight:700}
+[id="05-lab-2"] .pd5l2-lis li.ok{background:var(--good-soft)}
+[id="05-lab-2"] .pd5l2-lis li.no{color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Disco externo
+    <select id="pd5l2-ext"><option value="no">No hay</option><option value="siempre" selected>Sí, siempre conectado al servidor</option><option value="desc">Sí, desconectado y guardado aparte</option></select>
+  </label>
+  <label>Nube
+    <select id="pd5l2-nub"><option value="no">No hay</option><option value="sinc" selected>Sí, sincronizada (refleja lo que cambia)</option><option value="ver">Sí, con versiones que no se pueden borrar</option></select>
+  </label>
+  <label>Copias cifradas
+    <select id="pd5l2-cif"><option value="no" selected>No</option><option value="si">Sí</option></select>
+  </label>
+</div>
+<div class="btns" role="group" aria-label="Desastres">
+  <button type="button" id="pd5l2-d1">Robo en la clínica</button>
+  <button type="button" id="pd5l2-d2">Incendio</button>
+  <button type="button" id="pd5l2-d3">Ransomware</button>
+  <button type="button" id="pd5l2-d4">Falla del disco del servidor</button>
+  <button type="button" id="pd5l2-rs">Reiniciar</button>
+</div>
+<div class="pd5l2-caja" style="margin-top:12px"><span class="pd5l2-rot">Las copias de la clínica</span><div class="pd5l2-sv"><svg id="pd5l2-svg" class="pd5l2-svg" viewBox="0 0 760 210" role="img" aria-label="Las tres copias de los datos de la clínica, dentro y fuera del local, y cuáles siguen intactas después de cada desastre"></svg></div></div>
+<div class="pd5l2-caja" style="margin-top:12px"><span class="pd5l2-rot">Qué ha pasado</span><ul class="pd5l2-lis" id="pd5l2-log"></ul></div>
+<div class="readout texto" id="pd5l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Simulación: elige cómo se guardan las copias y provoca los desastres en el orden que quieras; las pérdidas se acumulan hasta «Reiniciar». Probar con la configuración por defecto, con solo el disco externo y con las tres copias bien hechas, enseña por qué la regla pide tres copias, dos medios y una fuera del sitio.</p></div></section>
+<section><h2>Borrar de verdad: papelera, formateo y borrado seguro en discos y en unidades de estado sólido</h2><div class="prose"><p>Cuando un equipo se vende, se regala o se tira, los datos que contiene deberían quedar <b>ilegibles</b>. Y casi nunca lo son, porque «borrar» en un computador no destruye los datos: <b>quita el aviso de dónde están</b>. Es como romper el índice de una biblioteca y dejar los libros en las estanterías: nadie los encuentra con facilidad, pero siguen ahí hasta que otro libro ocupe el lugar.</p></div><figure class="fig fig-esquema" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 350" style="min-width:760px" role="img" aria-label="Borrar de verdad, en cinco niveles. Mandar a la papelera: el archivo sigue entero y se recupera con un clic. Vaciar la papelera: se olvida dónde está el archivo, pero los datos siguen en el disco hasta que se sobrescriben, y se recuperan con programas gratuitos. Formatear rápido: igual, se borra el índice y no los datos. Borrado seguro: sobrescribir el disco funciona en discos duros; en los SSD no es fiable, y lo mejor es haber cifrado el disco y destruir la llave. Destruir físicamente el medio: no se recupera." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f055-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f055-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f055-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f055-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f055-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">BORRAR DE VERDAD: QUÉ QUEDA DETRÁS EN CADA NIVEL</text>
+<rect x="20" y="50" width="166" height="76" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="103.0" y="78" class="t t-s t-b" text-anchor="middle">Papelera</text>
+<text x="103.0" y="94" class="t t-s" text-anchor="middle">sigue entero</text>
+<circle cx="103" cy="148" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="103" y="152" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="20" y="166" width="166" height="64" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="103.0" y="194.0" class="t t-s" text-anchor="middle">Se recupera</text>
+<text x="103.0" y="210.0" class="t t-s" text-anchor="middle">con un clic</text>
+<rect x="194" y="50" width="166" height="76" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="277.0" y="78" class="t t-s t-b" text-anchor="middle">Vaciar la papelera</text>
+<text x="277.0" y="94" class="t t-s" text-anchor="middle">se pierde la ruta</text>
+<circle cx="277" cy="148" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="277" y="152" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="194" y="166" width="166" height="64" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="277.0" y="194.0" class="t t-s" text-anchor="middle">Programas gratuitos</text>
+<text x="277.0" y="210.0" class="t t-s" text-anchor="middle">lo recuperan</text>
+<rect x="368" y="50" width="166" height="76" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="451.0" y="78" class="t t-s t-b" text-anchor="middle">Formateo rápido</text>
+<text x="451.0" y="94" class="t t-s" text-anchor="middle">se borra el índice</text>
+<circle cx="451" cy="148" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="451" y="152" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="368" y="166" width="166" height="64" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="451.0" y="194.0" class="t t-s" text-anchor="middle">Casi siempre</text>
+<text x="451.0" y="210.0" class="t t-s" text-anchor="middle">se recupera</text>
+<rect x="542" y="50" width="166" height="76" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="625.0" y="78" class="t t-s t-b" text-anchor="middle">Cifrar y destruir</text>
+<text x="625.0" y="94" class="t t-s" text-anchor="middle">la llave</text>
+<text x="625.0" y="110" class="t t-s" text-anchor="middle">o sobrescribir</text>
+<circle cx="625" cy="148" r="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="625" y="152" class="t t-s t-b" text-anchor="middle">4</text>
+<rect x="542" y="166" width="166" height="64" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="625.0" y="194.0" class="t t-s" text-anchor="middle">Casi imposible</text>
+<text x="625.0" y="210.0" class="t t-s" text-anchor="middle">de recuperar</text>
+<rect x="716" y="50" width="166" height="76" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="799.0" y="78" class="t t-s t-b" text-anchor="middle">Destruir el medio</text>
+<text x="799.0" y="94" class="t t-s" text-anchor="middle">triturar o perforar</text>
+<circle cx="799" cy="148" r="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="799" y="152" class="t t-s t-b" text-anchor="middle">5</text>
+<rect x="716" y="166" width="166" height="64" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="799.0" y="202.0" class="t t-s" text-anchor="middle">No se recupera</text>
+<line x1="20" y1="250" x2="880" y2="250" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f055-n)"/>
+<text x="20" y="270" class="t t-xs" text-anchor="start">más fácil de recuperar</text>
+<text x="880" y="270" class="t t-xs" text-anchor="end">más seguro</text>
+<rect x="20" y="288" width="860" height="48" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="450.0" y="308.0" class="t t-s" text-anchor="middle">En un SSD no sabes en qué celdas queda cada dato: por eso se cifra el disco desde el primer día.</text>
+<text x="450.0" y="324.0" class="t t-s" text-anchor="middle">Al borrar, basta con destruir la llave y el contenido queda ilegible (borrado criptográfico).</text>
+</svg></div><figcaption><b>Niveles de borrado.</b> Mandar a la papelera: el archivo sigue entero. Vaciar la papelera: se pierde la ruta, los datos siguen en el disco y programas gratuitos los recuperan. Formateo rápido: se borra el índice, no los datos. Cifrar y destruir la llave (o sobrescribir, en discos duros): casi imposible de recuperar. Destruir el medio: no se recupera.</figcaption></figure><div class="prose"><p>Las etapas del diagrama, de más fácil a más difícil de recuperar. La <b>papelera</b> guarda el archivo intacto. <b>Vaciarla</b> libera el espacio pero no sobrescribe el contenido. El <b>formateo rápido</b> de un disco borra la tabla de contenido y deja los datos. Con <b>discos duros mecánicos</b> (<i>HDD</i>), una verdadera solución es <b>sobrescribir</b> todo el disco con datos al azar, una vez o más.</p><p>En los <b>discos de estado sólido</b> (<i>solid-state drive</i>, SSD: los de los portátiles y teléfonos actuales) sobrescribir <b>no es fiable</b>: el disco reparte las escrituras entre sus celdas para que no se gasten y guarda copias en lugares que el sistema no ve. La solución moderna es otra: si el disco <b>estuvo cifrado desde el principio</b>, basta destruir la llave y todo su contenido queda como bytes sin sentido, algo que se llama <b>borrado criptográfico</b> (<i>cryptographic erase</i>). Por eso el cifrado de disco de la primera sección también ayuda al final de la vida del equipo. Los fabricantes de SSD ofrecen además órdenes propias de borrado seguro (<i>secure erase</i> o <i>sanitize</i>), y los sistemas traen la función en un menú: «Restablecer este equipo» con la opción de limpiar la unidad en Windows, «Borrar contenido y ajustes» en los Mac con chip de Apple y en el iPhone, y «Restablecer datos de fábrica» en Android, que en un teléfono cifrado destruye las llaves.</p><p>Hay un marco de referencia público: la guía <b>NIST SP 800-88</b> (del Instituto Nacional de Estándares y Tecnología de Estados Unidos, <i>National Institute of Standards and Technology</i>; SP es <i>Special Publication</i>, publicación especial; de 2014, revisada en septiembre de 2025 en su Revisión 2) distingue tres niveles: <b>limpiar</b> (<i>clear</i>, sobrescribir con las herramientas normales), <b>purgar</b> (<i>purge</i>, un borrado que resiste técnicas de laboratorio, como el borrado criptográfico o la orden de borrado seguro del fabricante) y <b>destruir</b> (<i>destroy</i>, dejar el medio inutilizable, por ejemplo triturándolo). Para una clínica, un equipo con historias clínicas que se retira merece, al menos, el cifrado desde el principio y un borrado seguro antes de salir; si no hay certeza, se destruye. Cuánto tiempo hay que conservar y cuándo borrar cada dato lo decide la política de retención del capítulo 12.</p></div><div class="caso"><b>Un caso real</b><p>En 2010, una cadena de televisión de Estados Unidos compró una fotocopiadora usada que una aseguradora de salud, Affinity Health Plan, había alquilado y devuelto. Los discos duros internos de la máquina, que guardan una imagen de cada hoja copiada, todavía contenían información médica de unas 344.000 personas. La aseguradora avisó a la autoridad y en agosto de 2013 el Departamento de Salud de ese país anunció un acuerdo por 1.215.780 dólares: la entidad no había borrado esos discos antes de devolver las máquinas. Es el mismo error de la papelera, a escala: nadie pensó que una fotocopiadora tuviera disco, y nadie lo borró.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Cifra lo que guardas y lo que envías, y manda la clave por un canal distinto al del archivo.</b> El cifrado de disco protege el equipo apagado o bloqueado (BitLocker, FileVault, LUKS), y tu teléfono ya viene cifrado: lo que falta es un código largo. Para un archivo que sale del equipo, como la nómina, se cifra el archivo y la clave viaja por otro canal, y la clave debe ser buena. En la nube, la pregunta es quién tiene la llave. Las copias siguen la regla 3-2-1, con una fuera del alcance del ransomware, cifradas y con restauración probada. Y borrar no destruye: en un disco de estado sólido la salida es cifrar desde el principio y destruir la llave.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>La contraseña de Windows de un portátil perdido es muy buena. ¿Protege el disco si no está cifrado?</summary><p>No. La contraseña protege la entrada por el sistema; quien saca el disco y lo conecta a otro computador lo lee entero. Solo el cifrado de disco lo protege.</p></details><details><summary>¿Qué protege el cifrado de disco y qué no?</summary><p>Protege el equipo apagado o bloqueado. No protege si la sesión está abierta, porque con ella el disco ya está abierto para quien use el equipo.</p></details><details><summary>Joaquín envía la nómina cifrada y escribe la clave en el cuerpo del mismo correo. ¿Qué lograron él y el atacante?</summary><p>Joaquín no logró nada: el atacante que intercepta el correo obtiene archivo y clave y lo abre. El cifrado era bueno y el canal no.</p></details><details><summary>¿Por qué la clave <code>clinica2026</code> es mala aunque viaje por otro canal?</summary><p>Porque es corta y previsible: está entre las claves que se prueban primero, y quien tiene el archivo cifrado puede adivinarla sin necesitar el SMS.</p></details><details><summary>Una nube cifra todo en reposo con AES-256. ¿Puede el proveedor leer tus archivos?</summary><p>Normalmente sí, porque tiene la llave. Solo no puede si cifras tú antes de subir, con una llave que solo tienes tú.</p></details><details><summary>¿Qué significa la regla 3-2-1 y qué riesgo agrega el ransomware?</summary><p>Tres copias, en dos tipos de medio, una fuera del sitio. El ransomware agrega que al menos una copia debe estar fuera de su alcance (desconectada o inmutable), porque una copia sincronizada o conectada también se cifra.</p></details><details><summary>Vaciaste la papelera de tu portátil con datos de pacientes y lo regalas. ¿Están borrados?</summary><p>No: quedó solo el aviso de dónde estaban, y programas gratuitos los recuperan. Hay que cifrar el disco desde el principio y borrar con una función de borrado seguro, o destruir el medio.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un TPM y qué hace con la llave de BitLocker cuando el sistema arranca?<small>Pista: busca «TPM BitLocker PCR».</small></li><li>¿Qué diferencia hay entre «cifrado en reposo» y «cifrado en uso» y qué es la computación confidencial?<small>Pista: busca «confidential computing enclave».</small></li><li>¿Por qué el borrado seguro de un SSD con TRIM no es lo mismo que sobrescribir un disco duro?<small>Pista: busca «SSD wear leveling secure erase».</small></li><li>Con el portátil dormido (no apagado), ¿puede alguien sacar la llave del disco de la memoria, y qué se hace para evitarlo?<small>Pista: busca «cold boot attack disk encryption hibernation».</small></li><li>¿Qué significa que una copia de seguridad sea «inmutable» y cómo se logra en la nube?<small>Pista: busca «object lock immutable backup».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener">NIST SP 800-88 Revisión 2: Guidelines for Media Sanitization <small>la guía de referencia para borrar y destruir medios, en inglés</small></a><a class="vid" href="https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks" target="_blank" rel="noopener">NCSC (Reino Unido): Mitigating malware and ransomware attacks <small>copias fuera de línea y cómo protegerse del ransomware, en inglés</small></a><a class="vid" href="https://www.7-zip.org/" target="_blank" rel="noopener">7-Zip <small>el programa gratuito de la práctica, con cifrado AES-256</small></a><a class="vid" href="https://cryptomator.org/" target="_blank" rel="noopener">Cryptomator <small>cifrado de carpetas antes de subirlas a cualquier nube, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/linea-de-comandos/01-que-es-la-terminal.html" target="_blank" rel="noopener">Línea de comandos: qué es la terminal <small>para quien nunca abrió una terminal</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="05-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const FILAS=[['Recepcionista',650],['Recepcionista',650],['Médico',2400],['Médico',2400],['Médico',2400],['Enfermera',900],['Contadora',1100],['Administrador',2600],['Limpieza',520],['Limpieza',520],['Mantenimiento',560],['Medio tiempo',400],['Medio tiempo',400],['Medio tiempo',400]];
+let total=0;FILAS.forEach(f=>total+=f[1]);
+const PLANO=(function(){
+  const l=['cargo;cédula;sueldo_usd;cuenta'];
+  FILAS.forEach((f,i)=>l.push(f[0]+';'+(10010001+i)+';'+f[1]+';0100-'+(40210000+i*37)));
+  return l.join('\n');
+})();
+const COMUNES=['12345678','password','clinica','nomina2026','clinica123','clinica2026','admin2026','contraseña'];
+const SAL=new Uint8Array([7,19,23,41,59,61,71,83,97,101,103,107,109,113,127,131]);
+const IV=new Uint8Array([3,1,4,1,5,9,2,6,5,3,5,8]);
+let corrida=0,env=false;
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+async function llave(clave){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:SAL,iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function cifra(clave){
+  const k=await llave(clave);
+  return new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:IV},k,new TextEncoder().encode(PLANO)));
+}
+async function abre(bytes,clave){
+  try{const k=await llave(clave);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:IV},k,bytes));}catch(e){return null;}
+}
+function hex(b,n){return Array.from(b.slice(0,n)).map(x=>x.toString(16).padStart(2,'0')).join(' ');}
+function muestra(texto){const l=texto.split('\n');return l.slice(0,4).join('\n')+'\n… ('+(l.length-1)+' filas, '+total.toLocaleString('es')+' USD al mes en total)';}
+function dibuja(f,res){
+  const svg=$('#pd5l1-svg');svg.textContent='';
+  const mal=res==='abre';
+  svg.appendChild(el('rect',{x:10,y:20,width:150,height:70,rx:9,class:'pd5l1-n'}));
+  svg.appendChild(el('text',{x:85,y:50,'text-anchor':'middle',class:'pd5l1-tx'},'Joaquín'));
+  svg.appendChild(el('text',{x:85,y:68,'text-anchor':'middle',class:'pd5l1-ts'},'envía la nómina'));
+  svg.appendChild(el('rect',{x:600,y:20,width:150,height:70,rx:9,class:'pd5l1-n'}));
+  svg.appendChild(el('text',{x:675,y:50,'text-anchor':'middle',class:'pd5l1-tx'},'Estudio contable'));
+  svg.appendChild(el('text',{x:675,y:68,'text-anchor':'middle',class:'pd5l1-ts'},'la recibe y la abre'));
+  svg.appendChild(el('rect',{x:290,y:120,width:180,height:70,rx:9,class:!env?'pd5l1-v':(mal?'pd5l1-v':'pd5l1-vg')}));
+  svg.appendChild(el('text',{x:380,y:150,'text-anchor':'middle',class:'pd5l1-tx'},'Atacante'));
+  svg.appendChild(el('text',{x:380,y:168,'text-anchor':'middle',class:'pd5l1-ts'},!env?'intercepta el correo':(mal?'abrió la nómina':'no pudo abrirla')));
+  svg.appendChild(el('line',{x1:162,y1:45,x2:598,y2:45,class:'pd5l1-a'+(env?(f==='A'?' w':' g'):'')}));
+  svg.appendChild(el('text',{x:380,y:36,'text-anchor':'middle',class:'pd5l1-ts'},'correo'+(env?(f==='A'?' (sin cifrar)':' (adjunto cifrado)'):'')));
+  svg.appendChild(el('line',{x1:380,y1:47,x2:380,y2:118,class:'pd5l1-a'+(env?' w':''),'stroke-dasharray':'4 3'}));
+  if(f==='C'){
+    svg.appendChild(el('line',{x1:162,y1:75,x2:598,y2:75,class:'pd5l1-a g','stroke-dasharray':'6 4'}));
+    svg.appendChild(el('text',{x:230,y:70,'text-anchor':'middle',class:'pd5l1-ts'},'SMS o llamada con la clave'));
+  }
+}
+async function enviar(){
+  const mi=++corrida;env=true;
+  const f=$('#pd5l1-for').value,clave=$('#pd5l1-cla').value,ints=$('#pd5l1-int').value;
+  const cor=$('#pd5l1-cor'),atq=$('#pd5l1-atq'),out=$('#pd5l1-out');
+  cor.className='pd5l1-cap';atq.className='pd5l1-cap';
+  if(!(window.crypto&&crypto.subtle)){out.textContent='';const s=document.createElement('span');s.textContent='Este navegador no ofrece crypto.subtle en esta página (hace falta HTTPS).';out.appendChild(s);return;}
+  let res='no',mensaje='';
+  if(f==='A'){
+    cor.textContent='Adjunto: nomina-2026-11.xlsx (sin cifrar)\n\n'+muestra(PLANO).split('\n').slice(0,3).join('\n')+'\n…';
+    atq.textContent=muestra(PLANO);atq.className='pd5l1-cap w';res='abre';
+    mensaje='Sin protección, quien intercepta el correo tiene la nómina completa: 14 sueldos, cuentas y cédulas. No hizo falta ninguna herramienta.';
+  }else{
+    cor.textContent='Calculando el cifrado…';atq.textContent='Calculando…';
+    const bytes=await cifra(clave);if(mi!==corrida)return;
+    let cuerpo='Adjunto: nomina-2026-11.7z (cifrado con AES-256)\n'+hex(bytes,32)+' …';
+    if(f==='B')cuerpo+='\n\nTexto del correo: «Adjunto la nómina. La clave es '+clave+'».';
+    else cuerpo+='\n\nTexto del correo: «Adjunto la nómina. Te mando la clave por SMS».';
+    cor.textContent=cuerpo;
+    if(f==='B'){
+      const t=await abre(bytes,clave);if(mi!==corrida)return;
+      atq.textContent='Leyó la clave en el mismo correo y abrió el archivo:\n'+muestra(t||'');atq.className='pd5l1-cap w';res='abre';
+      mensaje='La clave viajaba junto al archivo: es como pegar la llave en la puerta. El cifrado era perfecto y no sirvió de nada.';
+    }else if(ints==='ambos'){
+      const t=await abre(bytes,clave);if(mi!==corrida)return;
+      atq.textContent='Interceptó también el SMS y abrió el archivo:\n'+muestra(t||'');atq.className='pd5l1-cap w';res='abre';
+      mensaje='El atacante tenía los dos canales, así que obtuvo archivo y clave. Separar canales obliga a vigilar los dos a la vez, y eso es mucho más difícil que escuchar uno.';
+    }else{
+      let hallada=null,probadas=0;
+      for(const c of COMUNES){probadas++;const t=await abre(bytes,c);if(mi!==corrida)return;if(t!==null){hallada=c;break;}}
+      if(hallada){
+        const t=await abre(bytes,hallada);if(mi!==corrida)return;
+        atq.textContent='Solo tenía el correo, pero probó claves comunes y la '+probadas+'.ª abrió el archivo ('+hallada+'):\n'+muestra(t||'');atq.className='pd5l1-cap w';res='abre';
+        mensaje='Separar los canales no bastó: la clave era corta y previsible, y estaba entre las que cualquiera prueba primero. Una frase de cuatro palabras al azar no se adivina así.';
+      }else{
+        atq.textContent='Solo tiene el correo: bytes sin sentido.\nProbó '+probadas+' claves comunes y ninguna abrió el archivo.\nTendría que interceptar también el SMS.';atq.className='pd5l1-cap g';
+        mensaje='Con el archivo cifrado, una clave larga y la clave por otro canal, quien intercepta el correo solo tiene bytes sin sentido. Para abrirlo tendría que vigilar dos canales a la vez.';
+      }
+    }
+  }
+  dibuja(f,res);
+  out.textContent='';const sp=document.createElement('span');sp.textContent=mensaje;out.appendChild(sp);
+}
+function nuevo(){
+  corrida++;env=false;
+  $('#pd5l1-cor').textContent='Todavía no enviaste nada.';$('#pd5l1-cor').className='pd5l1-cap';
+  $('#pd5l1-atq').textContent='Todavía no enviaste nada.';$('#pd5l1-atq').className='pd5l1-cap';
+  dibuja($('#pd5l1-for').value,'');
+  const o=$('#pd5l1-out');o.textContent='';const s=document.createElement('span');s.textContent='Elige cómo envía Joaquín la nómina y pulsa «Enviar nomina-2026-11».';o.appendChild(s);
+  const f=$('#pd5l1-for').value;
+  $('#pd5l1-cla').disabled=(f==='A');$('#pd5l1-int').disabled=(f!=='C');
+}
+$('#pd5l1-env').addEventListener('click',enviar);
+$('#pd5l1-rs').addEventListener('click',nuevo);
+['#pd5l1-for','#pd5l1-cla','#pd5l1-int'].forEach(i=>$(i).addEventListener('change',nuevo));
+nuevo();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="05-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+let C,log,expuesto;
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function nuevo(){
+  const ext=$('#pd5l2-ext').value,nub=$('#pd5l2-nub').value;
+  C=[{id:'orig',n:'Original',s:'servidor de la clínica',local:true,viva:true,porque:''}];
+  if(ext!=='no')C.push({id:'ext',n:'Disco externo',s:ext==='siempre'?'siempre conectado':'desconectado, guardado aparte',local:true,conectado:ext==='siempre',viva:true,porque:''});
+  if(nub!=='no')C.push({id:'nub',n:'Nube',s:nub==='sinc'?'sincronizada':'con versiones inmutables',local:false,sinc:nub==='sinc',viva:true,porque:''});
+  log=[];expuesto=false;pinta();
+}
+function pierde(c,motivo){if(c.viva){c.viva=false;c.porque=motivo;}}
+function desastre(t){
+  const cif=$('#pd5l2-cif').value==='si';
+  const antes=C.filter(c=>c.viva).length;
+  let msg='';
+  if(t==='robo'){
+    const robadas=C.filter(c=>c.local&&c.viva);
+    robadas.forEach(c=>pierde(c,'robada'));
+    msg='Robo: se llevan '+(robadas.length?robadas.map(c=>c.n.toLowerCase()).join(' y '):'nada que valga (ya no había copias en el local)')+'.';
+    if(robadas.length&&!cif){expuesto=true;msg+=' Como no estaban cifradas, el ladrón puede leerlas: además de perder datos, hay una brecha.';}
+    else if(robadas.length)msg+=' Estaban cifradas: el ladrón solo tiene bytes sin sentido.';
+  }else if(t==='fuego'){
+    const q=C.filter(c=>c.local&&c.viva);q.forEach(c=>pierde(c,'quemada'));
+    msg='Incendio: se queman '+(q.length?q.map(c=>c.n.toLowerCase()).join(' y '):'nada más (no quedaba nada en el local)')+'. Lo que está fuera del local no se toca.';
+  }else if(t==='ransom'){
+    const q=[];
+    C.forEach(c=>{
+      if(!c.viva)return;
+      if(c.id==='orig')q.push(c);
+      else if(c.id==='ext'&&c.conectado)q.push(c);
+      else if(c.id==='nub'&&c.sinc)q.push(c);
+    });
+    q.forEach(c=>pierde(c,'cifrada por el ransomware'));
+    const sal=C.filter(c=>c.viva&&c.id!=='orig');
+    msg='Ransomware: cifra el servidor y todo lo que está conectado o sincronizado ('+(q.length?q.map(c=>c.n.toLowerCase()).join(', '):'nada')+'). '+(sal.length?'Se salvan las copias que no estaban al alcance: '+sal.map(c=>c.n.toLowerCase()).join(' y ')+'.':'No queda ninguna copia fuera de su alcance.');
+  }else{
+    const o=C[0];pierde(o,'disco dañado');
+    msg='Falla del disco: el original se pierde; las copias no se tocan.';
+  }
+  log.push(msg);
+  pinta();
+}
+function pinta(){
+  const svg=$('#pd5l2-svg');svg.textContent='';
+  const hay=C.length;
+  svg.appendChild(el('rect',{x:10,y:14,width:C.filter(c=>c.local).length*250+10,height:150,rx:12,class:'pd5l2-mar'}));
+  svg.appendChild(el('text',{x:22,y:30,class:'pd5l2-ts'},'Dentro de la clínica'));
+  let xl=20;
+  const locales=C.filter(c=>c.local),fuera=C.filter(c=>!c.local);
+  const dib=(c,x)=>{
+    svg.appendChild(el('rect',{x:x,y:40,width:220,height:110,rx:9,class:c.viva?'pd5l2-ok':'pd5l2-mal'}));
+    svg.appendChild(el('text',{x:x+110,y:70,'text-anchor':'middle',class:'pd5l2-tx'},c.n));
+    svg.appendChild(el('text',{x:x+110,y:90,'text-anchor':'middle',class:'pd5l2-ts'},c.s));
+    svg.appendChild(el('text',{x:x+110,y:118,'text-anchor':'middle',class:'pd5l2-tx'},c.viva?'intacta':'perdida'));
+    if(!c.viva){svg.appendChild(el('text',{x:x+110,y:136,'text-anchor':'middle',class:'pd5l2-ts'},c.porque));
+      svg.appendChild(el('line',{x1:x+10,y1:48,x2:x+210,y2:142,class:'pd5l2-cr'}));svg.appendChild(el('line',{x1:x+210,y1:48,x2:x+10,y2:142,class:'pd5l2-cr'}));}
+  };
+  locales.forEach((c,i)=>dib(c,xl+i*250));
+  fuera.forEach(c=>dib(c,520));
+  if(!fuera.length)svg.appendChild(el('text',{x:620,y:100,'text-anchor':'middle',class:'pd5l2-ts'},'Ninguna copia fuera del sitio'));
+  svg.appendChild(el('text',{x:380,y:196,'text-anchor':'middle',class:'pd5l2-ts'},hay+' copia'+(hay===1?'':'s')+' en total · '+fuera.length+' fuera del sitio'));
+  const lg=$('#pd5l2-log');lg.textContent='';
+  if(!log.length){const li=document.createElement('li');li.className='no';li.textContent='Aún no ha pasado nada. Elige cómo guardas las copias y provoca un desastre.';lg.appendChild(li);}
+  log.forEach((t,i)=>{const li=document.createElement('li');li.className=(expuesto&&t.indexOf('brecha')>=0)?'si':'';li.textContent=(i+1)+'. '+t;lg.appendChild(li);});
+  const vivas=C.filter(c=>c.viva);
+  const out=$('#pd5l2-out');out.textContent='';const sp=document.createElement('span');
+  if(!log.length)sp.textContent='Con la regla 3-2-1 completa (tres copias, dos medios, una fuera del sitio, una desconectada o inmutable) sobrevive a cualquiera de los cuatro desastres. Pruébalo.';
+  else if(!vivas.length)sp.textContent='No queda ninguna copia: la clínica perdió sus datos. '+(C.length<3?'Tenía solo '+C.length+' copia'+(C.length===1?'':'s')+'.':'Tenía tres copias, pero todas estaban al alcance del mismo desastre.');
+  else sp.textContent='Quedan '+vivas.length+' copia'+(vivas.length===1?'':'s')+' ('+vivas.map(c=>c.n.toLowerCase()).join(', ')+'): se puede restaurar. Recuerda probar la restauración antes de necesitarla.'+(expuesto?' Pero el robo de copias sin cifrar es una brecha de datos.':'');
+  sp.textContent=sp.textContent;
+  out.appendChild(sp);
+}
+$('#pd5l2-d1').addEventListener('click',()=>desastre('robo'));
+$('#pd5l2-d2').addEventListener('click',()=>desastre('fuego'));
+$('#pd5l2-d3').addEventListener('click',()=>desastre('ransom'));
+$('#pd5l2-d4').addEventListener('click',()=>desastre('disco'));
+$('#pd5l2-rs').addEventListener('click',nuevo);
+['#pd5l2-ext','#pd5l2-nub','#pd5l2-cif'].forEach(i=>$(i).addEventListener('change',nuevo));
+nuevo();
+})();
+</script>
+</body>
+</html>

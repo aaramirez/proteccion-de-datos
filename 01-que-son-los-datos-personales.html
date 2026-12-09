@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué son los datos personales · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="que-son-los-datos-personales">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 14</span><h1>Qué son los datos personales</h1><p class="lede">Empezamos por la pregunta que sostiene todo el curso: ¿qué es un dato personal? No es solo tu nombre. Es tu placa, tu dirección IP, tu voz y cualquier cosa que, sola o junta con otras, permita saber de quién se trata. En este capítulo distingues los datos comunes de los sensibles y de los metadatos, descubres cómo tres datos inofensivos bastan para señalar a una persona entre un millón, separas de una vez la seguridad de la privacidad y haces el inventario de lo que guarda una clínica de ejemplo, que nos acompañará hasta el último capítulo.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Un dato personal es cualquier cosa que apunta a alguien: nombre, cédula, placa, IP, voz</h2><div class="prose"><p>Piensa en una agenda de contactos. Cada línea dice algo distinto: un nombre, un teléfono, una dirección. Pero todas las líneas tienen algo en común: <b>apuntan a una persona concreta</b>. Si alguien encuentra la agenda, puede llamar, escribir o aparecer en una puerta. Eso es, en esencia, un dato personal.</p><p>Las leyes de protección de datos lo dicen con más palabras. El <b>Reglamento General de Protección de Datos</b> de la Unión Europea (RGPD, <i>General Data Protection Regulation</i>, GDPR), en su artículo 4, define <b>dato personal</b> (<i>personal data</i>) como toda información sobre una persona física <b>identificada o identificable</b>. Y llama identificable a quien se puede reconocer, directa o indirectamente, a partir de un nombre, un número de identificación, datos de localización, un identificador en línea o uno o varios elementos propios de su identidad física, fisiológica, genética, psíquica, económica, cultural o social.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina que encuentras en la calle un papel con la frase «la señora del tercer piso que riega las plantas a las seis». No dice ningún nombre, pero en su edificio todos sabrían de quién habla. Un dato no necesita <b>nombrar</b> a alguien para ser personal: le basta con <b>señalarlo</b> para quien sepa mirar.</p></div><div class="prose"><p>Fíjate en la palabra «identificable». Un dato es personal no solo cuando dice «quién eres» de forma directa, sino cuando, con medios razonables, alguien podría llegar hasta ti. Por eso la lista de ejemplos es más larga de lo que se piensa:</p><ul><li><b>Identificadores directos:</b> tu nombre, tu cédula o documento de identidad, tu número de pasaporte, tu huella dactilar.</li><li><b>Identificadores indirectos:</b> tu placa de auto, tu número de teléfono, tu correo, tu dirección, tu número de póliza de seguro, una foto de tu cara, tu voz grabada.</li><li><b>Identificadores de tus aparatos y de tu actividad:</b> la <b>dirección IP</b> (<i>IP address</i>, el número que identifica una conexión a internet), el identificador publicitario de tu teléfono, el código que una <b>cookie</b> (<i>cookie</i>, un pequeño archivo que un sitio guarda en tu navegador) le pone a tu visita.</li></ul></div><figure class="fig fig-esquema" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:760px" role="img" aria-label="Todo lo que apunta a una persona. En el centro, una persona. Alrededor, tres grupos de datos que llevan hasta ella: datos directos (nombre, cédula o documento de identidad, huella dactilar), datos indirectos (placa del auto, teléfono, correo, dirección, foto de la cara, voz grabada) y datos de aparatos y actividad (dirección IP, identificador publicitario, cookie). Entre más directo el dato, menos esfuerzo cuesta llegar a la persona; los tres grupos son datos personales." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f1d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f1d1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f1d1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f1d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f1d1-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">TODO LO QUE APUNTA A UNA PERSONA</text>
+<circle cx="450" cy="215" r="62" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<g transform="translate(450 212) scale(1.5)"><circle cx="0" cy="-9" r="7" style="fill:var(--accent)"/><path d="M-14 14a14 12 0 0 1 28 0z" style="fill:var(--accent)"/></g>
+<text x="450" y="258" class="t t-s t-b" text-anchor="middle">una persona</text>
+<rect x="30" y="80" width="270" height="130" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="165" y="106" class="t t-b" text-anchor="middle">Directos</text>
+<text x="165" y="124" class="t t-s t-m" text-anchor="middle">dicen quién eres</text>
+<text x="165" y="150" class="t t-s" text-anchor="middle">nombre</text>
+<text x="165" y="170" class="t t-s" text-anchor="middle">cédula o documento</text>
+<text x="165" y="190" class="t t-s" text-anchor="middle">huella dactilar</text>
+<rect x="600" y="80" width="270" height="150" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="735" y="106" class="t t-b" text-anchor="middle">Indirectos</text>
+<text x="735" y="124" class="t t-s t-m" text-anchor="middle">llevan a ti si sabes dónde mirar</text>
+<text x="735" y="150" class="t t-s" text-anchor="middle">placa del auto</text>
+<text x="735" y="170" class="t t-s" text-anchor="middle">teléfono y correo</text>
+<text x="735" y="190" class="t t-s" text-anchor="middle">dirección y póliza</text>
+<text x="735" y="210" class="t t-s" text-anchor="middle">foto de tu cara y tu voz</text>
+<rect x="250" y="320" width="400" height="80" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450" y="344" class="t t-b" text-anchor="middle">De aparatos y actividad</text>
+<text x="450" y="362" class="t t-s" text-anchor="middle">dirección IP · identificador publicitario · cookie</text>
+<text x="450" y="382" class="t t-s t-m" text-anchor="middle">siguen tus pasos aunque no escribas tu nombre</text>
+<line x1="300" y1="150" x2="392" y2="190" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f1d1-w)"/>
+<line x1="600" y1="160" x2="508" y2="195" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#f1d1-m)"/>
+<line x1="450" y1="320" x2="450" y2="280" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#f1d1-g)"/>
+</svg></div><figcaption><b>Todo lo que apunta a una persona.</b> En el centro, una persona. Alrededor, tres anillos de datos que llevan hasta ella: los directos (nombre, cédula, huella dactilar), los indirectos (placa, teléfono, correo, dirección, foto, voz) y los de aparatos y actividad (dirección IP, identificador publicitario, cookie). Entre más cerca del centro, menos esfuerzo cuesta llegar a la persona. Los tres anillos cuentan como datos personales.</figcaption></figure><div class="prose"><p>Un caso que sorprende es el de la dirección IP. Tu proveedor de internet sabe a qué cliente le asignó cada dirección en cada momento, aunque el sitio que visitas no lo sepa. En 2016, el Tribunal de Justicia de la Unión Europea resolvió en el caso Breyer (C-582/14) que una dirección IP dinámica (la que cambia cada vez que te conectas) <b>puede ser un dato personal</b> para quien opera un sitio, cuando existe un medio legal para pedirle al proveedor quién estaba detrás de ella. No toda IP es personal en toda circunstancia, pero la regla práctica es tratarla como si lo fuera.</p><p>La otra cara de la definición también importa. Un dato deja de ser personal cuando ya no hay forma razonable de llegar a nadie: por ejemplo, «en la clínica se atendieron 900 consultas este mes». Un conteo así no apunta a nadie. Cuándo un dato <b>de verdad</b> deja de ser personal es una pregunta difícil, y el <a href="13-anonimizar-de-verdad.html">capítulo 13</a> está dedicado a ella.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Busca tu nombre entre comillas y anota qué aparece</h3></div><p>Vas a ver con tus propios ojos cuántos datos tuyos están al alcance de cualquiera. No necesitas cuenta en ningún sitio y no cambia nada de lo que tienes. Hazlo con tu nombre completo, no con el de otra persona.</p><ol class="steps"><li><span>Abre una ventana normal de tu navegador y entra a un buscador (Google, Bing, DuckDuckGo).</span></li><li><span>Escribe tu nombre y apellido entre comillas, por ejemplo <code>"Nombre Apellido"</code>. Las comillas piden que aparezcan las dos palabras juntas y en ese orden.</span></li><li><span>Recorre los resultados de las dos primeras páginas. En una hoja o en las notas del teléfono, anota por cada resultado: el sitio, qué dato tuyo muestra (foto, empleo, dirección, teléfono, edad, parientes, fotos de eventos) y quién lo publicó (tú, tu empresa, un tercero, una base pública).</span></li><li><span>Repite con el nombre entre comillas y la ciudad donde vives, y después con tu número de teléfono entre comillas.</span></li><li><span>Tacha los resultados que son de otra persona con tu mismo nombre. Cuenta los que quedan.</span></li></ol><p><b>Qué observar:</b> cuántos datos tuyos están al alcance de cualquiera y quién los publicó. Fíjate en dos cosas: los que publicaste tú mismo (una red social abierta, un perfil profesional) y los que publicaron otros sin que lo supieras (una lista de resultados deportivos, un directorio, un boletín oficial). Si aparece algo que no debería estar, en el <a href="10-tus-derechos.html">capítulo 10</a> verás cómo pedir que lo quiten. Si te llama la atención lo poco que aparece, no te confíes: lo que no sale en un buscador puede estar en bases que ningún buscador recorre.</p></div></section>
+<section><h2>Datos sensibles: salud, biometría, origen, religión, orientación y por qué tienen más protección</h2><div class="prose"><p>No todos los datos pesan igual. Si alguien se entera de que te llamas igual que tu abuela, no pasa nada. Si se entera de que tomas un medicamento para el corazón, de tu religión o de tu orientación sexual, puede pasar mucho: una negativa de empleo, un seguro más caro, una burla, algo peor. Las leyes llaman a estos datos <b>datos sensibles</b> (<i>sensitive data</i> o, en el RGPD, <i>special categories of personal data</i>, categorías especiales de datos personales).</p><p>El artículo 9 del RGPD los enumera: el origen étnico o racial, las opiniones políticas, las convicciones religiosas o filosóficas, la afiliación sindical, los datos genéticos, los <b>datos biométricos</b> (<i>biometric data</i>) usados para identificar a una persona de forma única, los datos de salud y los datos sobre la vida sexual o la orientación sexual. La regla general es <b>prohibir</b> su tratamiento, salvo excepciones concretas: tu consentimiento explícito, una atención médica, una obligación legal. Cada país tiene su propia lista; muchas leyes de la región agregan, por ejemplo, los datos de menores o los antecedentes penales. Lo verás en el <a href="11-leyes-en-el-mundo-y-la-region.html">capítulo 11</a>.</p><p>¿Por qué tienen más protección? Por tres razones que conviene tener claras:</p><ol class="steps"><li><span><b>El daño es mayor y a veces no se repara.</b> Una discriminación por salud o por religión no se deshace con un correo de disculpa.</span></li><li><span><b>No se pueden cambiar.</b> Si se filtra tu contraseña, la cambias. Si se filtra tu huella dactilar, tu perfil genético o tu diagnóstico, no puedes «cambiarlos».</span></li><li><span><b>Se infieren de datos que parecen comunes.</b> Una lista de compras con pruebas de embarazo, un historial de búsquedas sobre un tratamiento o los horarios de visita a una clínica revelan salud sin que nadie haya escrito la palabra «diagnóstico».</span></li></ol></div><figure class="fig fig-comparacion" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:780px" role="img" aria-label="Tres cajones para clasificar un dato. Comunes: nombre, cédula, teléfono, correo, dirección; identifican pero no revelan nada íntimo y piden protección básica, acceso solo a quien lo necesita. Sensibles: salud, biometría, origen, religión, política, sindicato, orientación; protegen la intimidad, piden las reglas más estrictas, cifrado y acceso por rol. Metadatos: hora, lugar, quién con quién, cuánto duró; describen el uso y no el contenido y pueden revelar tanto como los sensibles, piden los mismos cuidados y plazos cortos." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f1d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f1d2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f1d2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f1d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f1d2-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">TRES CAJONES PARA CLASIFICAR UN DATO</text>
+<rect x="20" y="44" width="260" height="330" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="150" y="76" class="t t-b" text-anchor="middle">Comunes</text>
+<text x="150" y="96" class="t t-s t-m" text-anchor="middle">identifican, no revelan lo íntimo</text>
+<rect x="40" y="112" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="150" y="132" class="t t-s" text-anchor="middle">nombre y cédula</text>
+<rect x="40" y="152" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="150" y="172" class="t t-s" text-anchor="middle">teléfono y correo</text>
+<rect x="40" y="192" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="150" y="212" class="t t-s" text-anchor="middle">dirección</text>
+<rect x="40" y="232" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="150" y="252" class="t t-s" text-anchor="middle">fecha de nacimiento</text>
+<line x1="40" y1="290" x2="260" y2="290" style="stroke:var(--muted);stroke-width:1.6" stroke-dasharray="5 4"/>
+<g transform="translate(40 304) scale(0.9)"><path d="M5 11V7a6 6 0 0 1 12 0v4" style="fill:none;stroke:var(--good);stroke-width:2.2"/><rect x="1" y="11" width="20" height="14" rx="3" style="fill:var(--good)"/><circle cx="11" cy="18" r="2" style="fill:var(--card)"/></g>
+<text x="170" y="318" class="t t-s" text-anchor="middle">Protección: acceso solo</text>
+<text x="170" y="332" class="t t-s" text-anchor="middle">a quien lo necesita</text>
+<rect x="320" y="44" width="260" height="330" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="450" y="76" class="t t-b" text-anchor="middle">Sensibles</text>
+<text x="450" y="96" class="t t-s t-m" text-anchor="middle">tocan la intimidad</text>
+<rect x="340" y="112" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="450" y="132" class="t t-s" text-anchor="middle">salud y genética</text>
+<rect x="340" y="152" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="450" y="172" class="t t-s" text-anchor="middle">biometría</text>
+<rect x="340" y="192" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="450" y="212" class="t t-s" text-anchor="middle">origen, religión, política</text>
+<rect x="340" y="232" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="450" y="252" class="t t-s" text-anchor="middle">sindicato, orientación</text>
+<line x1="340" y1="290" x2="560" y2="290" style="stroke:var(--muted);stroke-width:1.6" stroke-dasharray="5 4"/>
+<g transform="translate(340 304) scale(0.9)"><path d="M5 11V7a6 6 0 0 1 12 0v4" style="fill:none;stroke:var(--warm);stroke-width:2.2"/><rect x="1" y="11" width="20" height="14" rx="3" style="fill:var(--warm)"/><circle cx="11" cy="18" r="2" style="fill:var(--card)"/></g>
+<text x="470" y="318" class="t t-s" text-anchor="middle">Protección: reglas más</text>
+<text x="470" y="332" class="t t-s" text-anchor="middle">estrictas, cifrado,</text>
+<text x="470" y="346" class="t t-s" text-anchor="middle">acceso por rol</text>
+<rect x="620" y="44" width="260" height="330" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="750" y="76" class="t t-b" text-anchor="middle">Metadatos</text>
+<text x="750" y="96" class="t t-s t-m" text-anchor="middle">describen el uso, no el contenido</text>
+<rect x="640" y="112" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="750" y="132" class="t t-s" text-anchor="middle">hora y duración</text>
+<rect x="640" y="152" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="750" y="172" class="t t-s" text-anchor="middle">lugar y antena</text>
+<rect x="640" y="192" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="750" y="212" class="t t-s" text-anchor="middle">quién con quién</text>
+<rect x="640" y="232" width="220" height="30" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="750" y="252" class="t t-s" text-anchor="middle">cuántas veces</text>
+<line x1="640" y1="290" x2="860" y2="290" style="stroke:var(--muted);stroke-width:1.6" stroke-dasharray="5 4"/>
+<g transform="translate(640 304) scale(0.9)"><path d="M5 11V7a6 6 0 0 1 12 0v4" style="fill:none;stroke:var(--good);stroke-width:2.2"/><rect x="1" y="11" width="20" height="14" rx="3" style="fill:var(--good)"/><circle cx="11" cy="18" r="2" style="fill:var(--card)"/></g>
+<text x="770" y="318" class="t t-s" text-anchor="middle">Protección: tan</text>
+<text x="770" y="332" class="t t-s" text-anchor="middle">personales como el</text>
+<text x="770" y="346" class="t t-s" text-anchor="middle">contenido; plazos cortos</text>
+</svg></div><figcaption><b>Tres cajones para clasificar un dato.</b> A la izquierda, los <b>comunes</b> (nombre, cédula, teléfono, correo, dirección), que identifican pero no revelan nada íntimo. En el centro, los <b>sensibles</b> (salud, biometría, origen, religión, política, sindicato, orientación), que protegen la intimidad y piden las reglas más estrictas. A la derecha, los <b>metadatos</b> (hora, lugar, quién con quién, cuánto duró), que describen cómo se usó algo y no su contenido, y que pueden revelar tanto como los sensibles. Cada cajón lleva su protección mínima.</figcaption></figure><div class="prose"><p>Fíjate en una trampa del lenguaje: una <b>foto</b> de tu cara es un dato personal, pero solo es un dato biométrico cuando se procesa con un método técnico que permite identificarte de forma única, como el desbloqueo facial o el reconocimiento en una cámara. La misma foto, usada para ilustrar un perfil, no entra en esa categoría. Lo que cambia es <b>para qué se usa</b>, no la imagen.</p></div></section>
+<section><h2>Metadatos: lo que dice un mensaje sin leerlo</h2><div class="prose"><p>Imagina que no puedes abrir las cartas de una persona, pero ves el sobre: quién las envía, a quién, el sello postal con la fecha y la ciudad, y cuántas hay cada semana. Sin leer una palabra, sabrías mucho: que dos personas se escriben cada semana, que una carta llegó de un hospital, que otra de un abogado. Los <b>metadatos</b> (<i>metadata</i>) son eso: los datos que <b>describen</b> un mensaje, una llamada o un archivo, no su contenido.</p></div><div class="analogia"><b>Imagínalo así</b><p>El sobre de una carta es el metadato; la carta es el contenido. Una carta cerrada protege el contenido, pero el sobre sigue contando quién escribe a quién, desde dónde y cuándo. Por eso proteger el contenido (cifrarlo, lo verás en el <a href="03-que-es-cifrar.html">capítulo 3</a>) <b>no basta</b>: hay que pensar también en el sobre.</p></div><div class="prose"><p>En el mundo digital el sobre contiene mucho más que en el papel:</p><ul><li>En una llamada: quién llama a quién, a qué hora, cuántos minutos y desde qué antena.</li><li>En un correo: remitente, destinatarios, asunto, hora y tamaño.</li><li>En una foto de teléfono: la fecha, el modelo del aparato y, si no lo desactivaste, la <b>ubicación</b> donde la tomaste.</li><li>En una visita a un sitio: tu dirección IP, tu navegador, la página de la que vienes y cuánto tiempo te quedas.</li></ul></div><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:760px" role="img" aria-label="Lo que dice un mensaje sin leerlo. Arriba, un mensaje con dos partes: el contenido, el texto «Nos vemos en la consulta», que lleva un candado, y el sobre con los metadatos. Abajo a la derecha, lo que ve un tercero: del sobre ve quién lo envía, a quién, la hora, el lugar, el tamaño y la frecuencia; del contenido no ve nada. Con solo el sobre se puede reconstruir una relación, un hábito o una condición de salud." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f1d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f1d3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f1d3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f1d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f1d3-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">LO QUE DICE UN MENSAJE SIN LEERLO</text>
+<text x="70" y="66" class="t t-b" text-anchor="middle">Tú</text>
+<g transform="translate(70 96) scale(1.0)"><circle cx="0" cy="-9" r="7" style="fill:var(--accent)"/><path d="M-14 14a14 12 0 0 1 28 0z" style="fill:var(--accent)"/></g>
+<line x1="110" y1="100" x2="250" y2="100" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f1d3-a)"/>
+<rect x="250" y="46" width="400" height="110" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<line x1="450" y1="46" x2="450" y2="156" style="stroke:var(--muted);stroke-width:1.6" stroke-dasharray="5 4"/>
+<text x="350" y="70" class="t t-xs t-b t-m" text-anchor="middle">CONTENIDO</text>
+<text x="350" y="100" class="t t-s" text-anchor="middle">«Nos vemos en</text>
+<text x="350" y="116" class="t t-s" text-anchor="middle">la consulta»</text>
+<g transform="translate(339 124) scale(0.8)"><path d="M5 11V7a6 6 0 0 1 12 0v4" style="fill:none;stroke:var(--good);stroke-width:2.2"/><rect x="1" y="11" width="20" height="14" rx="3" style="fill:var(--good)"/><circle cx="11" cy="18" r="2" style="fill:var(--card)"/></g>
+<text x="550" y="70" class="t t-xs t-b t-m" text-anchor="middle">SOBRE (metadatos)</text>
+<text x="550" y="94" class="t t-s" text-anchor="middle">de: tú · para: la clínica</text>
+<text x="550" y="112" class="t t-s" text-anchor="middle">hoy 07:52 · desde el barrio</text>
+<text x="550" y="130" class="t t-s" text-anchor="middle">tamaño: 1 KB</text>
+<line x1="650" y1="100" x2="790" y2="100" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f1d3-a)"/>
+<text x="830" y="66" class="t t-b" text-anchor="middle">Clínica</text>
+<rect x="800" y="76" width="60" height="44" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="830" y="105" class="t t-b" text-anchor="middle" style="fill:var(--good)">✚</text>
+<rect x="450" y="214" width="430" height="190" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5;stroke-dasharray:6 4"/>
+<text x="665" y="238" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">LO QUE VE UN TERCERO EN EL CAMINO</text>
+<line x1="550" y1="156" x2="620" y2="214" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f1d3-w)"/>
+<text x="480" y="266" class="t t-s" text-anchor="start">✔ quién escribe y a quién</text>
+<text x="480" y="288" class="t t-s" text-anchor="start">✔ a qué hora y desde dónde</text>
+<text x="480" y="310" class="t t-s" text-anchor="start">✔ cuántas veces por semana</text>
+<text x="480" y="332" class="t t-s" text-anchor="start">✔ cuánto pesa lo que envía</text>
+<line x1="470" y1="358" x2="860" y2="358" style="stroke:var(--muted);stroke-width:1.6" stroke-dasharray="5 4"/>
+<text x="480" y="382" class="t t-s t-m" text-anchor="start">✘ el texto: está protegido y no se ve</text>
+<text x="220" y="270" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">Si solo proteges el contenido,</text>
+<text x="220" y="288" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">el sobre sigue contando la</text>
+<text x="220" y="306" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">historia.</text>
+</svg></div><figcaption><b>Lo que dice un mensaje sin leerlo.</b> Un mensaje se separa en dos partes. A la izquierda, el contenido (el texto «Nos vemos en la consulta»), protegido por un candado. A la derecha, el sobre: quién lo envía, a quién, la hora, el lugar, el tamaño, la frecuencia. Con solo el sobre, un tercero puede reconstruir una relación, un hábito o hasta una condición de salud, aunque nunca vea el texto.</figcaption></figure><div class="prose"><p>¿Es exagerado? Un estudio de 2013 (de Montjoye y colaboradores, publicado en <i>Scientific Reports</i>) analizó 15 meses de datos de movilidad de unos 1,5 millones de personas, anotados solo con la antena de telefonía y la hora. Bastaron <b>cuatro puntos</b> de lugar y hora, tomados al azar, para identificar de forma única al 95 % de las personas. Nadie leyó un mensaje ni escuchó una llamada: solo el sobre. Es el primero de varios ejemplos de este capítulo donde los datos «anónimos» no lo son tanto.</p><p>Por eso, en las leyes, los metadatos <b>también son datos personales</b> cuando se pueden vincular con una persona, y en un lugar como una clínica el sobre puede ser tan delicado como el contenido: saber que alguien tiene cita todos los martes a las 10:30 y que el servicio es un control ya cuenta algo, aunque nadie vea la historia clínica.</p></div></section>
+<section><h2>Juntar es identificar: fecha de nacimiento, código postal y sexo</h2><div class="prose"><p>Aquí está la idea más importante del capítulo, y la que más cuesta creer: <b>datos que por separado no identifican a nadie, juntos sí</b>.</p><p>Piensa en un juego de «adivina quién». Empiezas con 1.200.000 personas, la población de la ciudad de la clínica. Dices «es mujer» y quedan 600.000. «Nació en 1988»: quedan unos 7.500. «Vive en un barrio de 48.000 habitantes»: unos 300. «Es enfermera»: unas 3. «Tiene un auto»: queda una. Ninguna de esas pistas, sola, identifica a nadie. Las cinco juntas, sí.</p></div><figure class="fig fig-esquema" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:760px" role="img" aria-label="Cómo se encoge el grupo. Cinco filtros sucesivos sobre una ciudad de 1.200.000 habitantes, con proporciones inventadas y redondeadas: mujer (1/2) deja 600.000; nacida en 1988 (1/80) deja 7.500; de un barrio de 48.000 habitantes (1/25) deja 300; enfermera (1/100) deja 3; con auto (1/3) deja 1. Las barras están en escala logarítmica. A la derecha, el dato real de Sweeney: fecha de nacimiento, código postal y sexo identifican de forma única al 87 % de la población de Estados Unidos, según el censo de 1990." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f1d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f1d4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f1d4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f1d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f1d4-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">CÓMO SE ENCOGE EL GRUPO, FILTRO POR FILTRO</text>
+<text x="20" y="72" class="t t-s t-b" text-anchor="start">Toda la ciudad</text>
+<rect x="230" y="54" width="270.0" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="510.0" y="77" class="t t-s t-b" text-anchor="start">1.200.000 personas</text>
+<text x="20" y="128" class="t t-s t-b" text-anchor="start">es mujer</text>
+<text x="20" y="144" class="t t-xs t-m" text-anchor="start">proporción 1/2</text>
+<rect x="230" y="110" width="258.61081843089806" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="498.61081843089806" y="133" class="t t-s t-b" text-anchor="start">600.000 personas</text>
+<text x="20" y="184" class="t t-s t-b" text-anchor="start">nació en 1988</text>
+<text x="20" y="200" class="t t-xs t-m" text-anchor="start">proporción 1/80</text>
+<rect x="230" y="166" width="186.6092314914193" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="426.60923149141934" y="189" class="t t-s t-b" text-anchor="start">7.500 personas</text>
+<text x="20" y="240" class="t t-s t-b" text-anchor="start">vive en un barrio de 48.000</text>
+<text x="20" y="256" class="t t-xs t-m" text-anchor="start">proporción 1/25</text>
+<rect x="230" y="222" width="133.7195101652771" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="373.7195101652771" y="245" class="t t-s t-b" text-anchor="start">300 personas</text>
+<text x="20" y="296" class="t t-s t-b" text-anchor="start">es enfermera</text>
+<text x="20" y="312" class="t t-xs t-m" text-anchor="start">proporción 1/100</text>
+<rect x="230" y="278" width="58.051425700931084" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="298.0514257009311" y="301" class="t t-s t-b" text-anchor="start">3 personas</text>
+<text x="20" y="352" class="t t-s t-b" text-anchor="start">tiene auto</text>
+<text x="20" y="368" class="t t-xs t-m" text-anchor="start">proporción 1/3</text>
+<rect x="230" y="334" width="40" height="34" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="280" y="357" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">1 persona</text>
+<rect x="690" y="60" width="200" height="250" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="790" y="88" class="t t-b" text-anchor="middle">El dato real</text>
+<text x="790" y="130" class="t t-b" text-anchor="middle" style="fill:var(--warm)">87 %</text>
+<text x="790" y="160" class="t t-s" text-anchor="middle">de la población de</text>
+<text x="790" y="175" class="t t-s" text-anchor="middle">Estados Unidos era</text>
+<text x="790" y="190" class="t t-s" text-anchor="middle">única con solo:</text>
+<text x="790" y="216" class="t t-s t-b" text-anchor="middle">· fecha de nacimiento</text>
+<text x="790" y="234" class="t t-s t-b" text-anchor="middle">· código postal de 5 dígitos</text>
+<text x="790" y="252" class="t t-s t-b" text-anchor="middle">· sexo</text>
+<text x="790" y="282" class="t t-xs t-m" text-anchor="middle">Sweeney, 2000, censo de 1990</text>
+<text x="450" y="402" class="t t-s t-m" text-anchor="middle">Escala logarítmica: cada barra pierde un cero, no una resta.</text>
+</svg></div><figcaption><b>Cómo se encoge el grupo.</b> Cinco filtros sucesivos sobre una ciudad de 1.200.000 habitantes (las proporciones son inventadas y redondeadas): mujer (la mitad: 600.000), nacida en 1988 (1 de cada 80: 7.500), de un barrio de 48.000 habitantes (1 de cada 25: 300), enfermera (1 de cada 100: 3) y con auto (1 de cada 3: 1). Cada barra es más corta que la anterior, en escala logarítmica para que quepan todas. Cuando el grupo llega a 1, el dato dejó de ser un dato suelto y pasó a ser una persona.</figcaption></figure><div class="prose"><p>Esto no es un truco de salón. La investigadora Latanya Sweeney estimó en el año 2000, con los datos del censo de Estados Unidos de 1990, que el <b>87 %</b> de la población de ese país era única según solo tres datos: fecha de nacimiento completa, código postal de cinco dígitos y sexo (<i>Simple Demographics Often Identify People Uniquely</i>, Carnegie Mellon, 2000). Cifras posteriores con el censo del 2000 la bajaron a cerca del 63 % (Golle, 2006), que sigue siendo asombroso. Con una cifra o con la otra, la lección es la misma: <b>tres datos inofensivos casi bastan</b>.</p><p>Lo que no cambia con el porcentaje es el método: <b>cruzar</b>. Quien tiene una tabla «sin nombres» (por ejemplo, de pacientes con edad, código postal y diagnóstico) y otra tabla con nombres (un padrón, una lista de socios de un club), cruza por los datos que comparten y recupera el nombre. Este ataque se llama <b>reidentificación</b> (<i>re-identification</i>), y el <a href="13-anonimizar-de-verdad.html">capítulo 13</a> lo repite con casos famosos y te enseña a defenderte.</p><p>Pruébalo tú mismo:</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Quién es?: agrega datos sueltos (ciudad, edad, profesión, auto) y mira cómo se reduce el grupo de personas posibles hasta quedar una</h3></div><p class="hint">Parte de los 1.200.000 habitantes de la ciudad de la clínica y elige, en cada lista, un dato de una persona. Las proporciones son inventadas y redondeadas: sexo mujer, la mitad (1/2); nacida en 1988, 1 de cada 80 (1/80); vive en un barrio de 48.000 habitantes, 1 de cada 25 (1/25); enfermera, 1 de cada 100 (1/100); tiene auto, 1 de cada 3 (1/3). Con esos datos por defecto el grupo baja de 1.200.000 a 600.000, 7.500, 300, 3 y finalmente 1. Quita datos, cámbialos por otros más amplios (la década en vez del año, la zona en vez del barrio) y mira cuántos datos hacen falta para llegar a una sola persona.</p><style>
+[id="01-lab-1"] .pd1l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="01-lab-1"] .pd1l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="01-lab-1"] .pd1l1-sv{overflow-x:auto;max-width:100%}
+[id="01-lab-1"] svg.pd1l1-svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--f-display)}
+[id="01-lab-1"] .pd1l1-tx{fill:var(--ink);font:600 12px var(--f-display)}
+[id="01-lab-1"] .pd1l1-ts{fill:var(--muted);font:500 10.5px var(--f-display)}
+[id="01-lab-1"] .pd1l1-barra{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3}
+[id="01-lab-1"] .pd1l1-barra.u{fill:var(--good-soft);stroke:var(--good)}
+[id="01-lab-1"] .pd1l1-num{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="01-lab-1"] .pd1l1-grande{font:700 1.6rem var(--f-display);color:var(--accent);margin:0}
+[id="01-lab-1"] .pd1l1-grande.u{color:var(--warm)}
+[id="01-lab-1"] .pd1l1-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:center}
+</style>
+<div class="opciones">
+  <label>Sexo
+    <select id="pd1l1-sexo"><option value="">(no usar este dato)</option><option value="2" selected>Mujer (1 de cada 2)</option><option value="2b">Hombre (1 de cada 2)</option></select>
+  </label>
+  <label>Edad
+    <select id="pd1l1-edad"><option value="">(no usar este dato)</option><option value="80" selected>Nació en 1988 (1 de cada 80)</option><option value="8">Nació en la década de 1980 (1 de cada 8)</option><option value="5">Tiene más de 60 años (1 de cada 5)</option></select>
+  </label>
+  <label>Dónde vive
+    <select id="pd1l1-barrio"><option value="">(no usar este dato)</option><option value="25" selected>Un barrio de 48.000 habitantes (1 de cada 25)</option><option value="5">La zona norte, 240.000 habitantes (1 de cada 5)</option></select>
+  </label>
+  <label>Profesión
+    <select id="pd1l1-prof"><option value="">(no usar este dato)</option><option value="100" selected>Enfermera (1 de cada 100)</option><option value="20">Trabaja en salud (1 de cada 20)</option><option value="40">Docente (1 de cada 40)</option></select>
+  </label>
+  <label>Auto
+    <select id="pd1l1-auto"><option value="">(no usar este dato)</option><option value="3" selected>Tiene auto (1 de cada 3)</option><option value="30">Tiene un auto rojo (1 de cada 30)</option></select>
+  </label>
+</div>
+<div class="btns" role="group" aria-label="Atajos">
+  <button type="button" id="pd1l1-nada">Quitar todos los datos</button>
+  <button type="button" class="primary" id="pd1l1-rs">Reiniciar</button>
+</div>
+<div class="pd1l1-fila">
+  <div class="pd1l1-caja"><span class="pd1l1-rot">Personas que cumplen todo lo elegido</span><p class="pd1l1-grande" id="pd1l1-n" aria-live="polite">1.200.000</p></div>
+  <div class="pd1l1-caja"><span class="pd1l1-rot">Datos usados</span><p class="pd1l1-grande" id="pd1l1-k" style="color:var(--ink)">0 de 5</p></div>
+</div>
+<div class="pd1l1-caja" style="margin-top:12px"><span class="pd1l1-rot">Cómo se encoge el grupo (escala logarítmica: cada barra pierde ceros)</span><div class="pd1l1-sv"><svg id="pd1l1-svg" class="pd1l1-svg" viewBox="0 0 680 120" role="img" aria-label="Barras que muestran cuántas personas quedan después de cada dato elegido, a partir de 1.200.000 habitantes"></svg></div></div>
+<div class="readout texto" id="pd1l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Población de partida: 1.200.000 habitantes. Las proporciones son inventadas y redondeadas, y se suponen independientes entre sí. Cambia o quita datos: la persona que buscas siempre está en el grupo, así que nunca baja de 1.</p></div></section>
+<section><h2>Seguridad y privacidad: dos palabras que no significan lo mismo</h2><div class="prose"><p>En el trabajo y en las noticias se mezclan dos palabras que miden cosas distintas.</p><ul><li><b>Seguridad</b> (<i>security</i>): evitar que alguien <b>no autorizado</b> acceda a los datos, los cambie o los destruya. Es la cerradura, el cifrado, la contraseña, la copia de respaldo.</li><li><b>Privacidad</b> (<i>privacy</i>): decidir <b>qué datos se recogen, para qué y con quién se comparten</b>, y respetar lo que cada persona espera. Es la regla sobre lo que la organización <b>puede hacer</b> con los datos, incluso con acceso totalmente legítimo.</li></ul></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un hotel. La <b>seguridad</b> es la cerradura de tu habitación y la caja fuerte: impide que entre un desconocido. La <b>privacidad</b> es la política del hotel sobre lo que <b>él mismo</b> sabe de ti: si guarda a qué hora sales, si vende la lista de huéspedes a una agencia de publicidad, si le cuenta a un tercero con quién viniste. Puedes tener la mejor cerradura del mundo y un hotel que vende tu itinerario.</p></div><div class="prose"><p>La diferencia se ve mejor combinándolas:</p></div><figure class="fig fig-comparacion" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:760px" role="img" aria-label="Seguridad y privacidad en cuatro cuadrantes. El eje horizontal va de poca a mucha seguridad; el vertical, de poca a mucha privacidad. Arriba a la derecha, seguro y privado: la clínica cifra sus datos y solo recoge lo que necesita. Arriba a la izquierda, privado pero inseguro: recoge solo lo necesario pero guarda las historias en una carpeta sin clave. Abajo a la derecha, seguro pero no privado: protege muy bien la base pero la vende a una empresa de publicidad. Abajo a la izquierda, ni seguro ni privado. Los dos ejes son independientes." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f1d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f1d5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f1d5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f1d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f1d5-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">SEGURIDAD Y PRIVACIDAD: DOS EJES DISTINTOS</text>
+<rect x="150" y="40" width="350" height="170" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="325" y="76" class="t t-b" text-anchor="middle">Privado pero inseguro</text>
+<text x="325" y="110" class="t t-s" text-anchor="middle">Recoge solo lo necesario, pero guarda</text>
+<text x="325" y="127" class="t t-s" text-anchor="middle">las historias en una carpeta sin</text>
+<text x="325" y="144" class="t t-s" text-anchor="middle">clave.</text>
+<rect x="520" y="40" width="350" height="170" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="695" y="76" class="t t-b" text-anchor="middle">Seguro y privado</text>
+<text x="695" y="110" class="t t-s" text-anchor="middle">Cifra la base, da acceso por necesidad</text>
+<text x="695" y="127" class="t t-s" text-anchor="middle">y solo recoge lo que usa.</text>
+<rect x="150" y="230" width="350" height="170" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="325" y="266" class="t t-b" text-anchor="middle">Ni seguro ni privado</text>
+<text x="325" y="300" class="t t-s" text-anchor="middle">Pide de todo, lo guarda sin clave y lo</text>
+<text x="325" y="317" class="t t-s" text-anchor="middle">comparte sin avisar.</text>
+<rect x="520" y="230" width="350" height="170" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="695" y="266" class="t t-b" text-anchor="middle">Seguro pero no privado</text>
+<text x="695" y="300" class="t t-s" text-anchor="middle">La base está cifrada y la clínica la</text>
+<text x="695" y="317" class="t t-s" text-anchor="middle">vende a una empresa de publicidad.</text>
+<text x="20" y="205" class="t t-xs t-b t-m" text-anchor="start">PRIVACIDAD</text>
+<text x="20" y="222" class="t t-xs t-m" text-anchor="start">qué se recoge</text>
+<text x="20" y="236" class="t t-xs t-m" text-anchor="start">y para qué</text>
+<text x="20" y="120" class="t t-s t-m" text-anchor="start">mucha ↑</text>
+<text x="20" y="330" class="t t-s t-m" text-anchor="start">poca ↓</text>
+<text x="150" y="422" class="t t-s t-m" text-anchor="start">← poca seguridad</text>
+<text x="450" y="422" class="t t-xs t-b t-m" text-anchor="middle">SEGURIDAD: quién puede entrar</text>
+<text x="870" y="422" class="t t-s t-m" text-anchor="end">mucha seguridad →</text>
+</svg></div><figcaption><b>Seguridad y privacidad, en cuatro cuadrantes.</b> Arriba a la izquierda, seguro y privado: la clínica cifra sus datos y solo recoge lo que necesita. Arriba a la derecha, seguro pero no privado: la clínica protege muy bien la base, pero la vende a una empresa de publicidad. Abajo a la izquierda, privado pero inseguro: la clínica recoge solo lo necesario, pero guarda las historias en una carpeta sin clave. Abajo a la derecha, ni seguro ni privado. Los dos ejes son independientes: arreglar uno no arregla el otro.</figcaption></figure><div class="prose"><p>Esta distinción explica por qué el curso tiene dos mitades. Las partes 2 y 3 (cifrado, contraseñas, engaños) son sobre todo <b>seguridad</b>: cómo evitar que un tercero entre. Las partes 4 y 5 (principios, derechos, leyes, diseño) son sobre todo <b>privacidad</b>: qué le está permitido hacer a quien <b>sí</b> tiene los datos. Ninguna reemplaza a la otra. Si te interesa cómo piensa un atacante, está en <a href="https://aaramirez.github.io/seguridad-informatica/02-modelo-de-amenazas.html" target="_blank" rel="noopener">Seguridad informática</a>; la discusión ética de la privacidad como valor está en <a href="https://aaramirez.github.io/etica-de-la-computacion/temario.html" target="_blank" rel="noopener">Ética y sociedad de la computación</a>.</p></div></section>
+<section><h2>La clínica de ejemplo: qué datos guarda, de quién y para qué</h2><div class="prose"><p>Para ver todo esto en acción, el curso sigue durante 14 capítulos a <b>Clínica Ejemplo</b>, un centro de salud ficticio. Tiene tres consultorios, atiende de lunes a viernes de 08:00 a 17:00 (con almuerzo de 12:00 a 13:00) y ofrece consulta general, controles y vacunación. Su sitio es <code>www.clinica.ejemplo.com</code> y tiene un portal para pacientes en <code>portal.clinica.ejemplo.com</code>. No tiene país: cuando una ley se aplique, diremos «si la clínica estuviera en la Unión Europea…» o «en Colombia…».</p><p>Su administrador es <b>Joaquín Ferrer</b>, que firma en nombre de la clínica y envía cada mes la nómina al estudio contable externo. El resto del equipo va por su papel: las dos recepcionistas, los tres médicos (uno por consultorio), la enfermera, la contadora, y dos personas externas, el técnico de sistemas (por horas) y, más adelante, el delegado de protección de datos. En total son <b>14 empleados en nómina</b>.</p><p>Con <b>3.200 pacientes activos</b> y unas <b>900 citas al mes</b>, la clínica guarda cuatro familias de datos:</p><div class="tbl"><table><thead><tr><th>Familia</th><th>Qué guarda</th><th>De quién</th></tr></thead><tbody><tr><td>Comunes</td><td>nombre, cédula, fecha de nacimiento, teléfono, correo, dirección, aseguradora y número de póliza, datos de facturación</td><td>pacientes</td></tr><tr><td>Sensibles</td><td>diagnósticos, alergias, medicamentos, resultados de laboratorio, carné de vacunación, firma escaneada del consentimiento</td><td>pacientes</td></tr><tr><td>Metadatos</td><td>la hora de cada cita, quién abrió cada historia clínica y cuándo (el registro de accesos), la IP del portal, los recordatorios por mensaje de texto (SMS, <i>Short Message Service</i>) y a qué hora se leyeron</td><td>pacientes</td></tr><tr><td>De empleados</td><td>la nómina: sueldo, cuenta bancaria y cédula</td><td>los 14 empleados</td></tr></tbody></table></div><p>Cada paciente tiene un identificador del tipo <code>P-0042</code>. A lo largo del curso seguimos a <code>P-0042</code>, sin nombre, para recordarte que detrás de cada código hay una persona. Fíjate cómo cada familia tiene un <b>para qué</b>: los comunes sirven para identificar al paciente y facturar, los sensibles para atenderlo, los metadatos para operar y auditar (el registro de accesos existe para que se pueda saber quién abrió una historia), y los de empleados para pagarles. Un dato sin un «para qué» claro es un dato que la clínica no debería guardar; esa idea crece en los capítulos <a href="09-principios-de-la-proteccion-de-datos.html">9</a> y <a href="12-privacidad-desde-el-diseno.html">12</a>.</p></div><figure class="fig fig-arquitectura" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 520" style="min-width:780px" role="img" aria-label="El mapa de datos de la clínica. Arriba, los pacientes (3.200) y los empleados (14), que entregan sus datos. A la izquierda, la clínica con cuatro familias de datos: comunes, sensibles, metadatos y de empleados. A la derecha, cuatro terceros que reciben una parte: la aseguradora recibe póliza y facturación, el estudio contable externo recibe la nómina, Nube Ejemplo guarda la agenda y la facturación con su centro de datos en otro país, y el proveedor de mensajes de texto recibe el teléfono y la hora de la cita." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f1d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f1d6-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f1d6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f1d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f1d6-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">EL MAPA DE DATOS DE LA CLÍNICA</text>
+<g transform="translate(210 78) scale(1.0)"><circle cx="0" cy="-9" r="7" style="fill:var(--accent)"/><path d="M-14 14a14 12 0 0 1 28 0z" style="fill:var(--accent)"/></g>
+<text x="210" y="112" class="t t-s t-b" text-anchor="middle">3.200 pacientes</text>
+<g transform="translate(400 78) scale(1.0)"><circle cx="0" cy="-9" r="7" style="fill:var(--muted)"/><path d="M-14 14a14 12 0 0 1 28 0z" style="fill:var(--muted)"/></g>
+<text x="400" y="112" class="t t-s t-b" text-anchor="middle">14 empleados</text>
+<line x1="210" y1="124" x2="210" y2="160" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f1d6-a)"/>
+<line x1="400" y1="124" x2="400" y2="160" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#f1d6-m)"/>
+<rect x="20" y="160" width="500" height="340" rx="10" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4"/>
+<text x="40" y="182" class="t t-xs t-b t-m" text-anchor="start">CLÍNICA EJEMPLO</text>
+<rect x="40" y="196" width="460" height="62" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="56" y="220" class="t t-b" text-anchor="start">Comunes</text>
+<text x="56" y="240" class="t t-s t-m" text-anchor="start">nombre, cédula, teléfono, correo, dirección, póliza, facturación</text>
+<rect x="40" y="270" width="460" height="62" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="56" y="294" class="t t-b" text-anchor="start">Sensibles</text>
+<text x="56" y="314" class="t t-s t-m" text-anchor="start">diagnósticos, alergias, medicamentos, laboratorio, vacunas,</text>
+<text x="56" y="328" class="t t-s t-m" text-anchor="start">consentimiento</text>
+<rect x="40" y="344" width="460" height="62" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="56" y="368" class="t t-b" text-anchor="start">Metadatos</text>
+<text x="56" y="388" class="t t-s t-m" text-anchor="start">hora de cada cita, registro de accesos, IP del portal, SMS</text>
+<rect x="40" y="418" width="460" height="62" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="56" y="442" class="t t-b" text-anchor="start">De empleados</text>
+<text x="56" y="462" class="t t-s t-m" text-anchor="start">nómina: sueldo, cuenta bancaria, cédula</text>
+<rect x="640" y="200" width="240" height="60" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="760" y="226" class="t t-b" text-anchor="middle">Aseguradora</text>
+<text x="760" y="246" class="t t-s t-m" text-anchor="middle">póliza y facturación</text>
+<rect x="640" y="276" width="240" height="60" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="760" y="302" class="t t-b" text-anchor="middle">Nube Ejemplo</text>
+<text x="760" y="322" class="t t-s t-m" text-anchor="middle">agenda y facturación, en otro país</text>
+<rect x="640" y="352" width="240" height="60" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="760" y="378" class="t t-b" text-anchor="middle">Proveedor de SMS</text>
+<text x="760" y="398" class="t t-s t-m" text-anchor="middle">teléfono y hora de la cita</text>
+<rect x="640" y="428" width="240" height="60" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="760" y="454" class="t t-b" text-anchor="middle">Estudio contable externo</text>
+<text x="760" y="474" class="t t-s t-m" text-anchor="middle">la nómina de los 14</text>
+<line x1="500" y1="227" x2="640" y2="230" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#f1d6-m)"/>
+<line x1="500" y1="449" x2="640" y2="458" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#f1d6-m)"/>
+<line x1="500" y1="360" x2="640" y2="306" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#f1d6-m)"/>
+<line x1="500" y1="392" x2="640" y2="382" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#f1d6-m)"/>
+<text x="760" y="508" class="t t-s t-m" text-anchor="middle">cada flecha: ¿es necesario y quién lo cuida?</text>
+</svg></div><figcaption><b>El mapa de datos de la clínica.</b> Arriba, los pacientes y los empleados, que entregan sus datos. A la izquierda, la clínica con sus cuatro familias de datos (comunes, sensibles, metadatos y de empleados). A la derecha, los terceros que reciben una parte: la aseguradora (póliza y facturación), el estudio contable externo (la nómina), Nube Ejemplo (la agenda y la facturación, con su centro de datos en otro país) y el proveedor de mensajes de texto (el teléfono y la hora de la cita). Cada flecha es un lugar donde el dato sale de la clínica y donde hay que preguntarse «¿es necesario, y quién lo cuida?».</figcaption></figure><div class="prose"><p>La clínica no está sola con sus datos: algunos viajan a otros. La agenda y la facturación viven en <b>Nube Ejemplo</b>, un proveedor de nube ficticio con un centro de datos en otro país. La nómina viaja al estudio contable. Los recordatorios de cita pasan por un proveedor de mensajes de texto. Cada salida es un punto donde algo puede fallar, y cada capítulo siguiente arma una defensa para uno de esos puntos.</p><p>Ahora arma tú el inventario:</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inventario de la clínica: arrastra cada dato a su casilla (común, sensible, metadato) y mira qué protección pide cada uno</h3></div><p class="hint">Veinte datos que guarda la clínica esperan en una lista. Arrastra cada uno a su casilla (común, sensible o metadato) o, en celular o con teclado, toca el dato y después toca la casilla. Si te equivocas, el dato vuelve a la lista con una explicación. Al lado de cada casilla verás la protección que pide ese tipo de dato, y al final, cuántos acertaste. Fíjate en los casos difíciles: la hora de una cita, el registro de accesos y la firma escaneada.</p><style>
+[id="01-lab-2"] .pd1l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="01-lab-2"] .pd1l2-pool{display:flex;flex-wrap:wrap;gap:6px;border:1px dashed var(--line);border-radius:10px;padding:10px;min-height:52px;background:var(--paper)}
+[id="01-lab-2"] .pd1l2-chip{font:600 .8rem var(--f-display);padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:grab;touch-action:manipulation}
+[id="01-lab-2"] .pd1l2-chip[aria-pressed="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+[id="01-lab-2"] .pd1l2-chip.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="01-lab-2"] .pd1l2-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px;align-items:start}
+[id="01-lab-2"] .pd1l2-col{border:2px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
+[id="01-lab-2"] .pd1l2-col:hover,[id="01-lab-2"] .pd1l2-col.over{border-color:var(--accent);background:var(--accent-soft)}
+[id="01-lab-2"] .pd1l2-col h4{margin:0 0 2px;font:700 .95rem var(--f-display)}
+[id="01-lab-2"] .pd1l2-col .cuenta{font:600 .75rem var(--f-mono);color:var(--muted)}
+[id="01-lab-2"] .pd1l2-prot{font:500 .8rem var(--f-display);color:var(--muted);margin:6px 0;display:flex;gap:6px;align-items:flex-start}
+[id="01-lab-2"] .pd1l2-prot svg{flex:0 0 auto;margin-top:2px}
+[id="01-lab-2"] .pd1l2-tags{display:flex;flex-wrap:wrap;gap:4px;min-height:24px}
+[id="01-lab-2"] .pd1l2-tag{font:500 .74rem var(--f-display);padding:2px 8px;border-radius:6px;background:var(--good-soft);border:1px solid var(--good);color:var(--ink)}
+[id="01-lab-2"] .pd1l2-col.sen .pd1l2-tag{background:var(--warm-soft);border-color:var(--warm)}
+[id="01-lab-2"] .pd1l2-col.met .pd1l2-tag{background:var(--accent-soft);border-color:var(--accent)}
+</style>
+<div class="btns" role="group" aria-label="Control">
+  <button type="button" class="primary" id="pd1l2-rs">Reiniciar</button>
+</div>
+<div style="margin-top:10px"><span class="pd1l2-rot">Datos que guarda la clínica (arrástralos, o toca uno y después toca una casilla)</span><div class="pd1l2-pool" id="pd1l2-pool"></div></div>
+<div class="pd1l2-cols" id="pd1l2-cols"></div>
+<div class="readout texto" id="pd1l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Los datos son los de la clínica de ejemplo: tres familias de pacientes y la nómina de los empleados. Si te equivocas, el dato vuelve a la lista con la explicación. Se vale usar solo el teclado: Tab para llegar a un dato, Enter para tomarlo, Tab hasta la casilla y Enter para soltarlo.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p>Un dato es personal si, <b>solo o junto con otros</b>, permite saber de quién se trata: no hace falta el nombre, basta una placa, una IP, una voz o la combinación de tres datos que parecían inofensivos. Los datos <b>sensibles</b> (salud, biometría, origen, religión, orientación) piden más protección porque su daño es mayor y no se pueden cambiar. Los <b>metadatos</b> son el sobre de la carta y también delatan. <b>Seguridad</b> es impedir que entre quien no debe; <b>privacidad</b> es limitar lo que puede hacer quien sí tiene los datos. Y en la clínica de ejemplo ya ves los dos lados: lo que guarda, de quién y para qué.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Un dato que no contiene ningún nombre puede ser personal?</summary><p>Sí. Es personal si permite saber de quién se trata, solo o junto con otros datos: una placa, una dirección IP, una voz o la combinación de fecha de nacimiento, código postal y sexo.</p></details><details><summary>¿Por qué los datos de salud tienen más protección que el nombre de una persona?</summary><p>Porque su mal uso causa más daño (discriminación, exclusión), no se pueden cambiar como una contraseña, y suelen deducirse también de datos que parecen comunes.</p></details><details><summary>Alguien puede cifrar el contenido de tus mensajes y aun así saber con quién hablas y a qué hora. ¿Qué parte quedó a la vista?</summary><p>Los metadatos: quién escribe a quién, cuándo, desde dónde, con qué frecuencia. Cifrar el contenido no oculta el sobre.</p></details><details><summary>En una ciudad de 1.200.000 habitantes, ¿por qué «mujer nacida en 1988 que vive en tal barrio» ya señala a muy pocas personas?</summary><p>Porque cada dato recorta el grupo y los recortes se multiplican: 1/2, 1/80 y 1/25 dejan unas 300 personas. Con dos o tres datos más queda una.</p></details><details><summary>La clínica cifra toda su base de datos y, aun así, la vende a una empresa de publicidad. ¿Es seguro? ¿Es privado?</summary><p>Es seguro (nadie ajeno entra) pero no es privado: lo que la organización decide hacer con los datos, aun con acceso legítimo, es una cuestión de privacidad.</p></details><details><summary>¿Por qué la hora de una cita de la clínica es un metadato y por qué importa?</summary><p>Porque describe cómo se usó el servicio, no su contenido. Importa porque puede revelar salud (qué consultorio, cuántas veces, a qué hora) sin que nadie abra la historia clínica.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué factores manda tener en cuenta el considerando 26 del RGPD para saber si existen «medios razonables» de identificar a alguien, y cómo cambian con la tecnología?<small>Pista: busca «RGPD considerando 26 medios razonables costes tiempo tecnología».</small></li><li>¿Cómo funciona el reconocimiento facial del desbloqueo de un teléfono y por qué el dato de tu cara se guarda de otra forma que una foto?<small>Pista: busca «Face ID plantilla biométrica Secure Enclave».</small></li><li>¿Qué información guarda una foto de teléfono en sus metadatos (el formato EXIF, <i>Exchangeable Image File Format</i>) y cómo se quita antes de publicarla?<small>Pista: busca «metadatos EXIF foto ubicación quitar».</small></li><li>¿Qué es una base de datos pública de proveedores de salud o un padrón electoral en tu país y qué datos personales publica?<small>Pista: busca el nombre de la autoridad electoral o de salud de tu país y «consulta pública».</small></li><li>¿Qué decía la ley de tu país antes de la actual sobre «datos personales» y cuándo cambió?<small>Pista: busca «ley de protección de datos personales» y el nombre de tu país.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.boe.es/doue/2016/119/L00001-00088.pdf" target="_blank" rel="noopener">Reglamento 2016/679 de la Unión Europea (RGPD), texto oficial, publicado en el Diario Oficial de la Unión Europea <small>los artículos 4 (definiciones) y 9 (categorías especiales) de este capítulo, en español</small></a><a class="vid" href="https://dataprivacylab.org/projects/identifiability/paper1.pdf" target="_blank" rel="noopener">Sweeney: «Simple Demographics Often Identify People Uniquely» (2000) <small>el artículo del 87 %, en inglés</small></a><a class="vid" href="https://crypto.stanford.edu/~pgolle/papers/census.html" target="_blank" rel="noopener">Golle: «Revisiting the Uniqueness of Simple Demographics in the US Population» (2006) <small>la repetición con el censo del 2000, en inglés</small></a><a class="vid" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3607247" target="_blank" rel="noopener">de Montjoye y otros: «Unique in the Crowd» (2013) <small>los cuatro puntos de un teléfono, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="01-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const TOTAL=1200000;
+const CAMPOS=[['sexo','Mujer'],['edad','Edad'],['barrio','Barrio'],['prof','Profesión'],['auto','Auto']];
+const ROT={sexo:'es mujer / hombre',edad:'su edad',barrio:'dónde vive',prof:'su profesión',auto:'su auto'};
+const DEF={sexo:'2',edad:'80',barrio:'25',prof:'100',auto:'3'};
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function den(v){return v?parseInt(v,10):0;}
+function opcionTexto(id){const s=$('#pd1l1-'+id);return s.options[s.selectedIndex].text.replace(/\s*\(.*\)$/,'');}
+function pinta(){
+  const pasos=[{t:'Toda la ciudad',n:TOTAL,f:''}];
+  let n=TOTAL;
+  CAMPOS.forEach(c=>{
+    const v=$('#pd1l1-'+c[0]).value;const d=den(v);
+    if(!d)return;
+    n=Math.max(1,Math.round(n/d));
+    pasos.push({t:opcionTexto(c[0]),n:n,f:'1/'+d});
+  });
+  const svg=$('#pd1l1-svg');svg.textContent='';
+  const H=20+pasos.length*34;svg.setAttribute('viewBox','0 0 680 '+H);
+  const mx=Math.log10(TOTAL);
+  pasos.forEach((p,i)=>{
+    const y=10+i*34;
+    const w=p.n>1?30+280*Math.log10(p.n)/mx:30;
+    svg.appendChild(el('text',{x:0,y:y+14,class:'pd1l1-tx'},p.t));
+    if(p.f)svg.appendChild(el('text',{x:0,y:y+27,class:'pd1l1-ts'},'se queda 1 de cada '+p.f.slice(2)));
+    svg.appendChild(el('rect',{x:215,y:y,width:w,height:26,rx:5,class:'pd1l1-barra'+(p.n===1?' u':'')}));
+    svg.appendChild(el('text',{x:215+w+8,y:y+18,class:'pd1l1-num'},fmt(p.n)+(p.n===1?' persona':' personas')));
+  });
+  const usados=pasos.length-1;
+  $('#pd1l1-n').textContent=fmt(n);
+  $('#pd1l1-n').className='pd1l1-grande'+(n===1?' u':'');
+  $('#pd1l1-k').textContent=usados+' de 5';
+  const out=$('#pd1l1-out');out.textContent='';const sp=document.createElement('span');
+  if(usados===0)sp.textContent='Sin ningún dato, cualquiera de los 1.200.000 habitantes podría ser la persona. Elige un dato.';
+  else if(n===1)sp.textContent='Solo queda una persona: con '+usados+' datos que por separado no dicen nada, el grupo llegó a 1. Ese conjunto de datos ya no es anónimo, aunque ninguno lleve un nombre.';
+  else if(n<=10)sp.textContent='Quedan solo '+fmt(n)+' personas posibles. Un dato más y probablemente quede una.';
+  else if(n<=1000)sp.textContent='Quedan '+fmt(n)+' personas. Con datos de uso corriente (sexo, edad, barrio) ya no es un grupo grande: reducir de 1.200.000 a unos cientos solo exigió tres datos.';
+  else sp.textContent='Quedan '+fmt(n)+' personas: todavía es un grupo grande. Agrega más datos y mira cuánto cae.';
+  out.appendChild(sp);
+}
+function reinicia(){CAMPOS.forEach(c=>{$('#pd1l1-'+c[0]).value=DEF[c[0]];});pinta();}
+CAMPOS.forEach(c=>$('#pd1l1-'+c[0]).addEventListener('change',pinta));
+$('#pd1l1-nada').addEventListener('click',()=>{CAMPOS.forEach(c=>{$('#pd1l1-'+c[0]).value='';});pinta();});
+$('#pd1l1-rs').addEventListener('click',reinicia);
+reinicia();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="01-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const CAT={com:{t:'Común',cls:'com',p:'Acceso solo a quien lo necesita para su trabajo; guardarlo cifrado, no enviarlo por canales abiertos y fijarle un plazo de conservación.'},
+ sen:{t:'Sensible',cls:'sen',p:'Reglas más estrictas (en el RGPD, art. 9: consentimiento explícito o atención médica); cifrado en reposo y en tránsito; acceso por rol y registro de cada acceso.'},
+ met:{t:'Metadato',cls:'met',p:'Son personales si se pueden vincular con alguien; conservarlos poco tiempo, salvo el registro de accesos, que se protege contra cambios y se guarda para auditar.'}};
+const ITEMS=[
+ ['Diagnóstico','sen','Es un dato de salud: el ejemplo típico de dato sensible.'],
+ ['Cédula','com','Identifica directamente. Es común, pero con el nombre abre trámites y fraudes: se cuida mucho.'],
+ ['Hora de cada cita','met','Describe el uso del servicio, no su contenido. Pero que alguien venga cada martes a las 10:30 ya cuenta algo.'],
+ ['Sueldo de un empleado','com','Es un dato personal de un empleado, confidencial, aunque no esté en la lista de datos sensibles.'],
+ ['Alergias','sen','Son datos de salud.'],
+ ['Teléfono','com','Dato común: identifica indirectamente y sirve para contactar al paciente.'],
+ ['Quién abrió cada historia clínica y cuándo','met','Es el registro de accesos. Es un metadato y protege a los pacientes: permite saber quién vio su historia. Se conserva para auditar.'],
+ ['Fecha de nacimiento','com','Dato común. Junto con el código postal y el sexo puede identificar a una persona (lo viste arriba).'],
+ ['Resultados de laboratorio','sen','Son datos de salud.'],
+ ['IP del portal de pacientes','met','Es un metadato del acceso. Se vuelve personal si se puede llegar a quien estaba detrás de la IP (caso Breyer).'],
+ ['Correo','com','Dato común: identifica y sirve para avisar al paciente.'],
+ ['Carné de vacunación','sen','Es un dato de salud.'],
+ ['Cuenta bancaria de un empleado','com','Dato común de un empleado, pero permite fraude: la nómina se cifra antes de enviarla (capítulo 5).'],
+ ['Medicamentos','sen','Son datos de salud: revelan qué condición se trata.'],
+ ['Recordatorio por SMS y su hora de lectura','met','Es un metadato: junto con el teléfono dice que esa persona tiene una cita y cuándo miró el mensaje.'],
+ ['Dirección','com','Dato común: ubica a la persona.'],
+ ['Firma escaneada del consentimiento','sen','La firma sola es común, pero este documento dice que la persona recibe atención o autoriza un tratamiento: viaja con la historia clínica y se trata como sensible.'],
+ ['Aseguradora y número de póliza','com','Dato común. No dice qué tiene la persona, pero sí quién paga su salud: se comparte solo con la aseguradora.'],
+ ['Datos de facturación','com','Dato común. Cuidado con el detalle del servicio cobrado: puede delatar el tipo de atención.'],
+ ['Nombre del paciente','com','Dato común y el más directo de los identificadores.']
+];
+const TOT={com:0,sen:0,met:0};ITEMS.forEach(i=>TOT[i[1]]++);
+let colocado,sel,fallos,ultimo;
+function mkLock(){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 22 26');s.setAttribute('width','12');s.setAttribute('height','14');s.setAttribute('aria-hidden','true');
+ const p=document.createElementNS(NS,'path');p.setAttribute('d','M5 11V7a6 6 0 0 1 12 0v4');p.setAttribute('style','fill:none;stroke:var(--good);stroke-width:2.4');s.appendChild(p);
+ const r=document.createElementNS(NS,'rect');r.setAttribute('x','1');r.setAttribute('y','11');r.setAttribute('width','20');r.setAttribute('height','14');r.setAttribute('rx','3');r.setAttribute('style','fill:var(--good)');s.appendChild(r);return s;}
+function pinta(){
+  const pool=$('#pd1l2-pool');pool.textContent='';
+  ITEMS.forEach((it,i)=>{
+    if(colocado[i])return;
+    const b=document.createElement('button');b.type='button';b.className='pd1l2-chip'+(ultimo===i?' mal':'');
+    b.textContent=it[0];b.draggable=true;b.setAttribute('aria-pressed',sel===i?'true':'false');
+    b.addEventListener('click',()=>{sel=(sel===i?null:i);pinta();});
+    b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move';sel=i;});
+    pool.appendChild(b);
+  });
+  const cols=$('#pd1l2-cols');cols.textContent='';
+  Object.keys(CAT).forEach(k=>{
+    const c=CAT[k];
+    const d=document.createElement('div');d.className='pd1l2-col '+c.cls;d.setAttribute('role','button');d.tabIndex=0;
+    d.setAttribute('aria-label','Casilla '+c.t+': suelta aquí el dato elegido');
+    const h=document.createElement('h4');h.textContent=c.t;d.appendChild(h);
+    const n=ITEMS.filter((it,i)=>colocado[i]&&it[1]===k).length;
+    const cu=document.createElement('span');cu.className='cuenta';cu.textContent=n+' de '+TOT[k];d.appendChild(cu);
+    const pr=document.createElement('div');pr.className='pd1l2-prot';pr.appendChild(mkLock());const t=document.createElement('span');t.textContent=c.p;pr.appendChild(t);d.appendChild(pr);
+    const tg=document.createElement('div');tg.className='pd1l2-tags';
+    ITEMS.forEach((it,i)=>{if(colocado[i]&&it[1]===k){const s=document.createElement('span');s.className='pd1l2-tag';s.textContent=it[0];tg.appendChild(s);}});
+    d.appendChild(tg);
+    const suelta=i=>{intenta(i,k);};
+    d.addEventListener('click',()=>{if(sel!==null)suelta(sel);});
+    d.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&sel!==null){e.preventDefault();suelta(sel);}});
+    d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over');});
+    d.addEventListener('dragleave',()=>d.classList.remove('over'));
+    d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');const i=parseInt(e.dataTransfer.getData('text/plain'),10);if(!isNaN(i))suelta(i);});
+    cols.appendChild(d);
+  });
+  const hechos=colocado.filter(Boolean).length;
+  const out=$('#pd1l2-out');out.textContent='';const sp=document.createElement('span');
+  if(hechos===ITEMS.length)sp.textContent='Terminaste: '+ITEMS.length+' datos colocados, con '+fallos+(fallos===1?' error':' errores')+'. Mira las tres casillas: lo sensible pide cifrado y acceso por rol, y los metadatos, aunque parezcan menores, también son datos personales. El registro de accesos es el único metadato que se conserva a propósito: protege al paciente.';
+  else if(ultimo!==null&&ultimo!==undefined&&!colocado[ultimo])sp.textContent=ultimo>=0&&ITEMS[ultimo]?ITEMS[ultimo][0]+': ahí no. '+ITEMS[ultimo][2]:'';
+  else if(sel!==null)sp.textContent='Elegiste «'+ITEMS[sel][0]+'». Ahora toca o arrastra hasta la casilla que le corresponde.';
+  else if(msg)sp.textContent=msg;
+  else sp.textContent='Llevas '+hechos+' de '+ITEMS.length+'. Elige un dato de la lista.';
+  out.appendChild(sp);
+}
+let msg='';
+function intenta(i,k){
+  if(colocado[i])return;
+  if(ITEMS[i][1]===k){colocado[i]=true;sel=null;ultimo=null;msg='Bien: '+ITEMS[i][0]+' va en «'+CAT[k].t+'». '+ITEMS[i][2];}
+  else{fallos++;ultimo=i;sel=null;msg='';}
+  pinta();
+}
+function reinicia(){colocado=ITEMS.map(()=>false);sel=null;fallos=0;ultimo=null;msg='';pinta();}
+$('#pd1l2-rs').addEventListener('click',reinicia);
+reinicia();
+})();
+</script>
+</body>
+</html>

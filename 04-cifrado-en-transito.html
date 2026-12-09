@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cifrado en tránsito · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cifrado-en-transito">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 14</span><h1>Cifrado en tránsito: HTTPS, wifi público, VPN y mensajería</h1><p class="lede">Un dato casi nunca está quieto: sale de tu teléfono, cruza el wifi de un café, pasa por varias redes y llega a un servidor. A cada paso hay alguien que podría mirar. Este capítulo recorre el camino con la caja y el candado del anterior: qué protege el candado del navegador, qué ve quien comparte tu wifi, qué hace de verdad una VPN, por qué un mensaje cifrado «de extremo a extremo» no lo puede leer ni la empresa que lo transporta y qué sigue a la vista aun cuando todo va cifrado.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>El candado del navegador: HTTPS y los certificados</h2><div class="prose"><p>Entras al portal de pacientes de la clínica, <code>portal.clinica.ejemplo.com</code>, desde el teléfono. Tu navegador y el servidor de la clínica no se hablan directamente: entre ustedes hay una cadena de equipos, la del wifi, la de tu operador y varias más, de los que no sabes nada. Cualquiera de ellos podría copiar lo que pasa. A un dato que está <b>viajando</b> se le llama <b>dato en tránsito</b> (<i>data in transit</i>), y <b>cifrar en tránsito</b> es meterlo en la caja con candado antes de que salga y abrirla solo al llegar.</p></div><div class="analogia"><b>Imagínalo así</b><p>Tu navegador y el sitio quieren intercambiar papeles por medio de un mensajero que ve todo. Primero se ponen de acuerdo, en voz alta y con el mensajero oyendo, en una llave nueva que solo ellos conocerán (¿cómo, si el mensajero oye? con el truco de las llaves públicas del capítulo 3). Después meten cada papel en una caja cerrada con esa llave. El mensajero sigue viendo pasar cajas, pero no lo que dicen.</p></div><div class="prose"><p>Eso es <b>HTTPS</b> (<i>HyperText Transfer Protocol Secure</i>, «protocolo seguro de transferencia de hipertexto»): el protocolo de siempre de la web, <b>HTTP</b>, dentro de una conexión cifrada con <b>TLS</b> (<i>Transport Layer Security</i>, «seguridad de la capa de transporte»), el sucesor de un viejo sistema llamado SSL (<i>Secure Sockets Layer</i>). La versión actual, TLS 1.3, está en el <a href="https://www.rfc-editor.org/rfc/rfc8446" target="_blank" rel="noopener">RFC 8446</a> (agosto de 2018; un <b>RFC</b>, <i>Request for Comments</i>, es cada documento que define un estándar de Internet). TLS hace tres cosas al mismo tiempo: <b>cifra</b> (nadie lee), <b>protege la integridad</b> (nadie cambia nada sin que se note, con la huella del capítulo 3) y <b>autentica al sitio</b> (comprueba que hablas con quien dice ser, y no con otro). Esa tercera es la menos conocida y la más importante, porque un cifrado perfecto hacia un impostor solo protege al impostor.</p></div><figure class="fig fig-flujo" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="Cómo se establece una conexión HTTPS entre tu navegador y el portal de pacientes portal.clinica.ejemplo.com. Paso 1: el navegador saluda y dice qué formas de cifrar entiende, todavía a la vista. Paso 2: el sitio responde con su certificado, firmado por una autoridad certificadora, y su parte de una llave. Paso 3: el navegador comprueba el certificado: que sea para ese nombre, que esté vigente y que lo haya firmado una autoridad en la que confía. Paso 4: el navegador envía su parte y los dos calculan la misma llave de sesión sin que viaje. Paso 5: todo lo demás viaja cifrado con esa llave de sesión. A la derecha, las fases: a la vista, comprobación y cifrado." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f041-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f041-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f041-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f041-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f041-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">HTTPS: EL SALUDO QUE ACUERDA UNA LLAVE ANTES DE ENVIAR NADA</text>
+<rect x="70" y="40" width="200" height="34" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="170.0" y="61.0" class="t t-s t-b" text-anchor="middle">Tu navegador</text>
+<rect x="430" y="40" width="260" height="34" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="560.0" y="61.0" class="t t-s t-b" text-anchor="middle">portal.clinica.ejemplo.com</text>
+<line x1="170" y1="76" x2="170" y2="450" class="vida"/>
+<line x1="560" y1="76" x2="560" y2="450" class="vida"/>
+<line x1="173" y1="112" x2="557" y2="112" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f041-w)"/>
+<circle cx="200" cy="96" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="200" y="100" class="t t-s t-b" text-anchor="middle">1</text>
+<text x="365" y="104" class="t t-s" text-anchor="middle">Hola: formas de cifrar que entiendo</text>
+<line x1="557" y1="168" x2="173" y2="168" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f041-w)"/>
+<circle cx="530" cy="152" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="530" y="156" class="t t-s t-b" text-anchor="middle">2</text>
+<text x="365" y="160" class="t t-s" text-anchor="middle">Mi certificado y mi mitad de la llave</text>
+<rect x="40" y="192" width="300" height="50" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="190.0" y="213.0" class="t t-s t-b" text-anchor="middle">Comprueba el certificado:</text>
+<text x="190.0" y="229.0" class="t t-s" text-anchor="middle">nombre, vigencia y quién lo firmó</text>
+<circle cx="26" cy="217" r="10" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="26" y="221" class="t t-s t-b" text-anchor="middle">3</text>
+<line x1="173" y1="290" x2="557" y2="290" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f041-g)"/>
+<circle cx="200" cy="274" r="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="200" y="278" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="365" y="282" class="t t-s" text-anchor="middle">Mi mitad de la llave</text>
+<rect x="195" y="306" width="340" height="50" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="365.0" y="327.0" class="t t-s" text-anchor="middle">Los dos calculan la misma llave de sesión</text>
+<text x="365.0" y="343.0" class="t t-s" text-anchor="middle">La llave nunca viajó</text>
+<line x1="173" y1="410" x2="557" y2="410" style="stroke:var(--good);stroke-width:3" marker-end="url(#f041-g)"/>
+<line x1="557" y1="410" x2="173" y2="410" style="stroke:var(--good);stroke-width:3" marker-end="url(#f041-g)"/>
+<circle cx="365" cy="392" r="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="365" y="396" class="t t-s t-b" text-anchor="middle">5</text>
+<text x="365" y="432" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Todo lo demás viaja cifrado con esa llave</text>
+<rect x="700" y="90" width="180" height="100" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="790.0" y="128.0" class="t t-s t-b" text-anchor="middle">A la vista</text>
+<text x="790.0" y="144.0" class="t t-s" text-anchor="middle">quien escucha ve</text>
+<text x="790.0" y="160.0" class="t t-s" text-anchor="middle">este saludo</text>
+<rect x="700" y="200" width="180" height="70" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="790.0" y="231.0" class="t t-s t-b" text-anchor="middle">Se comprueba</text>
+<text x="790.0" y="247.0" class="t t-s" text-anchor="middle">quién es el sitio</text>
+<rect x="700" y="280" width="180" height="160" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="790.0" y="348.0" class="t t-s t-b" text-anchor="middle">Cifrado</text>
+<text x="790.0" y="364.0" class="t t-s" text-anchor="middle">quien escucha ve</text>
+<text x="790.0" y="380.0" class="t t-s" text-anchor="middle">bytes sin sentido</text>
+</svg></div><figcaption><b>El saludo de HTTPS.</b> Tu navegador saluda y dice qué formas de cifrar entiende (1); el sitio responde con su certificado y su parte de una llave (2); el navegador comprueba el certificado (3); ambos acuerdan una llave de sesión que nunca viajó (4); desde ahí todo va cifrado con esa llave (5). A la derecha, qué ve quien escucha en cada fase: el saludo a la vista, y luego solo bytes sin sentido.</figcaption></figure><div class="prose"><p>¿Cómo sabe tu navegador que el sitio es el verdadero? Con un <b>certificado</b> (<i>certificate</i>): un documento digital que dice «la clave pública <code>X</code> pertenece al dominio <code>portal.clinica.ejemplo.com</code>» y que lleva la <b>firma digital</b> de una <b>autoridad certificadora</b> (<i>certificate authority</i>, <b>CA</b>), una organización en la que tu sistema ya confía. Es la solución a la pregunta que quedó abierta en el capítulo 3: cuando Ana recibe un candado abierto, ¿cómo sabe que es de Beto? Porque trae el sello de alguien que comprobó que Beto es Beto. Tu navegador y tu sistema operativo traen de fábrica una lista de autoridades de confianza, unas decenas de organizaciones (el <i>root store</i>). Cada certificado se verifica con una cadena de firmas que llega a una de ellas.</p><p>Antes de entregar el certificado, la autoridad comprueba que quien lo pide controla el dominio. Hoy eso se hace de forma automática: la autoridad gratuita Let's Encrypt, entre otras, lo emite en segundos con un protocolo llamado ACME (<i>Automatic Certificate Management Environment</i>).</p><p>Los certificados caducan, y cada vez más pronto. Desde el 15 de marzo de 2026, según el acuerdo del foro de navegadores y autoridades (CA/Browser Forum), un certificado nuevo vale como máximo <b>200 días</b>; bajará a 100 días en marzo de 2027 y a 47 días en marzo de 2029. Un certificado de vida corta limita el daño si una llave privada se filtra, y obliga a renovar de forma automática. Cuando un sitio olvida renovar, el navegador muestra una advertencia a pantalla completa y casi nadie sigue.</p><p>Un malentendido que conviene cortar de raíz: el candado <b>no significa que el sitio sea honesto</b>, solo que la conexión es privada y que el nombre del dominio es el que dice el certificado. Los sitios de <i>phishing</i> (capítulo 8) también tienen HTTPS, porque conseguir un certificado para un dominio propio cuesta nada. Lo que el candado te asegura es que nadie en el camino lee ni cambia lo que mandas <b>al dominio que ves</b>. Si ese dominio es <code>clinica-ejemplo-pagos.example</code> y no el de tu clínica, estás cifrando con el impostor. Por eso mira siempre el nombre.</p><p>En Chrome, desde 2023, el icono a la izquierda de la dirección dejó de ser un candado y pasó a ser un símbolo neutro de ajustes, porque Google observó que la gente lo leía como «sitio confiable». En Firefox y Safari se conserva el candado. Lo importante no es el dibujo sino el mensaje: un sitio sin HTTPS aparece marcado como «no seguro».</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira el certificado de un sitio que uses</h3></div><p>Vas a abrir el certificado de un sitio con HTTPS y leer quién lo emitió y hasta cuándo vale. No necesitas instalar nada ni escribir ninguna clave.</p><ol class="steps"><li><span>Abre un sitio que uses seguido (por ejemplo, el de tu banco o el de tu correo web) en el navegador del computador.</span></li><li><span>Haz clic en el icono a la izquierda de la dirección (un candado en Firefox y Safari; en Chrome y Edge, un símbolo de ajustes) y elige la opción que dice «La conexión es segura» o «Conexión segura».</span></li><li><span>Abre el certificado: en Chrome y Edge, «El certificado es válido»; en Firefox, «Más información» y luego «Ver certificado»; en Safari, «Mostrar certificado».</span></li><li><span>Anota tres datos: <b>a quién se emitió</b> (el nombre del dominio), <b>quién lo firmó</b> (la autoridad certificadora) y <b>hasta cuándo vale</b>.</span></li><li><span>Para ver el otro lado, abre <code>http://neverssl.com</code>, un sitio hecho para eso, que no usa HTTPS: mira cómo lo marca tu navegador. Después abre <code>https://expired.badssl.com/</code>, un sitio de pruebas con el certificado vencido a propósito: el navegador te advierte antes de dejarte entrar. No sigas adelante con la advertencia.</span></li></ol><p><b>Qué observar:</b> el certificado dice para qué dominio vale, qué autoridad lo firmó y su fecha de vencimiento, y no dice nada sobre si la empresa es honesta. La vigencia suele ser de pocos meses. En el sitio vencido el navegador frena: justamente por eso la autenticación del sitio importa tanto como el cifrado.</p></div></section>
+<section><h2>Qué ve quien comparte tu wifi y qué no ve</h2><div class="prose"><p>Piensa en un café con wifi abierto. Cualquiera conectado a esa red, o que esté cerca con una antena, puede <b>escuchar</b> el aire, igual que oyes una conversación en la mesa de al lado. En un wifi abierto, sin cifrado propio, lo que no va cifrado por HTTPS viaja a la vista.</p><p>En uno con clave compartida (la contraseña que te da el mesero), todos los que la conocen comparten la misma, así que puedes confiar poco en que los demás no vean tu tráfico. Existen estándares nuevos (WPA3, <i>Wi-Fi Protected Access 3</i>) que cifran mejor las redes, pero no puedes saber qué tiene el café.</p><p>La regla: <b>no confíes en el wifi, confía en HTTPS</b>.</p><p>Hay además un truco de <b>wifi falso</b> (<i>evil twin</i>): alguien pone un punto de acceso con el nombre del café para que te conectes a él, y ve todo lo que no esté cifrado. Por eso HTTPS comprueba la identidad del sitio y no solo cifra: aunque tu conexión pase por el equipo del atacante, no puede presentarse como el sitio verdadero sin que el navegador avise.</p></div><figure class="fig fig-comparacion" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 465" style="min-width:760px" role="img" aria-label="Qué ve la persona que escucha el wifi del café. Arriba, con HTTP sin cifrar, el formulario del portal viaja en texto legible y el vecino ve el usuario P-0042 y la clave. Abajo, con HTTPS, el vecino ve solo el nombre del sitio portal.clinica.ejemplo.com, la hora y el tamaño, y el contenido le llega como bytes sin sentido. En ambos casos el sitio recibe el formulario completo." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f042-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f042-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f042-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f042-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f042-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">EL WIFI DEL CAFÉ: EL MISMO FORMULARIO POR HTTP Y POR HTTPS</text>
+<text x="20" y="53" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">HTTP (SIN CIFRAR)</text>
+<rect x="20" y="65" width="150" height="56" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="95.0" y="89.0" class="t t-s t-b" text-anchor="middle">Tú</text>
+<text x="95.0" y="105.0" class="t t-s" text-anchor="middle">en el café</text>
+<rect x="340" y="65" width="220" height="56" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="450.0" y="89.0" class="t t-s t-b" text-anchor="middle">Wifi del café</text>
+<text x="450.0" y="105.0" class="t t-s" text-anchor="middle">y quien lo comparte</text>
+<rect x="730" y="65" width="150" height="56" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="805.0" y="89.0" class="t t-s t-b" text-anchor="middle">portal.clinica</text>
+<text x="805.0" y="105.0" class="t t-s" text-anchor="middle">.ejemplo.com</text>
+<line x1="172" y1="93" x2="338" y2="93" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f042-w)"/>
+<line x1="562" y1="93" x2="728" y2="93" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f042-w)"/>
+<text x="255" y="85" class="t t-xs" text-anchor="middle">formulario legible</text>
+<text x="645" y="85" class="t t-xs" text-anchor="middle">lo recibe completo</text>
+<line x1="450" y1="123" x2="450" y2="145" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f042-w)"/>
+<text x="20" y="270" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">HTTPS (CIFRADO)</text>
+<rect x="20" y="282" width="150" height="56" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="95.0" y="306.0" class="t t-s t-b" text-anchor="middle">Tú</text>
+<text x="95.0" y="322.0" class="t t-s" text-anchor="middle">en el café</text>
+<rect x="340" y="282" width="220" height="56" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="450.0" y="306.0" class="t t-s t-b" text-anchor="middle">Wifi del café</text>
+<text x="450.0" y="322.0" class="t t-s" text-anchor="middle">y quien lo comparte</text>
+<rect x="730" y="282" width="150" height="56" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="805.0" y="306.0" class="t t-s t-b" text-anchor="middle">portal.clinica</text>
+<text x="805.0" y="322.0" class="t t-s" text-anchor="middle">.ejemplo.com</text>
+<line x1="172" y1="310" x2="338" y2="310" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f042-g)"/>
+<line x1="562" y1="310" x2="728" y2="310" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f042-g)"/>
+<text x="255" y="302" class="t t-xs" text-anchor="middle">formulario cifrado</text>
+<text x="645" y="302" class="t t-xs" text-anchor="middle">lo recibe completo</text>
+<line x1="450" y1="340" x2="450" y2="362" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f042-g)"/>
+<rect x="240" y="145" width="420" height="80" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="450.0" y="167" class="t t-s t-b" text-anchor="middle">El vecino que escucha ve</text>
+<text x="450.0" y="183" class="t t-s" text-anchor="middle">POST /entrar  usuario=P-0042</text>
+<text x="450.0" y="199" class="t t-s" text-anchor="middle">clave=Margarita-2026</text>
+<rect x="240" y="362" width="420" height="80" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450.0" y="384" class="t t-s t-b" text-anchor="middle">El vecino que escucha ve</text>
+<text x="450.0" y="400" class="t t-s" text-anchor="middle">portal.clinica.ejemplo.com, 15:02, 2 KB</text>
+<text x="450.0" y="416" class="t t-s" text-anchor="middle">contenido: 7f3a 9c21 e4b0… (sin sentido)</text>
+</svg></div><figcaption><b>El mismo formulario en un wifi de café.</b> Arriba, por HTTP: el vecino que escucha lee el usuario y la clave tal cual. Abajo, por HTTPS: ve el nombre del sitio, la hora y el tamaño, y el contenido le llega como bytes sin sentido. En los dos casos el sitio recibe el formulario completo.</figcaption></figure><div class="prose"><p>Con HTTPS, quien escucha <b>sí ve</b> estas cosas: la dirección de red (dirección <b>IP</b>, <i>Internet Protocol</i>) del servidor al que te conectas, el <b>nombre del sitio</b> (en la práctica, por el saludo de la conexión y por la consulta del <b>DNS</b>, <i>Domain Name System</i>, que hace tu teléfono para traducir el nombre en una dirección y que no siempre va cifrada), <b>cuándo</b> te conectas y <b>cuántos datos</b> viajan. <b>No ve</b> la ruta completa de la página (si entras a <code>portal.clinica.ejemplo.com/historia/P-0042</code> o a otra, eso va cifrado), ni lo que escribes en los formularios, ni lo que lees, ni las cookies. Sabe que fuiste al portal de la clínica; no sabe qué hiciste allí. Una mejora nueva, llamada <i>Encrypted Client Hello</i> («saludo de cliente cifrado»), busca esconder también el nombre del sitio, pero todavía está poco extendida.</p></div><div class="caso"><b>Un caso real</b><p>En octubre de 2010 el programador Eric Butler publicó una extensión gratuita para Firefox, <b>Firesheep</b>, que mostraba en una lista, con un clic, las sesiones de otras personas conectadas al mismo wifi abierto en Facebook, Twitter y otros sitios, y permitía entrar como ellas. No rompía ningún cifrado: aprovechaba que esos sitios cifraban solo el inicio de sesión y dejaban la cookie, que prueba quién eres, viajando sin cifrar. Fue una demostración tan clara que contribuyó a que los sitios grandes pasaran a usar HTTPS en toda la sesión, algo que hoy damos por hecho.</p></div><div class="prose"><p>El laboratorio simula la escena. Verás qué captura el vecino con cada protocolo, y qué pasa cuando quien contesta es un impostor y no el sitio verdadero.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El mismo formulario por HTTP y por HTTPS en un wifi de café: mira qué captura el vecino en cada caso</h3></div><p class="hint">Elige la dirección (HTTP o HTTPS) y quién contesta (el sitio verdadero o un impostor), escribe un usuario y una clave de ejemplo y pulsa «Enviar el formulario». Con HTTP, el vecino lee todo. Con HTTPS, solo ve el nombre del sitio, la hora y el tamaño; pero el sitio recibe todo, porque HTTPS protege el camino y no el destino. Con HTTPS y un impostor, el navegador frena el envío: prueba lo que pasa si decides continuar de todos modos.</p><style>
+[id="04-lab-1"] .opciones input[type=text]{font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="04-lab-1"] .pd4l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="04-lab-1"] .pd4l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="04-lab-1"] .pd4l1-sv{overflow-x:auto;max-width:100%}
+[id="04-lab-1"] svg.pd4l1-svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--f-display)}
+[id="04-lab-1"] .pd4l1-n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+[id="04-lab-1"] .pd4l1-v{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5}
+[id="04-lab-1"] .pd4l1-f{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="04-lab-1"] .pd4l1-tx{fill:var(--ink);font:700 12.5px var(--f-display)}
+[id="04-lab-1"] .pd4l1-ts{fill:var(--muted);font:500 10.5px var(--f-display)}
+[id="04-lab-1"] .pd4l1-a{stroke:var(--muted);stroke-width:2;fill:none}
+[id="04-lab-1"] .pd4l1-a.w{stroke:var(--warm)}
+[id="04-lab-1"] .pd4l1-a.g{stroke:var(--good)}
+[id="04-lab-1"] .pd4l1-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:start;margin-top:12px}
+[id="04-lab-1"] pre.pd4l1-cap{margin:0;padding:8px 10px;border-radius:8px;background:var(--paper);font:500 .78rem/1.45 var(--f-mono);color:var(--ink);white-space:pre-wrap;word-break:break-all;min-height:6.5em}
+[id="04-lab-1"] pre.pd4l1-cap.w{background:var(--warm-soft)}
+[id="04-lab-1"] pre.pd4l1-cap.g{background:var(--good-soft)}
+[id="04-lab-1"] .pd4l1-av{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--warm-soft);border:1px solid var(--warm);font:600 .85rem var(--f-display);color:var(--ink)}
+</style>
+<div class="opciones">
+  <label>Dirección del sitio
+    <select id="pd4l1-pro"><option value="http" selected>http://portal.clinica.ejemplo.com (sin cifrar)</option><option value="https">https://portal.clinica.ejemplo.com (cifrado)</option></select>
+  </label>
+  <label>Quién contesta en el café
+    <select id="pd4l1-qui"><option value="real" selected>El sitio verdadero</option><option value="imp">Un impostor que se hace pasar por el sitio</option></select>
+  </label>
+  <label>Usuario
+    <input type="text" id="pd4l1-usu" value="P-0042" maxlength="24" autocomplete="off" spellcheck="false">
+  </label>
+  <label>Clave
+    <input type="text" id="pd4l1-cla" value="Margarita-2026" maxlength="30" autocomplete="off" spellcheck="false">
+  </label>
+</div>
+<div class="btns" role="group" aria-label="Acciones">
+  <button type="button" class="primary" id="pd4l1-env">Enviar el formulario</button>
+  <button type="button" id="pd4l1-rs">Reiniciar</button>
+</div>
+<div class="pd4l1-caja" style="margin-top:12px"><span class="pd4l1-rot">Tu teléfono, el wifi del café y el sitio</span><div class="pd4l1-sv"><svg id="pd4l1-svg" class="pd4l1-svg" viewBox="0 0 760 170" role="img" aria-label="Tu teléfono envía el formulario por el wifi del café hasta el sitio; el vecino del café escucha el wifi"></svg></div></div>
+<div id="pd4l1-av" class="pd4l1-av" hidden></div>
+<div class="btns" id="pd4l1-cb" hidden style="margin-top:8px"><button type="button" id="pd4l1-cont">Continuar de todos modos</button></div>
+<div class="pd4l1-pan">
+  <div class="pd4l1-caja"><span class="pd4l1-rot">Lo que captura el vecino del café</span><pre class="pd4l1-cap" id="pd4l1-cap">Todavía no enviaste nada.</pre></div>
+  <div class="pd4l1-caja"><span class="pd4l1-rot">Lo que recibe quien contesta</span><pre class="pd4l1-cap" id="pd4l1-rec">Todavía no enviaste nada.</pre></div>
+</div>
+<div class="readout texto" id="pd4l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Simulación: no hay red. Los bytes cifrados de HTTPS se muestran como un ejemplo que se vuelve a calcular con lo que escribes; en la realidad son indescifrables sin la llave de sesión. Prueba con HTTPS y el impostor: el navegador avisa, y tú decides si continuar.</p></div></section>
+<section><h2>Las VPN: qué esconden, a quién y en quién confías al usarlas</h2><div class="prose"><p>Una <b>VPN</b> (<i>virtual private network</i>, «red privada virtual») es un túnel cifrado entre tu equipo y un servidor de la VPN: todo tu tráfico entra por él y sale desde ese servidor hacia el sitio. Hay varios protocolos, es decir, formas acordadas de armar ese túnel; los más conocidos son <b>WireGuard</b>, <b>OpenVPN</b> e <b>IPsec</b> (cada nombre es una receta distinta). Las VPN son de dos tipos: las de una <b>empresa</b>, que te conectan a su red interna cuando trabajas desde casa, y las <b>comerciales</b>, que se contratan para proteger la navegación personal.</p></div><div class="analogia"><b>Imagínalo así</b><p>Estás en un café y quieres que nadie sepa a quién le escribes. Subes a un taxi de ventanas polarizadas que te lleva a una oficina de correos lejana, y desde allí mandas tus cartas. El café ve que subiste a un taxi, pero no a quién escribes. Y tú ya no confías en el café: confías en el taxista y en el correo. Cambiaste de testigo, no lo eliminaste.</p></div><div class="prose"><p>Mira cada punto de vista. El <b>wifi del café</b> (o tu proveedor de internet) deja de ver a qué sitios vas: solo ve un túnel cifrado hacia el proveedor de VPN. El <b>proveedor de VPN</b> pasa a ver exactamente eso que el wifi ya no ve: tu dirección y los sitios a los que entras, aunque no su contenido si es HTTPS. Y el <b>sitio</b> ve la dirección del servidor de la VPN, no la tuya, y sigue viendo todo lo que le envías: si te registras con tu nombre, sabe quién eres.</p></div><figure class="fig fig-esquema" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:760px" role="img" aria-label="Qué hace una VPN. Arriba, sin VPN: el wifi o el proveedor de internet ve a qué sitios vas. Abajo, con VPN: un túnel cifrado va de tu teléfono al proveedor de VPN a través del wifi del café. El wifi solo ve bytes sin sentido hacia el proveedor de VPN. El proveedor de VPN ve tu dirección y a qué sitios vas, así que confías en él. El sitio ve la dirección del proveedor de VPN y no la tuya, y sigue viendo todo lo que le envías." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f043-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f043-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f043-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f043-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f043-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">VPN: CAMBIAS EN QUIÉN CONFÍAS, NO ELIMINAS A QUIEN MIRA</text>
+<text x="20" y="52" class="t t-xs t-b" text-anchor="start">SIN VPN</text>
+<rect x="20" y="62" width="130" height="44" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="85.0" y="88.0" class="t t-s t-b" text-anchor="middle">Tú</text>
+<rect x="330" y="62" width="240" height="44" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="450.0" y="88.0" class="t t-s t-b" text-anchor="middle">Wifi del café / proveedor</text>
+<rect x="750" y="62" width="130" height="44" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="815.0" y="88.0" class="t t-s t-b" text-anchor="middle">Sitio</text>
+<line x1="152" y1="84" x2="328" y2="84" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f043-w)"/>
+<line x1="572" y1="84" x2="748" y2="84" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f043-w)"/>
+<text x="450" y="128" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">El wifi ve los nombres de los sitios a los que vas</text>
+<text x="20" y="172" class="t t-xs t-b" text-anchor="start">CON VPN</text>
+<rect x="150" y="190" width="400" height="60" rx="30" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="350" y="207" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">túnel cifrado</text>
+<rect x="20" y="188" width="130" height="64" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="85.0" y="224.0" class="t t-s t-b" text-anchor="middle">Tú</text>
+<rect x="260" y="214" width="170" height="32" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="345.0" y="234.0" class="t t-s" text-anchor="middle">Wifi del café</text>
+<rect x="550" y="188" width="150" height="64" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="625.0" y="216.0" class="t t-s t-b" text-anchor="middle">Proveedor</text>
+<text x="625.0" y="232.0" class="t t-s" text-anchor="middle">de VPN</text>
+<rect x="750" y="188" width="130" height="64" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="815.0" y="224.0" class="t t-s t-b" text-anchor="middle">Sitio</text>
+<line x1="702" y1="220" x2="748" y2="220" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f043-n)"/>
+<rect x="240" y="268" width="210" height="74" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="345.0" y="288" class="t t-s t-b" text-anchor="middle">El wifi ve</text>
+<text x="345.0" y="304" class="t t-s" text-anchor="middle">bytes sin sentido</text>
+<text x="345.0" y="320" class="t t-s" text-anchor="middle">hacia el proveedor de VPN</text>
+<rect x="480" y="268" width="210" height="74" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="585.0" y="288" class="t t-s t-b" text-anchor="middle">El proveedor de VPN ve</text>
+<text x="585.0" y="304" class="t t-s" text-anchor="middle">tu dirección y a qué</text>
+<text x="585.0" y="320" class="t t-s" text-anchor="middle">sitios vas: confías en él</text>
+<rect x="710" y="268" width="170" height="74" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="795.0" y="288" class="t t-s t-b" text-anchor="middle">El sitio ve</text>
+<text x="795.0" y="304" class="t t-s" text-anchor="middle">la dirección de la</text>
+<text x="795.0" y="320" class="t t-s" text-anchor="middle">VPN y lo que envías</text>
+<line x1="330" y1="246" x2="330" y2="266" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f043-g)"/>
+<line x1="625" y1="252" x2="585" y2="266" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f043-w)"/>
+<line x1="815" y1="252" x2="795" y2="266" style="stroke:var(--muted);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f043-n)"/>
+<rect x="20" y="360" width="860" height="56" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="450.0" y="384.0" class="t t-s" text-anchor="middle">Una VPN te sirve en un wifi que no controlas o para esconder tu dirección del sitio.</text>
+<text x="450.0" y="400.0" class="t t-s" text-anchor="middle">No te hace anónimo ni protege lo que le entregas a un sitio que no te cuida.</text>
+</svg></div><figcaption><b>Con y sin VPN.</b> Arriba, sin VPN, el wifi o el proveedor ve los nombres de los sitios a los que vas. Abajo, con VPN, un túnel cifrado va de tu equipo al proveedor de VPN a través del wifi: el wifi ve bytes sin sentido, el proveedor de VPN ve tu dirección y los sitios, y el sitio ve la dirección de la VPN. Cambia en quién confías.</figcaption></figure><div class="prose"><p>Entonces, ¿cuándo sirve? Sirve en un <b>wifi que no controlas</b> (aunque HTTPS ya cubre casi todo), para <b>conectarte a la red de una empresa</b>, o para que un sitio no vea tu dirección real ni tu país. No sirve para ser <b>anónimo</b> (el proveedor sabe quién eres, y tu cuenta de correo o tus cookies te identifican igual) ni para <b>proteger lo que le entregas a un sitio</b> (si le das tu cédula, la tiene). Y la confianza es el punto crítico: algunas VPN gratuitas se pagan con la venta de datos de navegación, y una VPN comercial que promete «no guardamos registros» es una promesa que no puedes comprobar. Elige un proveedor con una auditoría independiente pública, o no uses ninguno.</p></div></section>
+<section><h2>Cifrado de extremo a extremo: por qué el servidor de mensajería no puede leer</h2><div class="prose"><p>Cuando envías un mensaje por una aplicación, casi siempre pasa por un servidor de la empresa que ofrece el servicio. Hay dos maneras de cifrarlo, y la diferencia es enorme. En el <b>cifrado en tránsito</b> (el HTTPS de las secciones anteriores), el mensaje va cifrado de tu teléfono al servidor y del servidor al teléfono del destinatario, pero <b>el servidor lo abre</b> en el medio y puede leerlo, guardarlo o entregarlo. Es como mandar una carta a una oficina de correos que la abre, la lee y la vuelve a cerrar para reenviarla.</p><p>En el <b>cifrado de extremo a extremo</b> (<i>end-to-end encryption</i>, <b>E2EE</b>), el mensaje se cifra en tu teléfono con una llave que <b>solo tienen los dos teléfonos</b>, y solo se abre en el del destinatario. El servidor transporta una caja que no puede abrir porque no tiene la llave. Es la clave pública del capítulo 3 puesta a trabajar: cada persona tiene un par de claves, y las llaves privadas <b>nunca salen de su teléfono</b>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 415" style="min-width:760px" role="img" aria-label="Cifrado en tránsito frente a cifrado de extremo a extremo en una aplicación de mensajes. Arriba, con cifrado solo en tránsito, el mensaje viaja cifrado del teléfono al servidor, el servidor lo descifra y lo puede leer y guardar, y lo vuelve a cifrar hacia el destinatario. Abajo, con cifrado de extremo a extremo, el mensaje se cifra en el teléfono de quien envía y solo se descifra en el del destinatario; el servidor solo ve bytes sin sentido y los datos de quién escribe a quién y cuándo." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f044-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f044-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f044-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f044-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f044-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">MENSAJES: CIFRADO EN TRÁNSITO FRENTE A CIFRADO DE EXTREMO A EXTREMO</text>
+<text x="20" y="48" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">SOLO EN TRÁNSITO (el servidor abre la caja)</text>
+<rect x="20" y="66" width="140" height="70" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="90.0" y="105.0" class="t t-s t-b" text-anchor="middle">Tu teléfono</text>
+<rect x="740" y="66" width="140" height="70" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="810.0" y="97.0" class="t t-s t-b" text-anchor="middle">Teléfono del</text>
+<text x="810.0" y="113.0" class="t t-s" text-anchor="middle">destinatario</text>
+<rect x="320" y="60" width="260" height="82" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="450.0" y="84" class="t t-s t-b" text-anchor="middle">Servidor del servicio</text>
+<text x="450.0" y="100" class="t t-s" text-anchor="middle">ve: «hola, la cita es mañana»</text>
+<text x="450.0" y="116" class="t t-s" text-anchor="middle">puede leer, guardar o entregar</text>
+<line x1="162" y1="101" x2="318" y2="101" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f044-g)"/>
+<line x1="582" y1="101" x2="738" y2="101" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f044-g)"/>
+<use href="#i-candado" x="228" y="64" width="24" height="24" class="ico" style="color:var(--good)"/>
+<use href="#i-candado" x="648" y="64" width="24" height="24" class="ico" style="color:var(--good)"/>
+<text x="20" y="240" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">DE EXTREMO A EXTREMO (el servidor no puede abrirla)</text>
+<rect x="20" y="258" width="140" height="70" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="90.0" y="297.0" class="t t-s t-b" text-anchor="middle">Tu teléfono</text>
+<rect x="740" y="258" width="140" height="70" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="810.0" y="289.0" class="t t-s t-b" text-anchor="middle">Teléfono del</text>
+<text x="810.0" y="305.0" class="t t-s" text-anchor="middle">destinatario</text>
+<rect x="320" y="252" width="260" height="82" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450.0" y="276" class="t t-s t-b" text-anchor="middle">Servidor del servicio</text>
+<text x="450.0" y="292" class="t t-s" text-anchor="middle">ve: 9f3a c1e7 05b2… (sin sentido)</text>
+<text x="450.0" y="308" class="t t-s" text-anchor="middle">y quién escribe a quién y cuándo</text>
+<line x1="162" y1="293" x2="318" y2="293" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f044-g)"/>
+<line x1="582" y1="293" x2="738" y2="293" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f044-g)"/>
+<use href="#i-candado" x="228" y="256" width="24" height="24" class="ico" style="color:var(--good)"/>
+<use href="#i-candado" x="648" y="256" width="24" height="24" class="ico" style="color:var(--good)"/>
+<rect x="20" y="150" width="860" height="58" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="450.0" y="175.0" class="t t-s" text-anchor="middle">El candado de cada tramo lo abre el servidor, que tiene la llave de los dos tramos.</text>
+<text x="450.0" y="191.0" class="t t-s" text-anchor="middle">Quien intercepta el camino no ve nada, pero el servicio sí.</text>
+<rect x="20" y="342" width="860" height="58" rx="7" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450.0" y="367.0" class="t t-s" text-anchor="middle">Aquí el candado va de punta a punta: solo los teléfonos de las dos personas tienen la llave.</text>
+<text x="450.0" y="383.0" class="t t-s" text-anchor="middle">Los metadatos (quién, a quién, cuándo) siguen a la vista del servicio.</text>
+</svg></div><figcaption><b>Dos maneras de cifrar un mensaje.</b> Arriba, cifrado solo en tránsito: cada tramo va cifrado, pero el servidor tiene la llave de los dos y puede leer. Abajo, cifrado de extremo a extremo: el candado va de teléfono a teléfono y el servidor ve bytes sin sentido, aunque sigue viendo quién escribe a quién y cuándo.</figcaption></figure><div class="prose"><p>El protocolo más usado de E2EE es el <b>protocolo Signal</b> (<i>Signal Protocol</i>), creado por Moxie Marlinspike y Trevor Perrin, y usado por la aplicación Signal, por WhatsApp (que lo activó para todos sus usuarios en abril de 2016), por Google Messages y, desde diciembre de 2023, por Messenger de forma predeterminada. Tiene un detalle ingenioso, el <b>doble engranaje</b> (<i>Double Ratchet</i>): cada mensaje se cifra con una llave nueva derivada de la anterior, de modo que robar la llave de hoy no sirve para abrir los mensajes de ayer. Por el contrario, Telegram no activa E2EE en los chats normales, solo en los «chats secretos», y los <b>SMS</b> (<i>Short Message Service</i>, mensajes de texto) y las llamadas telefónicas comunes no están cifrados de extremo a extremo: el operador, o quien le dé una orden, pueden acceder a ellos.</p><p>Con E2EE, entonces, el servicio <b>no puede leer tus mensajes</b>, y ante una orden judicial <b>no puede entregar su contenido</b>. Lo que sí puede entregar son los <b>metadatos</b>: de eso trata la siguiente sección. Y hay un riesgo propio que el laboratorio te deja explorar: ¿cómo sabes que la llave pública que te dio el servidor para escribirle a tu contacto es de verdad la de él y no la que el servidor cambió por la suya? La respuesta es el <b>código de seguridad</b> (<i>safety number</i>): una huella de las llaves de los dos que pueden <b>comparar en persona o por otro canal</b>. Si coincide, nadie se metió en medio.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mensajería con y sin cifrado de extremo a extremo: mira qué guarda el servidor y qué podría entregar si se lo piden</h3></div><p class="hint">Elige el cifrado, escribe un mensaje y pulsa «Enviar el mensaje». Después pulsa «El servicio recibe una orden judicial» y mira qué contenido y qué metadatos podría entregar. Activa «El servidor intenta meterse en medio» y mira qué pasa si nadie compara el código de seguridad, y qué cambia cuando sí lo comparan.</p><style>
+[id="04-lab-2"] .opciones input[type=text]{font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="04-lab-2"] .pd4l2-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="04-lab-2"] .pd4l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="04-lab-2"] .pd4l2-sv{overflow-x:auto;max-width:100%}
+[id="04-lab-2"] svg.pd4l2-svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--f-display)}
+[id="04-lab-2"] .pd4l2-n{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+[id="04-lab-2"] .pd4l2-sw{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5}
+[id="04-lab-2"] .pd4l2-sg{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+[id="04-lab-2"] .pd4l2-sn{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="04-lab-2"] .pd4l2-tx{fill:var(--ink);font:700 12.5px var(--f-display)}
+[id="04-lab-2"] .pd4l2-ts{fill:var(--muted);font:500 10.5px var(--f-display)}
+[id="04-lab-2"] .pd4l2-tm{fill:var(--ink);font:600 10.5px var(--f-mono)}
+[id="04-lab-2"] .pd4l2-a{stroke:var(--good);stroke-width:2;fill:none}
+[id="04-lab-2"] .pd4l2-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:start;margin-top:12px}
+[id="04-lab-2"] .pd4l2-lis{list-style:none;margin:0;padding:0;font:500 .82rem var(--f-display);display:grid;gap:4px}
+[id="04-lab-2"] .pd4l2-lis li{padding:4px 8px;border-radius:6px;background:var(--paper);word-break:break-word}
+[id="04-lab-2"] .pd4l2-lis li.si{background:var(--warm-soft);font-weight:700}
+[id="04-lab-2"] .pd4l2-lis li.ok{background:var(--good-soft)}
+[id="04-lab-2"] .pd4l2-lis li.no{color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Cifrado de la aplicación
+    <select id="pd4l2-modo"><option value="tra" selected>Solo en tránsito (HTTPS hasta el servidor)</option><option value="e2e">De extremo a extremo</option></select>
+  </label>
+  <label>El servidor intenta meterse en medio
+    <select id="pd4l2-mitm"><option value="no" selected>No</option><option value="si">Sí: cambia la llave del destinatario por la suya</option></select>
+  </label>
+  <label>Compararon el código de seguridad
+    <select id="pd4l2-ver"><option value="no" selected>No</option><option value="si">Sí, en persona</option></select>
+  </label>
+  <label>Mensaje
+    <input type="text" id="pd4l2-msg" value="Hola, la cita de P-0042 es el martes a las 10:30" maxlength="70" autocomplete="off">
+  </label>
+</div>
+<div class="btns" role="group" aria-label="Acciones">
+  <button type="button" class="primary" id="pd4l2-env">Enviar el mensaje</button>
+  <button type="button" id="pd4l2-ord" disabled>El servicio recibe una orden judicial</button>
+  <button type="button" id="pd4l2-rs">Reiniciar</button>
+</div>
+<div class="pd4l2-caja" style="margin-top:12px"><span class="pd4l2-rot">El mensaje, de un teléfono a otro</span><div class="pd4l2-sv"><svg id="pd4l2-svg" class="pd4l2-svg" viewBox="0 0 760 190" role="img" aria-label="Tu teléfono, el servidor de la aplicación y el teléfono del destinatario con lo que hay en cada punto"></svg></div></div>
+<div class="pd4l2-pan">
+  <div class="pd4l2-caja"><span class="pd4l2-rot">Lo que guarda el servidor</span><ul class="pd4l2-lis" id="pd4l2-gu"></ul></div>
+  <div class="pd4l2-caja"><span class="pd4l2-rot">Lo que podría entregar si se lo piden</span><ul class="pd4l2-lis" id="pd4l2-en"></ul></div>
+</div>
+<div class="readout texto" id="pd4l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Simulación: no hay cifrado real ni red. Los bytes sin sentido se calculan a partir de lo que escribes, solo para mostrarlos. Cambia el modo, intenta que el servidor se meta en medio y mira qué cambia al comparar el código de seguridad.</p></div><div class="practica"><div class="practica-title"><span class="tag">Práctica</span><h3>Verifica el código de seguridad de un contacto</h3></div><p>Lo haces en la aplicación de mensajería de tu teléfono, no en el navegador. Necesitas una aplicación con E2EE y verificación de código (WhatsApp o Signal) y a un contacto de confianza que esté a tu lado o al que puedas llamar. No vas a mandar nada.</p><ol class="steps"><li><span>Abre la conversación con tu contacto. En WhatsApp, toca su nombre en la parte de arriba y entra a «Cifrado»: verás un código QR (<i>Quick Response</i>, un cuadrado de puntos que la cámara lee) y un número de 60 dígitos. En Signal, abre la conversación, toca el nombre y busca «Ver número de seguridad».</span></li><li><span>Pídele a tu contacto que abra la misma pantalla en su teléfono y comparen los números <b>por voz</b> (o escaneen el QR del teléfono del otro, si están juntos).</span></li><li><span>Anota si coinciden.</span></li></ol><p><b>Qué observar:</b> si no hay intermediarios, el código que ve cada uno es el <b>mismo</b> en los dos teléfonos, porque se calcula con las claves de los dos. Si algún día cambia sin que tu contacto haya cambiado de teléfono o reinstalado la aplicación, la aplicación te lo avisa: es la señal de que algo en las llaves cambió. La mayoría de las personas nunca verifica este código; lo importante es saber que existe y usarlo con quien más te importa o con quien tenga mayor riesgo.</p></div></section>
+<section><h2>Lo que sigue a la vista: metadatos, a quién escribes y cuándo</h2><div class="prose"><p>El E2EE esconde lo que dices. No esconde <b>que hablaste</b>. Los <b>metadatos</b> (<i>metadata</i>, datos sobre los datos) de una conversación son quién le escribió a quién, a qué hora, cuántas veces, cuánto pesó el mensaje, desde qué dirección de red y con qué aparato. Son la sección del capítulo 1 en acción: no necesitas leer el contenido para saber mucho.</p><p>Un ejemplo de la clínica. Un paciente le escribe tres veces en una tarde, y cada vez a una hora distinta, a una línea de la clínica; luego llama a una clínica de otro especialista. Aunque no se lea ni un mensaje, el patrón dice que tiene un problema de salud y que busca otra opinión. Lo mismo vale para el teléfono: tu operador sabe a quién llamas y cuándo, aunque no lo que dices. Y en la red: aun con HTTPS, tu proveedor sabe que visitaste el sitio de una clínica de una especialidad concreta.</p><p>Por eso hay dos dimensiones separadas para preguntarse. <b>¿Se protege el contenido?</b> (el cifrado de extremo a extremo lo hace). <b>¿Se protegen los metadatos?</b> (casi nunca del todo: algunas aplicaciones, como Signal, guardan muy pocos, y otras guardan muchos). Cuando un servicio dice «tus mensajes son privados», conviene preguntar por las dos cosas.</p></div></section>
+<section><h2>El correo electrónico y por qué casi nunca va cifrado de extremo a extremo</h2><div class="prose"><p>El correo es de los años setenta y ochenta, mucho antes de que a nadie le preocupara esto. Cuando envías un mensaje, tu programa lo entrega a tu servidor de salida, este lo reenvía por <b>SMTP</b> (<i>Simple Mail Transfer Protocol</i>, «protocolo simple de transferencia de correo») al servidor del destinatario, y allí queda guardado hasta que el destinatario lo lee.</p></div><figure class="fig fig-flujo" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="El viaje de un correo electrónico. El remitente envía a su servidor de salida, que lo reenvía al servidor del destinatario, que lo guarda hasta que el destinatario lo lee. Los tramos entre servidores suelen cifrarse con TLS cuando los dos lo aceptan, pero cada servidor guarda el mensaje legible. Solo un cifrado de extremo a extremo hecho a mano, como PGP o S/MIME, mantiene el contenido cerrado en todo el camino." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f045-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f045-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f045-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f045-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><symbol id="f045-ab" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></g></symbol></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">CORREO: CADA SERVIDOR DEL CAMINO GUARDA UNA COPIA LEGIBLE</text>
+<rect x="20" y="45" width="140" height="56" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="90.0" y="77.0" class="t t-s t-b" text-anchor="middle">Remitente</text>
+<rect x="260" y="45" width="140" height="56" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="330.0" y="77.0" class="t t-s t-b" text-anchor="middle">Servidor salida</text>
+<rect x="500" y="45" width="140" height="56" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="570.0" y="77.0" class="t t-s t-b" text-anchor="middle">Servidor destino</text>
+<rect x="740" y="45" width="140" height="56" rx="7" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="810.0" y="77.0" class="t t-s t-b" text-anchor="middle">Destinatario</text>
+<line x1="162" y1="73" x2="258" y2="73" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f045-g)"/>
+<line x1="402" y1="73" x2="498" y2="73" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f045-g)"/>
+<line x1="642" y1="73" x2="738" y2="73" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f045-g)"/>
+<text x="210" y="64" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">TLS</text>
+<text x="450" y="64" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">TLS</text>
+<text x="690" y="64" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">TLS</text>
+<rect x="240" y="130" width="180" height="60" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="330.0" y="156.0" class="t t-s t-b" text-anchor="middle">Guarda una copia</text>
+<text x="330.0" y="172.0" class="t t-s" text-anchor="middle">legible</text>
+<rect x="480" y="130" width="180" height="60" rx="7" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="570.0" y="156.0" class="t t-s t-b" text-anchor="middle">Guarda una copia</text>
+<text x="570.0" y="172.0" class="t t-s" text-anchor="middle">legible</text>
+<line x1="330" y1="103" x2="330" y2="128" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f045-w)"/>
+<line x1="570" y1="103" x2="570" y2="128" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f045-w)"/>
+<rect x="20" y="215" width="860" height="90" rx="7" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="450.0" y="248.0" class="t t-s" text-anchor="middle">Cada tramo se cifra solo si los dos servidores lo aceptan; si no, el correo viaja a la vista.</text>
+<text x="450.0" y="264.0" class="t t-s" text-anchor="middle">Cifrar de punta a punta (PGP, S/MIME) exige llaves en las dos personas: casi nadie lo hace.</text>
+<text x="450.0" y="280.0" class="t t-s" text-anchor="middle">Para algo sensible: cifra el adjunto y manda la clave por otro canal (capítulo 5).</text>
+</svg></div><figcaption><b>El viaje de un correo.</b> Remitente, servidor de salida, servidor del destino y destinatario. Entre servidores, el correo suele viajar cifrado con TLS <b>si los dos lo aceptan</b>; pero cada servidor guarda el mensaje legible. Cifrar de punta a punta (con sistemas especiales, que se explican más abajo) exige que las dos personas tengan llaves.</figcaption></figure><div class="prose"><p>Hoy casi todo el correo entre servidores grandes se cifra con TLS en cada tramo, mediante una extensión llamada <b>STARTTLS</b> (que empieza la conexión en claro y propone cifrar) y, cuando el dominio lo exige con la política <b>MTA-STS</b> (<i>Mail Transfer Agent Strict Transport Security</i>, «seguridad de transporte estricta entre servidores de correo»), de forma obligatoria. Pero «cada tramo» no es «de punta a punta»: el servidor de la clínica, el de tu proveedor y el del destinatario <b>guardan una copia legible</b> del mensaje. Y si uno de los dos no acepta TLS, el correo viaja a la vista sin que lo notes.</p><p>Hay cifrado de extremo a extremo para el correo, con <b>PGP</b> (<i>Pretty Good Privacy</i>, de 1991) y <b>S/MIME</b> (<i>Secure/Multipurpose Internet Mail Extensions</i>, «extensiones seguras de correo»), pero exige que <b>las dos personas</b> instalen herramientas, generen llaves y se las intercambien, y que cada una conserve la suya. Casi nadie lo hace, y por eso el correo sigue siendo el canal menos privado de los que usas a diario. Una regla práctica para algo realmente sensible: <b>no lo mandes en el cuerpo del correo.</b> Cifra un archivo y manda la clave por otro canal. Es lo que hace la clínica con la nómina en el capítulo 5.</p></div><div class="ml"><b>En la práctica</b><p>Una clínica pequeña que ofrece un portal de pacientes con citas y resultados de laboratorio debe cuidar tres cosas de transporte. Primero, que el portal solo responda por HTTPS y que el certificado se renueve de forma automática, para que nunca venza un martes. Segundo, que los recordatorios de citas por correo y por SMS no lleven datos de salud (basta «tiene una cita el martes a las 10:30»), porque ninguno de los dos canales va cifrado de extremo a extremo. Y tercero, que quien trabaja desde un café use la red de datos del teléfono o la VPN de la empresa, no un wifi abierto.</p></div></section>
+<section><h2>TLS por dentro está en Criptografía; la red por dentro, en Redes de computadoras</h2><div class="prose"><p>Este capítulo explicó <b>qué protege</b> cada herramienta. Cómo se construye por dentro el saludo de TLS 1.3 (el intercambio de llaves, los modos de cifrado, la cadena de certificados) está en el curso de <a href="https://aaramirez.github.io/criptografia/temario.html" target="_blank" rel="noopener">Criptografía</a>. Por qué los datos cruzan tantas redes, qué es una dirección IP y cómo se traduce el nombre de un sitio a una dirección, está en <a href="https://aaramirez.github.io/redes-de-computadoras/02-capas-y-medidas.html" target="_blank" rel="noopener">Redes de computadoras</a> y, para el DNS en particular, en <a href="https://aaramirez.github.io/redes-de-computadoras/11-dns-a-fondo.html" target="_blank" rel="noopener">DNS a fondo</a>. Y qué pasa con los datos cuando llegan y se guardan, en el capítulo <a href="05-cifrado-en-reposo.html">5</a>.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>HTTPS protege el camino, no el destino:</b> el sitio sigue viendo todo lo que le envías. El candado del navegador asegura una conexión privada con el dominio que ves, no la honestidad del sitio. En un wifi que no controlas, quien escucha ve a qué sitio vas, pero con HTTPS no lo que haces. Una VPN cambia en quién confías, no elimina a quien mira. El cifrado de extremo a extremo impide que el servicio lea el mensaje, pero no que sepa quién escribe a quién y cuándo. Y el correo, el canal de las nóminas y las facturas, casi nunca va cifrado de punta a punta.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres cosas hace TLS y cuál de ellas protege contra un impostor?</summary><p>Cifra (nadie lee), protege la integridad (nadie cambia nada sin que se note) y autentica al sitio. La tercera, apoyada en el certificado, es la que protege contra un impostor.</p></details><details><summary>¿Qué dice un certificado y quién lo firma?</summary><p>Dice que una clave pública pertenece a un dominio, y lo firma una autoridad certificadora en la que tu sistema ya confía.</p></details><details><summary>Un sitio de <i>phishing</i> tiene el candado cerrado. ¿Qué te asegura y qué no?</summary><p>Asegura que la conexión con ese dominio es privada y que nadie en el camino la lee. No asegura que el dominio sea el que esperabas ni que el sitio sea honesto.</p></details><details><summary>En el wifi de un café entras por HTTPS a la página de la historia de P-0042 del portal de la clínica. ¿Qué ve quien escucha?</summary><p>Ve a qué servidor te conectas (y, en la práctica, el nombre del sitio), la hora y cuántos datos viajan. No ve la ruta de la página ni el contenido.</p></details><details><summary>¿En qué se diferencia el cifrado en tránsito del de extremo a extremo en una aplicación de mensajes?</summary><p>En el cifrado en tránsito el servidor tiene la llave y puede leer el mensaje; en el de extremo a extremo solo la tienen los dos teléfonos y el servidor ve bytes sin sentido.</p></details><details><summary>Un servicio de mensajería con E2EE recibe una orden judicial. ¿Qué puede entregar?</summary><p>No el contenido de los mensajes, pero sí los metadatos que guarda: quién escribió a quién, cuándo y desde qué dirección de red.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el DNS sobre HTTPS (DoH) y qué le esconde a quien comparte tu wifi o a tu proveedor de internet?<small>Pista: busca «DNS over HTTPS explicado».</small></li><li>¿Qué es la fijación de certificados (<i>certificate pinning</i>) y por qué la usan las aplicaciones de algunos bancos?<small>Pista: busca «certificate pinning aplicaciones móviles».</small></li><li>¿Qué es HSTS y por qué evita que alguien te «degrade» de HTTPS a HTTP?<small>Pista: busca «HTTP Strict Transport Security».</small></li><li>¿Qué es la transparencia de certificados (<i>Certificate Transparency</i>) y cómo ayuda a detectar certificados falsos?<small>Pista: busca «certificate transparency logs crt.sh».</small></li><li>¿Qué diferencia hay entre WPA2 y WPA3 para quien comparte un wifi con clave?<small>Pista: busca «WPA3 SAE forward secrecy».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.rfc-editor.org/rfc/rfc8446" target="_blank" rel="noopener">RFC 8446: TLS 1.3 <small>la especificación completa del protocolo, en inglés</small></a><a class="vid" href="https://letsencrypt.org/how-it-works/" target="_blank" rel="noopener">Let's Encrypt: cómo funciona <small>cómo una autoridad gratuita emite certificados de forma automática, en inglés</small></a><a class="vid" href="https://signal.org/docs/" target="_blank" rel="noopener">Documentación del protocolo Signal <small>las especificaciones de X3DH y del doble engranaje, en inglés</small></a><a class="vid" href="https://ssd.eff.org/" target="_blank" rel="noopener">EFF: Surveillance Self-Defense <small>guías prácticas sobre mensajería cifrada, VPN y wifi público, en inglés</small></a><a class="vid" href="https://badssl.com/" target="_blank" rel="noopener">badssl.com <small>sitios de prueba con certificados vencidos, falsos o correctos, para ver cómo reacciona tu navegador, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="04-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+let enviado=false,cont=false;
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function falso(txt,n){
+  let h=2166136261>>>0;for(let i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+  const o=[];for(let i=0;i<n;i++){h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;o.push((h&255).toString(16).padStart(2,'0'));}
+  return o;
+}
+function datos(){
+  const u=$('#pd4l1-usu').value,c=$('#pd4l1-cla').value;
+  return {u:u,c:c,cuerpo:'usuario='+encodeURIComponent(u)+'&clave='+encodeURIComponent(c)};
+}
+function estado(){
+  const pro=$('#pd4l1-pro').value,qui=$('#pd4l1-qui').value;
+  const d=datos();
+  const alerta=(pro==='https'&&qui==='imp');
+  const llegaCifrado=(pro==='https'&&!(qui==='imp'));
+  // el vecino ve en claro si HTTP, o si HTTPS con impostor al que se continuó
+  const vecinoLee=(pro==='http')||(alerta&&cont);
+  const enviaReal=!(alerta&&!cont);
+  return {pro:pro,qui:qui,d:d,alerta:alerta,vecinoLee:vecinoLee,llegaCifrado:llegaCifrado,enviaReal:enviaReal};
+}
+function pinta(){
+  const s=estado();
+  const svg=$('#pd4l1-svg');svg.textContent='';
+  const k=!enviado?'':(s.vecinoLee?'w':'g');
+  svg.appendChild(el('rect',{x:10,y:40,width:150,height:70,rx:9,class:'pd4l1-n'}));
+  svg.appendChild(el('text',{x:85,y:70,'text-anchor':'middle',class:'pd4l1-tx'},'Tu teléfono'));
+  svg.appendChild(el('text',{x:85,y:88,'text-anchor':'middle',class:'pd4l1-ts'},'en el café'));
+  svg.appendChild(el('rect',{x:290,y:20,width:180,height:70,rx:9,class:'pd4l1-f'}));
+  svg.appendChild(el('text',{x:380,y:50,'text-anchor':'middle',class:'pd4l1-tx'},'Wifi del café'));
+  svg.appendChild(el('text',{x:380,y:68,'text-anchor':'middle',class:'pd4l1-ts'},'lo comparte cualquiera'));
+  svg.appendChild(el('rect',{x:300,y:112,width:160,height:46,rx:9,class:'pd4l1-v'}));
+  svg.appendChild(el('text',{x:380,y:132,'text-anchor':'middle',class:'pd4l1-tx'},'El vecino'));
+  svg.appendChild(el('text',{x:380,y:148,'text-anchor':'middle',class:'pd4l1-ts'},enviado?(s.vecinoLee?'lee todo':'solo ve bytes'):'escucha'));
+  svg.appendChild(el('line',{x1:380,y1:92,x2:380,y2:110,class:'pd4l1-a '+k,'stroke-dasharray':'4 3'}));
+  const quien=s.qui==='imp'?'Impostor':'portal.clinica';
+  svg.appendChild(el('rect',{x:600,y:40,width:150,height:70,rx:9,class:s.qui==='imp'?'pd4l1-v':'pd4l1-n'}));
+  svg.appendChild(el('text',{x:675,y:70,'text-anchor':'middle',class:'pd4l1-tx'},quien));
+  svg.appendChild(el('text',{x:675,y:88,'text-anchor':'middle',class:'pd4l1-ts'},s.qui==='imp'?'se hace pasar por el sitio':'.ejemplo.com'));
+  const cl=enviado&&s.enviaReal?(s.pro==='https'&&!s.vecinoLee?'g':'w'):'';
+  svg.appendChild(el('line',{x1:162,y1:75,x2:288,y2:55,class:'pd4l1-a '+(enviado&&s.enviaReal?cl:'')}));
+  svg.appendChild(el('line',{x1:472,y1:55,x2:598,y2:75,class:'pd4l1-a '+(enviado&&s.enviaReal?cl:'')}));
+  if(enviado&&s.enviaReal){
+    svg.appendChild(el('text',{x:225,y:56,'text-anchor':'middle',class:'pd4l1-ts'},s.pro==='https'&&!s.vecinoLee?'cifrado':'texto legible'));
+    svg.appendChild(el('text',{x:535,y:56,'text-anchor':'middle',class:'pd4l1-ts'},s.pro==='https'&&!s.vecinoLee?'cifrado':'texto legible'));
+  }
+  const av=$('#pd4l1-av'),cb=$('#pd4l1-cb');
+  if(s.alerta&&!cont&&enviado){av.hidden=false;av.textContent='Tu conexión no es privada: el certificado de este sitio no coincide con portal.clinica.ejemplo.com. El navegador detuvo el envío.';cb.hidden=false;}
+  else{av.hidden=true;cb.hidden=true;}
+  const cap=$('#pd4l1-cap'),rec=$('#pd4l1-rec');
+  const lineas=['POST /entrar HTTP/1.1','Host: portal.clinica.ejemplo.com','Content-Type: application/x-www-form-urlencoded','',s.d.cuerpo];
+  cap.className='pd4l1-cap';rec.className='pd4l1-cap';
+  if(!enviado){cap.textContent='Todavía no enviaste nada.';rec.textContent='Todavía no enviaste nada.';}
+  else if(!s.enviaReal){cap.textContent='Nada: el navegador no envió el formulario.';rec.textContent='Nada: el formulario no salió de tu teléfono.';cap.className='pd4l1-cap g';rec.className='pd4l1-cap g';}
+  else{
+    if(s.vecinoLee){cap.textContent=lineas.join('\n');cap.className='pd4l1-cap w';}
+    else{
+      const total=lineas.join('\r\n').length+29;
+      const h=falso(s.d.cuerpo+s.pro,32);
+      cap.textContent='Conexión a portal.clinica.ejemplo.com:443 (el nombre del sitio sí se ve)\nHora 15:02, '+total+' bytes\n'+h.slice(0,16).join(' ')+'\n'+h.slice(16).join(' ');cap.className='pd4l1-cap g';
+    }
+    if(s.qui==='imp'){rec.textContent='El impostor recibe y guarda:\nusuario='+s.d.u+'\nclave='+s.d.c;rec.className='pd4l1-cap w';}
+    else{rec.textContent='El portal recibe el formulario completo:\nusuario='+s.d.u+'\nclave='+s.d.c;rec.className='pd4l1-cap';}
+  }
+  const out=$('#pd4l1-out');out.textContent='';const sp=document.createElement('span');
+  if(!enviado)sp.textContent='Elige la dirección y quién contesta, y pulsa «Enviar el formulario».';
+  else if(!s.enviaReal)sp.textContent='El navegador te frenó: HTTPS no solo cifra, también comprueba que el sitio sea el que dice ser. Si continúas «de todos modos», le entregas tus datos al impostor.';
+  else if(s.pro==='http')sp.textContent='Por HTTP, el vecino leyó tu usuario y tu clave sin hacer nada especial: bastó con escuchar el wifi. '+(s.qui==='imp'?'Y nada te avisó de que el sitio era un impostor.':'');
+  else if(s.alerta)sp.textContent='Continuaste de todos modos: el cifrado era perfecto, pero iba hacia el impostor, que sí lo descifra porque es el otro extremo. HTTPS protege el camino solo si el destino es el verdadero.';
+  else sp.textContent='Por HTTPS el vecino solo ve a qué sitio te conectaste, a qué hora y cuántos bytes. Pero el portal recibió tu usuario y tu clave completos: HTTPS protege el camino, no el destino.';
+  out.appendChild(sp);
+}
+function nuevo(){enviado=false;cont=false;pinta();}
+$('#pd4l1-env').addEventListener('click',()=>{enviado=true;cont=false;pinta();});
+$('#pd4l1-cont').addEventListener('click',()=>{cont=true;pinta();});
+$('#pd4l1-rs').addEventListener('click',nuevo);
+['#pd4l1-pro','#pd4l1-qui'].forEach(i=>$(i).addEventListener('change',nuevo));
+['#pd4l1-usu','#pd4l1-cla'].forEach(i=>$(i).addEventListener('input',()=>{if(enviado)pinta();}));
+nuevo();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="04-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+let enviado=false,orden=false;
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function falso(txt,n){
+  let h=2166136261>>>0;for(let i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+  const o=[];for(let i=0;i<n;i++){h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;o.push((h&255).toString(16).padStart(2,'0'));}
+  return o.join(' ');
+}
+function corto(t,n){return t.length>n?t.slice(0,n-1)+'…':t;}
+function estado(){
+  const modo=$('#pd4l2-modo').value,mitm=$('#pd4l2-mitm').value==='si',ver=$('#pd4l2-ver').value==='si',msg=$('#pd4l2-msg').value||'(vacío)';
+  const e2e=modo==='e2e';
+  const atacaOk=mitm&&e2e&&!ver;      // el servidor se mete en medio y nadie lo nota
+  const aviso=mitm&&e2e&&ver;         // el código cambió: se nota
+  const servidorLee=!e2e||atacaOk;
+  return {e2e:e2e,mitm:mitm,ver:ver,msg:msg,atacaOk:atacaOk,aviso:aviso,servidorLee:servidorLee};
+}
+function caja(svg,x,y,w,h,c,t1,t2,t3,mono){
+  svg.appendChild(el('rect',{x:x,y:y,width:w,height:h,rx:9,class:c}));
+  svg.appendChild(el('text',{x:x+w/2,y:y+22,'text-anchor':'middle',class:'pd4l2-tx'},t1));
+  if(t2)svg.appendChild(el('text',{x:x+w/2,y:y+42,'text-anchor':'middle',class:mono?'pd4l2-tm':'pd4l2-ts'},t2));
+  if(t3)svg.appendChild(el('text',{x:x+w/2,y:y+58,'text-anchor':'middle',class:'pd4l2-ts'},t3));
+}
+function pinta(){
+  const s=estado();
+  $('#pd4l2-ord').disabled=!enviado;
+  const svg=$('#pd4l2-svg');svg.textContent='';
+  const bytes=falso(s.msg,6);
+  caja(svg,10,30,170,80,'pd4l2-n','Tu teléfono',corto(s.msg,24),'escribe el mensaje',true);
+  const lee=enviado&&s.servidorLee;
+  caja(svg,280,20,200,100,enviado?(lee?'pd4l2-sw':'pd4l2-sg'):'pd4l2-sn','Servidor del servicio',!enviado?'':(lee?corto(s.msg,26):bytes),!enviado?'':(lee?'lo puede leer':'solo ve bytes sin sentido'),true);
+  caja(svg,580,30,170,80,'pd4l2-n','Destinatario',enviado?(s.aviso?'«el código cambió»':corto(s.msg,24)):'', enviado?(s.aviso?'el teléfono avisa':'lo lee'):'',true);
+  if(enviado){
+    svg.appendChild(el('line',{x1:182,y1:70,x2:278,y2:70,class:'pd4l2-a'}));
+    svg.appendChild(el('line',{x1:482,y1:70,x2:578,y2:70,class:'pd4l2-a'}));
+    svg.appendChild(el('text',{x:230,y:62,'text-anchor':'middle',class:'pd4l2-ts'},'cifrado'));
+    svg.appendChild(el('text',{x:530,y:62,'text-anchor':'middle',class:'pd4l2-ts'},'cifrado'));
+  }
+  svg.appendChild(el('text',{x:380,y:160,'text-anchor':'middle',class:'pd4l2-ts'},s.e2e?'La llave de cada mensaje solo está en los dos teléfonos.':'El servidor tiene la llave de los dos tramos: abre y vuelve a cerrar.'));
+  if(s.e2e&&s.mitm)svg.appendChild(el('text',{x:380,y:178,'text-anchor':'middle',class:'pd4l2-ts'},s.ver?'El código de seguridad ya no coincide: el teléfono lo detecta.':'Sin comparar el código, nadie nota que la llave se cambió.'));
+  const gu=$('#pd4l2-gu'),en=$('#pd4l2-en');gu.textContent='';en.textContent='';
+  const li=(ul,t,c)=>{const x=document.createElement('li');x.className=c||'';x.textContent=t;ul.appendChild(x);};
+  if(!enviado){li(gu,'Todavía no enviaste nada.','no');li(en,'Envía un mensaje y pulsa «El servicio recibe una orden judicial».','no');}
+  else{
+    li(gu,s.servidorLee?'Contenido: «'+corto(s.msg,40)+'» (legible)':'Contenido: '+bytes+' … (bytes sin sentido)',s.servidorLee?'si':'ok');
+    li(gu,'Quién escribió a quién: teléfono A a teléfono B','si');
+    li(gu,'Cuándo: 15:02 · cuánto pesa: '+(s.msg.length+48)+' bytes','si');
+    li(gu,'Desde qué dirección de red se conectó cada teléfono','si');
+    if(!orden)li(en,'Pulsa «El servicio recibe una orden judicial».','no');
+    else{
+      li(en,s.servidorLee?'El contenido del mensaje, legible':'El contenido: no puede (no tiene la llave)',s.servidorLee?'si':'ok');
+      li(en,'Quién escribió a quién y cuándo','si');
+      li(en,'Las direcciones de red de las conexiones','si');
+    }
+  }
+  const out=$('#pd4l2-out');out.textContent='';const sp=document.createElement('span');
+  if(!enviado)sp.textContent='Elige el modo y pulsa «Enviar el mensaje».';
+  else if(s.atacaOk)sp.textContent='El servidor se metió en medio: dio al remitente su propia llave en lugar de la del destinatario, y como nadie comparó el código de seguridad, el cifrado «de extremo a extremo» le dejó leer. Por eso existe la verificación del código.';
+  else if(s.aviso)sp.textContent='El servidor intentó meterse en medio, pero al comparar el código de seguridad los dos teléfonos vieron que la llave había cambiado y lo detectaron. Ese es el sentido de verificar el código.';
+  else if(s.e2e)sp.textContent='El servidor guarda y reenvía bytes sin sentido: ante una orden judicial no puede entregar el contenido. Sí entrega los metadatos: quién escribió a quién, cuándo y desde dónde.';
+  else sp.textContent='Cada tramo iba cifrado, pero el servidor tiene la llave y ve el mensaje: ante una orden, un error o un ataque a sus sistemas, puede entregarlo. El cifrado en tránsito protege el camino, no al servicio.';
+  out.appendChild(sp);
+}
+function nuevo(){enviado=false;orden=false;pinta();}
+$('#pd4l2-env').addEventListener('click',()=>{enviado=true;orden=false;pinta();});
+$('#pd4l2-ord').addEventListener('click',()=>{orden=true;pinta();});
+$('#pd4l2-rs').addEventListener('click',nuevo);
+['#pd4l2-modo','#pd4l2-mitm','#pd4l2-ver'].forEach(i=>$(i).addEventListener('change',nuevo));
+$('#pd4l2-msg').addEventListener('input',()=>{if(enviado)pinta();});
+nuevo();
+})();
+</script>
+</body>
+</html>

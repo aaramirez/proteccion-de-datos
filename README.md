@@ -4,7 +4,7 @@ Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicada
 
 **Ver en línea:** https://aaramirez.github.io/proteccion-de-datos/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 14 capítulos con laboratorios interactivos, diagramas y prácticas. Las prácticas son seguras y se hacen en tu propio teléfono, navegador o computador, con pestañas para Windows, macOS y Linux cuando hay comandos.
 
 | # | Capítulo |
 |---|---|

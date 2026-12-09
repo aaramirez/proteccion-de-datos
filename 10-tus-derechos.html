@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tus derechos · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="tus-derechos">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 14</span><h1>Tus derechos sobre tus datos</h1><p class="lede">Una ley que dice qué puede hacer una empresa con tus datos sirve de poco si tú no puedes exigirle nada. Este capítulo recorre lo que sí puedes pedir: saber qué tienen de ti, corregirlo, pedir que lo borren, llevártelo a otro servicio, oponerte y no quedar a merced de un algoritmo. Te enseña a redactar la solicitud, qué plazos tiene quien la recibe, qué hacer si no responden y, del otro lado, cómo responde la clínica sin entregar datos a quien no es. Es una explicación general y no es asesoría legal.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Los derechos ARCO: acceso, rectificación, cancelación y oposición</h2><div class="prose"><p>Piensa en una libreta que una tienda lleva sobre ti. Si la ley no te da ningún derecho, la libreta es de la tienda y nunca sabrás qué dice. Las leyes de protección de datos hacen lo contrario: la libreta habla de ti, así que <b>tienes derecho a leerla, corregirla y, en ciertos casos, a quemarla</b>.</p><p>En español se conocen como los derechos <b>ARCO</b>, por sus iniciales: <b>A</b>cceso, <b>R</b>ectificación, <b>C</b>ancelación y <b>O</b>posición. El nombre nació en España y se volvió el habitual en México y en buena parte de América Latina. El RGPD (<i>General Data Protection Regulation</i>, GDPR) los llama de forma un poco distinta y suma otros, y la tabla los junta. El artículo citado es del RGPD, salvo que se diga otra cosa.</p><div class="tbl"><table><thead><tr><th>Derecho</th><th>Qué pides</th><th>Ejemplo con la clínica</th></tr></thead><tbody><tr><td><b>Acceso</b> (<i>access</i>), art. 15</td><td>Saber si tratan tus datos y recibir una copia, con para qué, a quién se los dieron y cuánto tiempo los guardan</td><td>Un paciente pide todo lo que la clínica guarda de él</td></tr><tr><td><b>Rectificación</b> (<i>rectification</i>), art. 16</td><td>Corregir datos inexactos o completar los incompletos</td><td>El teléfono y la póliza están desactualizados</td></tr><tr><td><b>Supresión</b> o <b>cancelación</b> (<i>erasure</i>), art. 17</td><td>Que los borren, en ciertos casos</td><td>Un paciente que se retira pide borrar sus datos</td></tr><tr><td><b>Oposición</b> (<i>objection</i>), art. 21</td><td>Decir no a ciertos usos; siempre, si es publicidad directa</td><td>«No quiero más promociones»</td></tr><tr><td><b>Limitación</b> (<i>restriction</i>), art. 18</td><td>Congelar el uso mientras se aclara una duda</td><td>Disputas sobre si un dato es correcto</td></tr><tr><td><b>Portabilidad</b> (<i>portability</i>), art. 20</td><td>Recibir tus datos en un formato que lea un programa</td><td>Llevarte tu historial de vacunas a otra clínica</td></tr><tr><td><b>No decisiones solo automáticas</b>, art. 22</td><td>Que una persona revise lo que decidió un algoritmo</td><td>Un crédito negado sin que nadie lo mirara</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:720px" role="img" aria-label="Mapa de los derechos del titular en el RGPD. Los cuatro derechos ARCO, en azul: acceso (art. 15), rectificación (art. 16), supresión o cancelación (art. 17) y oposición (art. 21). Los demás: limitación del tratamiento (art. 18), portabilidad (art. 20), no ser objeto de decisiones solo automatizadas (art. 22) y retirar el consentimiento en cualquier momento (art. 7.3)." xmlns="http://www.w3.org/2000/svg"><defs><marker id="10b-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="10b-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="10b-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="10b-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">LOS DERECHOS DEL TITULAR: ARCO (EN AZUL) Y LOS QUE VIENEN CON EL RGPD</text>
+<rect x="20" y="40" width="205" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="122.5" y="63" class="t t-s t-b" text-anchor="middle">Acceso</text>
+<text x="122.5" y="81" class="t t-s" text-anchor="middle">Saber si tratan tus datos</text>
+<text x="122.5" y="98" class="t t-s" text-anchor="middle">y recibir una copia.</text>
+<text x="122" y="160" class="t t-xs t-m" text-anchor="middle">art. 15</text>
+<rect x="235" y="40" width="205" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="337.5" y="63" class="t t-s t-b" text-anchor="middle">Rectificación</text>
+<text x="337.5" y="81" class="t t-s" text-anchor="middle">Corregir lo que está</text>
+<text x="337.5" y="98" class="t t-s" text-anchor="middle">mal o incompleto.</text>
+<text x="337" y="160" class="t t-xs t-m" text-anchor="middle">art. 16</text>
+<rect x="450" y="40" width="205" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="552.5" y="63" class="t t-s t-b" text-anchor="middle">Cancelación (supresión)</text>
+<text x="552.5" y="81" class="t t-s" text-anchor="middle">Pedir que los borren,</text>
+<text x="552.5" y="98" class="t t-s" text-anchor="middle">con excepciones.</text>
+<text x="552" y="160" class="t t-xs t-m" text-anchor="middle">art. 17</text>
+<rect x="665" y="40" width="205" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="767.5" y="63" class="t t-s t-b" text-anchor="middle">Oposición</text>
+<text x="767.5" y="81" class="t t-s" text-anchor="middle">Decir no a ciertos usos;</text>
+<text x="767.5" y="98" class="t t-s" text-anchor="middle">siempre a la publicidad.</text>
+<text x="767" y="160" class="t t-xs t-m" text-anchor="middle">art. 21</text>
+<rect x="20" y="190" width="205" height="135" rx="8" class="caja"/>
+<text x="122.5" y="213" class="t t-s t-b" text-anchor="middle">Limitación</text>
+<text x="122.5" y="231" class="t t-s" text-anchor="middle">Congelar el uso mientras</text>
+<text x="122.5" y="248" class="t t-s" text-anchor="middle">se aclara una duda.</text>
+<text x="122" y="310" class="t t-xs t-m" text-anchor="middle">art. 18</text>
+<rect x="235" y="190" width="205" height="135" rx="8" class="caja"/>
+<text x="337.5" y="213" class="t t-s t-b" text-anchor="middle">Portabilidad</text>
+<text x="337.5" y="231" class="t t-s" text-anchor="middle">Llevarte tus datos en un</text>
+<text x="337.5" y="248" class="t t-s" text-anchor="middle">formato que lee un programa.</text>
+<text x="337" y="310" class="t t-xs t-m" text-anchor="middle">art. 20</text>
+<rect x="450" y="190" width="205" height="135" rx="8" class="caja"/>
+<text x="552.5" y="213" class="t t-s t-b" text-anchor="middle">Sin decisión automática</text>
+<text x="552.5" y="231" class="t t-s" text-anchor="middle">Pedir una persona que</text>
+<text x="552.5" y="248" class="t t-s" text-anchor="middle">revise y explique.</text>
+<text x="552" y="310" class="t t-xs t-m" text-anchor="middle">art. 22</text>
+<rect x="665" y="190" width="205" height="135" rx="8" class="caja"/>
+<text x="767.5" y="213" class="t t-s t-b" text-anchor="middle">Retirar el consentimiento</text>
+<text x="767.5" y="231" class="t t-s" text-anchor="middle">Quitar un sí cuando</text>
+<text x="767.5" y="248" class="t t-s" text-anchor="middle">quieras, sin explicar.</text>
+<text x="767" y="310" class="t t-xs t-m" text-anchor="middle">art. 7.3</text>
+<rect x="20" y="330" width="860" height="22" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450" y="346" class="t t-s" text-anchor="middle">ARCO viene de México y España: Acceso, Rectificación, Cancelación y Oposición. El RGPD y otras leyes agregan los demás.</text>
+</svg></div><figcaption><b>Mapa de los derechos del titular.</b> En azul, los cuatro ARCO: acceso, rectificación, cancelación (supresión) y oposición. En gris, los que se suman: limitación, portabilidad, no ser objeto de decisiones solo automáticas y retirar el consentimiento cuando quieras (art. 7.3). Cada tarjeta lleva el artículo del RGPD.</figcaption></figure><div class="prose"><p>Dos cosas que conviene saber desde el principio. Primero, <b>los derechos no son absolutos</b>. Se pueden negar cuando una ley manda guardar el dato, cuando la persona no se identifica, o cuando entregarlo dañaría los derechos de otra persona. Segundo, <b>el uso de los derechos no cuesta</b>: la información y las respuestas son gratuitas (art. 12.5), salvo solicitudes manifiestamente infundadas o excesivas, y la ley mexicana solo permite cobrar los costos de copiar o enviar (art. 34).</p><p>Las leyes de la región usan los mismos nombres. La ley mexicana de 2025 los enumera en sus artículos 22 a 26; la chilena de 2024 (Ley 21.719) reconoce acceso, rectificación, supresión, oposición, portabilidad y <b>bloqueo</b> (art. 4); la brasileña (LGPD) los lista en su artículo 18. El capítulo 11 los compara.</p></div></section>
+<section><h2>El derecho al olvido: el caso de Google en España (2014)</h2><div class="prose"><p>Un ciudadano español buscó su nombre en Google y encontró dos anuncios de 1998 de un periódico que hablaban de una subasta de un inmueble suyo por deudas con la seguridad social. La deuda estaba pagada hacía años, pero el anuncio seguía apareciendo. Pidió a la autoridad de protección de datos española que ordenara al periódico quitarlo y a Google dejar de mostrarlo. El asunto llegó al Tribunal de Justicia de la Unión Europea (TJUE).</p><p>El <b>13 de mayo de 2014</b>, en la sentencia <b>Google Spain</b> (asunto C-131/12), el Tribunal decidió tres cosas que cambiaron todo:</p><ul><li>Un <b>buscador</b> (<i>search engine</i>) trata datos personales cuando indexa páginas, y por eso es <b>responsable</b> de ese tratamiento, aunque la información la haya publicado otro.</li><li>Una persona puede pedirle al buscador que <b>deje de enlazar</b> resultados sobre ella cuando la información sea inadecuada, ya no sea pertinente o sea excesiva con el paso del tiempo.</li><li>Hay que <b>ponderar</b> el derecho a la privacidad contra el interés del público en esa información. Si la persona tiene un papel público, o la información sigue siendo de interés general, el enlace puede quedarse.</li></ul><p>Fíjate en lo que <b>no</b> dijo: el periódico no tuvo que borrar nada, y la página siguió existiendo. Se <b>desindexó</b> el resultado, es decir, dejó de aparecer al buscar el nombre de la persona. Desde entonces se habla del <b>derecho al olvido</b> (<i>right to be forgotten</i>), que el RGPD recogió en su artículo 17 como derecho de <b>supresión</b>. En 2019, en el asunto Google contra CNIL (C-507/17), el TJUE añadió que el buscador no está obligado a quitar el resultado en todo el mundo, solo en las versiones de la Unión Europea.</p><p><b>Cómo se ve en la práctica.</b> Los buscadores grandes ofrecen formularios para pedir la retirada de un resultado por privacidad. Si te lo niegan, puedes reclamar ante la autoridad de tu país. No sirve para borrar tu pasado a voluntad: se decide caso por caso.</p></div></section>
+<section><h2>Portabilidad: llevarte tus datos a otro servicio</h2><div class="prose"><p>El derecho a la <b>portabilidad</b> (<i>data portability</i>, art. 20) es el más práctico del RGPD. Te permite recibir los datos que <b>tú diste</b> a un servicio, en un formato <b>estructurado, de uso común y de lectura mecánica</b>, y transmitirlos a otro, o pedir que el servicio los envíe directamente cuando sea técnicamente posible.</p><p>Tiene límites. Solo vale cuando el tratamiento se basa en tu <b>consentimiento</b> o en un <b>contrato</b> (los dos primeros casos del capítulo 9) y se hace por <b>medios automatizados</b>. No cubre lo que la organización dedujo de ti ni lo que una ley manda guardar. Si la clínica te presta atención, la portabilidad te sirve para llevar tu carné de vacunación a otra clínica.</p><p>Los <b>formatos de lectura mecánica</b> son archivos que un programa puede leer sin que una persona los transcriba, como CSV (tabla), JSON (datos con campos) o PDF/A con texto. Un PDF escaneado de un papel no cuenta. En la práctica, los grandes servicios construyeron herramientas propias: <b>Google Takeout</b> exporta datos de los productos de Google, y «Descarga tu información» hace lo mismo en las redes de Meta. Algunas empresas, junto a la <b>Data Transfer Initiative</b> (antes Data Transfer Project), han construido conexiones para mover los datos directamente de un servicio a otro, sin pasar por tu computador.</p><p>No todas las leyes la tienen. El RGPD, la LGPD de Brasil y la ley de Chile la reconocen; la ley mexicana de 2025 no la menciona entre los derechos ARCO.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Pide la copia de tus datos a un servicio que uses y mira qué guarda de ti</h3></div><p>Hazlo con un servicio que ya uses y de cuya cuenta seas dueño. Vas a pedir una copia de <b>tus</b> datos, no de los de nadie más. La exportación puede tardar minutos u horas, y el archivo es grande: guárdalo en un lugar privado y bórralo cuando termines.</p><ol class="steps"><li><span><b>Google:</b> entra a takeout.google.com con tu cuenta. Elige solo uno o dos productos (por ejemplo «Historial de ubicaciones» o «Chrome») en vez de todo y pulsa «Siguiente paso».</span></li><li><span><b>Meta (Facebook o Instagram):</b> en la configuración de tu cuenta busca «Descargar tu información» (está dentro de los ajustes de la cuenta o del «Centro de cuentas»). Elige un rango corto de fechas y el formato HTML o JSON.</span></li><li><span><b>Otra red social o tienda:</b> busca en su ayuda «descargar mis datos», «exportar mis datos» o «solicitud de acceso».</span></li><li><span>Cuando llegue el aviso, descarga el archivo y ábrelo: los formatos suelen ser carpetas con archivos HTML (para leer) o JSON (para programas).</span></li></ol><p><b>Qué observar:</b> qué categorías de datos guarda de ti que no esperabas (búsquedas antiguas, ubicaciones, anuncios que viste, las personas con las que hablaste), desde cuándo y en qué formato. Si te los entregan en una carpeta de archivos legibles, cumplen con la forma de la portabilidad; si no puedes abrir nada, anota que sería una queja.</p></div></section>
+<section><h2>Decisiones automatizadas: el crédito negado por un algoritmo</h2><div class="prose"><p>Imagina que pides un préstamo en línea y la respuesta llega en tres segundos: «Rechazado». Nadie te preguntó nada, y el empleado del banco dice que «el sistema lo decidió». El RGPD (art. 22) da una respuesta: tienes derecho a <b>no ser objeto de una decisión basada únicamente en un tratamiento automatizado</b>, incluida la elaboración de <b>perfiles</b> (<i>profiling</i>), que te afecte jurídicamente o de modo parecido de forma significativa.</p><p>Hay excepciones: si la decisión es necesaria para un contrato, si una ley la autoriza o si diste tu consentimiento explícito. Pero incluso entonces la organización debe dar, como mínimo, el derecho a <b>obtener la intervención de una persona</b>, a <b>expresar tu punto de vista</b> y a <b>impugnar</b> la decisión (art. 22.3). Y el derecho de acceso incluye recibir «información significativa sobre la lógica aplicada» en esas decisiones (art. 15.1.h).</p><p>El Tribunal de Justicia de la Unión Europea aplicó esto al crédito en la sentencia <b>SCHUFA</b> (asunto C-634/21, del 7 de diciembre de 2023): una <b>puntuación crediticia</b> (<i>credit score</i>) calculada automáticamente se considera ella misma una decisión cuando el banco que la recibe se apoya decisivamente en ella para negar el crédito. Es decir, no basta con que «un empleado firme» si en la práctica sigue lo que dice el puntaje.</p><p>Otras leyes hacen algo parecido: la ley mexicana de 2025 permite oponerse a decisiones basadas en tratamiento automatizado que produzcan efectos jurídicos no deseados (art. 26, fracción II); la chilena tiene un artículo propio (el 8 bis); la brasileña da derecho a pedir la <b>revisión</b> de decisiones tomadas solo por tratamiento automatizado (art. 20).</p><p>En la clínica el ejemplo es el de la aseguradora: si un sistema deniega automáticamente la cobertura de un tratamiento, el paciente puede pedir que una persona lo revise y que le expliquen en qué se basó.</p></div></section>
+<section><h2>Cómo se ejerce un derecho: a quién se escribe, qué se pide y qué plazos hay</h2><div class="prose"><p>Ejercer un derecho es más sencillo de lo que parece, y no necesita un abogado.</p><ol class="steps"><li><span><b>A quién:</b> al <b>responsable</b>, no al encargado. En el aviso de privacidad (capítulo 9) debe aparecer un correo, un formulario o el contacto del delegado de protección de datos. Si no lo encuentras, escribe al servicio de atención.</span></li><li><span><b>Qué dices:</b> quién eres, qué derecho ejerces, sobre qué datos o servicio y cómo quieres la respuesta. En México la ley pide además documentos que acrediten tu identidad (art. 28).</span></li><li><span><b>Cómo:</b> por escrito y de forma que puedas <b>demostrar</b> que lo enviaste: correo con fecha, formulario con acuse, carta con recibo. Guarda copia.</span></li><li><span><b>Plazo:</b> corre desde que la organización la recibe. El RGPD da <b>un mes</b>, prorrogable dos más si es complejo o son muchas, avisándote dentro del primer mes (art. 12.3). Otras leyes dan otros plazos.</span></li></ol></div><figure class="fig fig-flujo" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 560" style="min-width:720px" role="img" aria-label="El trámite de una solicitud de acceso en la clínica, con sus plazos. Participantes: el paciente, la recepción o el portal, el delegado de protección de datos y los sistemas de la clínica. Paso 1: el paciente envía la solicitud, que es el día 0. Paso 2: la recepción acusa recibo. Paso 3: la recepción pasa la solicitud al delegado. Paso 4: el delegado verifica la identidad y busca los datos en agenda, facturación, historia clínica y correo. Paso 5: los sistemas devuelven los datos. Paso 6: el delegado responde al paciente con la copia, por un canal seguro. El plazo según el RGPD es un mes desde que se recibe, prorrogable dos meses más si la clínica avisa dentro del primer mes. Si no responde, el paciente puede reclamar ante la autoridad." xmlns="http://www.w3.org/2000/svg"><defs><marker id="10a-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="10a-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="10a-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="10a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">UNA SOLICITUD DE ACCESO, PASO A PASO (RGPD, ARTS. 12 Y 15)</text>
+<rect x="10" y="36" width="160" height="30" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="90" y="56" class="t t-s t-b" text-anchor="middle">Paciente</text>
+<line x1="90" y1="70" x2="90" y2="400" style="stroke:var(--muted);stroke-width:1.4" stroke-dasharray="5 4"/>
+<rect x="190" y="36" width="160" height="30" rx="8" class="caja"/>
+<text x="270" y="56" class="t t-s t-b" text-anchor="middle">Recepción o portal</text>
+<line x1="270" y1="70" x2="270" y2="400" style="stroke:var(--muted);stroke-width:1.4" stroke-dasharray="5 4"/>
+<rect x="370" y="36" width="160" height="30" rx="8" class="caja"/>
+<text x="450" y="56" class="t t-s t-b" text-anchor="middle">Delegado de datos</text>
+<line x1="450" y1="70" x2="450" y2="400" style="stroke:var(--muted);stroke-width:1.4" stroke-dasharray="5 4"/>
+<rect x="550" y="36" width="160" height="30" rx="8" class="caja"/>
+<text x="630" y="56" class="t t-s t-b" text-anchor="middle">Sistemas de la clínica</text>
+<line x1="630" y1="70" x2="630" y2="400" style="stroke:var(--muted);stroke-width:1.4" stroke-dasharray="5 4"/>
+<line x1="93" y1="108" x2="267" y2="108" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#10a-a)"/>
+<text x="180.0" y="100" class="t t-s" text-anchor="middle">Solicitud de acceso (día 0)</text>
+<circle cx="112" cy="126" r="10" class="caja"/>
+<text x="112" y="130" class="t t-s t-b" text-anchor="middle">1</text>
+<line x1="267" y1="148" x2="93" y2="148" style="stroke:var(--muted);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#10a-m)"/>
+<text x="180.0" y="140" class="t t-s" text-anchor="middle">Acuse de recibo</text>
+<circle cx="248" cy="166" r="10" class="caja"/>
+<text x="248" y="170" class="t t-s t-b" text-anchor="middle">2</text>
+<line x1="273" y1="188" x2="447" y2="188" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#10a-m)"/>
+<text x="360.0" y="180" class="t t-s" text-anchor="middle">Pasa la solicitud</text>
+<circle cx="292" cy="206" r="10" class="caja"/>
+<text x="292" y="210" class="t t-s t-b" text-anchor="middle">3</text>
+<line x1="453" y1="228" x2="627" y2="228" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#10a-w)"/>
+<text x="540.0" y="220" class="t t-s" text-anchor="middle">Verifica identidad y busca</text>
+<circle cx="472" cy="246" r="10" class="caja"/>
+<text x="472" y="250" class="t t-s t-b" text-anchor="middle">4</text>
+<line x1="627" y1="268" x2="453" y2="268" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#10a-w)"/>
+<text x="540.0" y="260" class="t t-s" text-anchor="middle">Copia de los datos</text>
+<circle cx="608" cy="286" r="10" class="caja"/>
+<text x="608" y="290" class="t t-s t-b" text-anchor="middle">5</text>
+<line x1="447" y1="330" x2="93" y2="330" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#10a-g)"/>
+<text x="270.0" y="322" class="t t-s" text-anchor="middle">Respuesta con la copia, por canal seguro</text>
+<circle cx="428" cy="348" r="10" class="caja"/>
+<text x="428" y="352" class="t t-s t-b" text-anchor="middle">6</text>
+<rect x="730" y="90" width="150" height="70" rx="8" class="caja"/>
+<text x="805" y="112" class="t t-s t-b" text-anchor="middle">Día 0</text>
+<text x="805" y="130" class="t t-s" text-anchor="middle">llega la solicitud</text>
+<text x="805" y="146" class="t t-s" text-anchor="middle">y empieza el reloj</text>
+<rect x="730" y="175" width="150" height="120" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="805" y="197" class="t t-s t-b" text-anchor="middle">Trabajo interno</text>
+<text x="805" y="215" class="t t-s" text-anchor="middle">identidad, búsqueda</text>
+<text x="805" y="231" class="t t-s" text-anchor="middle">en todos los sistemas,</text>
+<text x="805" y="247" class="t t-s" text-anchor="middle">tachar datos de</text>
+<text x="805" y="263" class="t t-s" text-anchor="middle">terceros</text>
+<rect x="730" y="310" width="150" height="70" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="805" y="332" class="t t-s t-b" text-anchor="middle">Respuesta</text>
+<text x="805" y="350" class="t t-s" text-anchor="middle">a más tardar en</text>
+<text x="805" y="366" class="t t-s" text-anchor="middle">un mes</text>
+<text x="20" y="428" class="t t-xs t-b t-m" text-anchor="start">EL RELOJ DEL RGPD (ART. 12.3)</text>
+<rect x="40" y="440" width="273" height="26" rx="4" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<rect x="313" y="440" width="547" height="26" rx="4" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="176" y="458" class="t t-s t-b" text-anchor="middle">1 mes: plazo normal</text>
+<text x="586" y="458" class="t t-s" text-anchor="middle">+2 meses si es complejo o son muchas solicitudes (avisando dentro del primer mes)</text>
+<text x="40" y="486" class="t t-s" text-anchor="start">día 0</text>
+<text x="313" y="486" class="t t-s" text-anchor="middle">mes 1</text>
+<text x="860" y="486" class="t t-s" text-anchor="end">mes 3</text>
+<rect x="20" y="502" width="860" height="44" rx="8" class="caja"/>
+<text x="450" y="520" class="t t-s" text-anchor="middle">Si la clínica no responde, o niega sin explicar, debe informar de la posibilidad de reclamar ante la autoridad (art. 12.4).</text>
+<text x="450" y="537" class="t t-s t-m" text-anchor="middle">Otras leyes fijan otros plazos: la figura 3 los compara. La respuesta es gratuita (art. 12.5).</text>
+</svg></div><figcaption><b>El trámite de una solicitud de acceso en la clínica.</b> Seis pasos entre el paciente, la recepción o el portal, el delegado y los sistemas: solicitud (día 0), acuse de recibo, el delegado recibe la solicitud, verifica la identidad y busca los datos, los sistemas devuelven una copia y el delegado responde por un canal seguro. Abajo, el reloj del RGPD: un mes de plazo normal y dos más de prórroga si la clínica avisa a tiempo.</figcaption></figure><div class="prose"><p>Esta tabla resume plazos de varias leyes. Fíjate en la unidad: <b>días hábiles</b>, <b>días corridos</b> o <b>meses</b> no se cuentan igual.</p><div class="tbl"><table><thead><tr><th>Ley</th><th>Plazo para responder</th><th>Fuente</th></tr></thead><tbody><tr><td>RGPD (Unión Europea)</td><td>1 mes, prorrogable 2 meses</td><td>art. 12.3</td></tr><tr><td>México (ley de 2025)</td><td>20 días para comunicar la decisión y 15 para hacerla efectiva; ampliables una vez por igual periodo</td><td>art. 31</td></tr><tr><td>Colombia (Ley 1581 de 2012)</td><td>Consultas: 10 días hábiles, más 5. Reclamos: 15 días hábiles, más 8</td><td>arts. 14 y 15</td></tr><tr><td>Brasil (LGPD)</td><td>Acceso inmediato en formato simplificado, o declaración completa en hasta 15 días</td><td>art. 19</td></tr><tr><td>Argentina (Ley 25.326)</td><td>Acceso: 10 días corridos</td><td>art. 14</td></tr><tr><td>Chile (Ley 21.719)</td><td>30 días corridos, prorrogables una vez por 30 más</td><td>art. 11</td></tr><tr><td>California (CCPA)</td><td>45 días, prorrogables 45 más</td><td>sec. 1798.130</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:720px" role="img" aria-label="Plazos para responder una solicitud de derechos en seis leyes, con barras en días aproximados. RGPD: un mes, prorrogable dos meses más. México: 20 días para decidir y 15 para cumplir, ampliables una vez. Brasil: 15 días para la declaración completa de acceso. Chile: 30 días corridos, prorrogables otros 30. Colombia: consultas 10 días hábiles, más 5; reclamos 15 días hábiles, más 8. Argentina: 10 días corridos para el acceso. California: 45 días, más 45. Los días hábiles se convirtieron a días corridos de forma aproximada y el mes del RGPD a 30 días." xmlns="http://www.w3.org/2000/svg"><defs><marker id="10c-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="10c-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="10c-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="10c-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">PLAZOS PARA RESPONDER, EN DÍAS APROXIMADOS (BARRA CLARA: PRÓRROGA)</text>
+<text x="20" y="66" class="t t-s t-b" text-anchor="start">RGPD (UE), art. 12.3</text>
+<rect x="250" y="50" width="189" height="24" rx="3" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<rect x="439" y="50" width="378" height="24" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="825.0" y="67" class="t t-s" text-anchor="start">1 mes + 2 meses</text>
+<text x="20" y="108" class="t t-s t-b" text-anchor="start">México, art. 31</text>
+<rect x="250" y="92" width="126" height="24" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<rect x="376" y="92" width="94" height="24" rx="3" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<rect x="470" y="92" width="220" height="24" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="699.0" y="109" class="t t-s" text-anchor="start">20 + 15 días; ampliable una vez</text>
+<text x="20" y="150" class="t t-s t-b" text-anchor="start">Brasil, LGPD art. 19</text>
+<rect x="250" y="134" width="94" height="24" rx="3" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="352.5" y="151" class="t t-s" text-anchor="start">15 días (acceso completo)</text>
+<text x="20" y="192" class="t t-s t-b" text-anchor="start">Chile, Ley 21.719</text>
+<rect x="250" y="176" width="189" height="24" rx="3" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<rect x="439" y="176" width="189" height="24" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="636.0" y="193" class="t t-s" text-anchor="start">30 + 30 días corridos</text>
+<text x="20" y="234" class="t t-s t-b" text-anchor="start">Colombia: consultas</text>
+<rect x="250" y="218" width="88" height="24" rx="3" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<rect x="338" y="218" width="44" height="24" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="390.3" y="235" class="t t-s" text-anchor="start">10 + 5 días hábiles</text>
+<text x="20" y="276" class="t t-s t-b" text-anchor="start">Colombia: reclamos</text>
+<rect x="250" y="260" width="132" height="24" rx="3" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<rect x="382" y="260" width="69" height="24" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="459.59999999999997" y="277" class="t t-s" text-anchor="start">15 + 8 días hábiles</text>
+<text x="20" y="318" class="t t-s t-b" text-anchor="start">Argentina, acceso</text>
+<rect x="250" y="302" width="63" height="24" rx="3" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="321.0" y="319" class="t t-s" text-anchor="start">10 días corridos</text>
+<text x="20" y="360" class="t t-s t-b" text-anchor="start">California, CCPA</text>
+<rect x="250" y="344" width="284" height="24" rx="3" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<rect x="534" y="344" width="284" height="24" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="825.0" y="361" class="t t-s" text-anchor="start">45 + 45 días</text>
+<line x1="250" y1="392" x2="817.0" y2="392" style="stroke:var(--muted);stroke-width:1"/>
+<line x1="250.0" y1="388" x2="250.0" y2="396" style="stroke:var(--muted);stroke-width:1"/>
+<text x="250.0" y="410" class="t t-xs" text-anchor="middle">0</text>
+<line x1="439.0" y1="388" x2="439.0" y2="396" style="stroke:var(--muted);stroke-width:1"/>
+<text x="439.0" y="410" class="t t-xs" text-anchor="middle">30 días</text>
+<line x1="628.0" y1="388" x2="628.0" y2="396" style="stroke:var(--muted);stroke-width:1"/>
+<text x="628.0" y="410" class="t t-xs" text-anchor="middle">60 días</text>
+<line x1="817.0" y1="388" x2="817.0" y2="396" style="stroke:var(--muted);stroke-width:1"/>
+<text x="817.0" y="410" class="t t-xs" text-anchor="middle">90 días</text>
+<rect x="20" y="424" width="860" height="36" rx="8" class="caja"/>
+<text x="450" y="440" class="t t-s" text-anchor="middle">Las barras no se comparan al día: hay días hábiles, corridos y meses. Cuenta siempre desde que la solicitud llega completa.</text>
+<text x="450" y="454" class="t t-s t-m" text-anchor="middle">Azul: en México el primer plazo es para decidir; el verde, para hacer efectiva la decisión.</text>
+</svg></div><figcaption><b>Plazos de seis leyes, en días aproximados.</b> Barras verdes para el plazo normal y claras para la prórroga. En México, el azul marca el plazo para decidir y el verde, el de hacer efectiva la decisión. Los días hábiles de Colombia y el mes del RGPD están convertidos a días corridos de forma aproximada: las barras no se comparan al día.</figcaption></figure><div class="prose"><p><b>Tecnología para esto.</b> Las organizaciones grandes manejan las solicitudes con herramientas de <b>gestión de solicitudes de titulares</b> (<i>data subject access request tools</i>, DSAR), como las de OneTrust o Transcend: reciben la petición, verifican la identidad, reparten tareas entre los sistemas y cuentan el plazo. Del lado del usuario, la señal <b>Global Privacy Control</b> (GPC) que envían algunos navegadores y extensiones le dice a cada sitio, de una vez, que no quieres que vendan o compartan tus datos; California exige respetarla.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Redacta una solicitud de acceso con una plantilla guiada y mira cómo la recibe y la tramita la clínica, paso a paso y con los plazos</h3></div><p class="hint">Elige el derecho, la ley que se aplicaría, qué pides y cómo te identificas. El laboratorio escribe la solicitud y, al enviarla, avanza paso a paso por la clínica con la fecha de cada paso y el límite que corresponde a esa ley. Prueba a enviarla sin acreditar tu identidad y a hacer que la clínica conteste tarde.</p><style>
+[id="10-lab-1"] .pd10l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="10-lab-1"] .pd10l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="10-lab-1"] .opciones input[type=text],[id="10-lab-1"] .opciones input[type=date]{font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%;min-width:0}
+[id="10-lab-1"] .pd10l1-chk{display:grid;gap:4px;font:500 .86rem var(--f-display);margin-top:8px}
+[id="10-lab-1"] .pd10l1-chk label{display:flex;gap:8px;align-items:center}
+[id="10-lab-1"] .pd10l1-carta{white-space:pre-wrap;font:500 .82rem/1.5 var(--f-mono);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;overflow-wrap:anywhere}
+[id="10-lab-1"] .pd10l1-sv{overflow-x:auto;max-width:100%}
+[id="10-lab-1"] svg.pd10l1-svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--f-display)}
+[id="10-lab-1"] .pd10l1-tx{fill:var(--ink);font:600 11px var(--f-display)}
+[id="10-lab-1"] .pd10l1-ts{fill:var(--muted);font:500 10px var(--f-display)}
+[id="10-lab-1"] .pd10l1-b1{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+[id="10-lab-1"] .pd10l1-b2{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5}
+[id="10-lab-1"] .pd10l1-b0{fill:var(--paper);stroke:var(--line);stroke-width:1.2}
+[id="10-lab-1"] .pd10l1-lis{list-style:none;margin:0;padding:0;font:500 .83rem/1.4 var(--f-display);display:grid;gap:4px}
+[id="10-lab-1"] .pd10l1-lis li{padding:4px 8px;border-radius:6px;background:var(--paper)}
+[id="10-lab-1"] .pd10l1-lis li.ok{background:var(--good-soft)}
+[id="10-lab-1"] .pd10l1-lis li.mal{background:var(--warm-soft)}
+[id="10-lab-1"] .pd10l1-lis li.act{outline:2px solid var(--accent)}
+</style>
+<div class="opciones">
+  <label>Ley que se aplicaría
+    <select id="pd10l1-ley">
+      <option value="ue" selected>RGPD (si la clínica estuviera en la Unión Europea)</option>
+      <option value="mx">México (ley de 2025)</option>
+      <option value="co">Colombia (Ley 1581 de 2012)</option>
+      <option value="br">Brasil (LGPD)</option>
+      <option value="cl">Chile (Ley 21.719)</option>
+    </select>
+  </label>
+  <label>Derecho que ejerces
+    <select id="pd10l1-der">
+      <option value="acceso" selected>Acceso</option>
+      <option value="rectificacion">Rectificación</option>
+      <option value="supresion">Supresión o cancelación</option>
+      <option value="oposicion">Oposición</option>
+      <option value="portabilidad">Portabilidad</option>
+    </select>
+  </label>
+  <label>Cómo acreditas quién eres
+    <select id="pd10l1-id"><option value="portal" selected>Entro al portal con mi contraseña y segundo factor</option><option value="cedula">Adjunto copia de mi cédula</option><option value="nada">No acredito mi identidad</option></select>
+  </label>
+  <label>Por dónde la envías
+    <select id="pd10l1-canal"><option value="el portal de pacientes" selected>Portal de pacientes</option><option value="correo electrónico a privacidad@clinica.ejemplo.com">Correo electrónico</option><option value="la recepción, en papel">Recepción, en papel</option></select>
+  </label>
+  <label>Fecha de envío
+    <input type="date" id="pd10l1-fec" value="2026-12-14" min="2026-01-01" max="2027-12-31">
+  </label>
+  <label>Cómo contesta la clínica
+    <select id="pd10l1-resp"><option value="tiempo" selected>A tiempo</option><option value="prorroga">Pide prórroga y contesta dentro de ella</option><option value="tarde">No contesta a tiempo</option></select>
+  </label>
+</div>
+<div class="pd10l1-caja" style="margin-top:12px">
+  <span class="pd10l1-rot">Qué pides</span>
+  <div class="pd10l1-chk" id="pd10l1-chk" role="group" aria-label="Qué incluye tu solicitud de acceso"></div>
+  <label style="display:grid;gap:4px;margin-top:8px;font:600 .82rem var(--f-display);color:var(--muted)">Detalle de lo que pides (puedes editarlo)
+    <input type="text" id="pd10l1-det" maxlength="120" style="font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%">
+  </label>
+</div>
+<div class="pd10l1-caja" style="margin-top:12px"><span class="pd10l1-rot">Tu solicitud, redactada</span><pre class="pd10l1-carta" id="pd10l1-carta"></pre></div>
+<div class="btns" role="group" aria-label="Control de los pasos" style="margin-top:12px">
+  <button type="button" class="primary" id="pd10l1-paso">Enviar y avanzar un paso</button>
+  <button type="button" id="pd10l1-todo">Todos los pasos</button>
+  <button type="button" id="pd10l1-rs">Reiniciar</button>
+</div>
+<div class="pd10l1-caja" style="margin-top:12px"><span class="pd10l1-rot">El reloj de la solicitud</span><div class="pd10l1-sv"><svg id="pd10l1-svg" class="pd10l1-svg" viewBox="0 0 640 130" role="img" aria-label="Línea de tiempo con la fecha de recepción, el plazo normal, la prórroga posible y el día en que la clínica responde"></svg></div></div>
+<div class="pd10l1-caja" style="margin-top:12px"><span class="pd10l1-rot">Qué hace la clínica</span><ul class="pd10l1-lis" id="pd10l1-lis"></ul></div>
+<div class="readout texto" id="pd10l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Simulación con fechas de calendario sin festivos: los días hábiles de Colombia se cuentan de lunes a viernes. La ley mexicana dice «veinte días» sin precisar si son hábiles: aquí se cuentan corridos. En Brasil la ley numérica es solo para el acceso. Chile: la ley rige desde el 15-10-2027. No es asesoría legal.</p></div></section>
+<section><h2>Si no te responden: la autoridad de protección de datos</h2><div class="prose"><p>Si la organización no responde dentro del plazo, responde mal o niega sin motivo, el camino sigue. El RGPD obliga a quien niega una solicitud a informar de <b>la posibilidad de presentar una reclamación ante una autoridad de control y de ejercitar acciones judiciales</b> (art. 12.4). Cada país tiene su <b>autoridad de protección de datos</b> (<i>data protection authority</i>): un organismo público con potestad de investigar y multar.</p><p>- <b>Unión Europea:</b> la autoridad de cada país (en España, la AEPD; en Francia, la CNIL; en Irlanda, la Comisión de Protección de Datos, DPC). - <b>México:</b> la Secretaría Anticorrupción y Buen Gobierno, que asumió estas funciones del extinto INAI (la ley de 2025 la nombra). - <b>Colombia:</b> la Superintendencia de Industria y Comercio (SIC). - <b>Brasil:</b> la ANPD, Autoridad Nacional de Protección de Datos, hoy con rango de agencia. - <b>Argentina:</b> la Agencia de Acceso a la Información Pública (AAIP). - <b>Chile:</b> la Agencia de Protección de Datos Personales. Empezará a funcionar cuando entre en vigor la Ley 21.719, el 15 de octubre de 2027, tras el aplazamiento de 2026. - Plazo para reclamar: <b>30 días hábiles</b> desde que te respondan que no o venza el plazo de respuesta. - Dónde está escrito: arts. 11 y 41 de la Ley 19.628, tal como la modifica la Ley 21.719. - <b>Perú:</b> la Autoridad Nacional de Protección de Datos Personales, a cargo del Ministerio de Justicia.</p><p>Además de la autoridad, varios países tienen una <b>acción de <i>habeas data</b></i> (capítulo 11): un recurso judicial rápido para obtener acceso o corrección de tus datos. Y si te causaron un daño, puedes pedir una indemnización.</p><p><b>Qué llevar a la reclamación:</b> tu solicitud con su fecha, la respuesta (o la prueba de que no la hubo), y qué quieres que ordene la autoridad. Tu reclamación no cuesta y la autoridad debe informarte del avance.</p></div></section>
+<section><h2>Del otro lado: cómo responde la clínica una solicitud sin entregar datos a quien no es</h2><div class="prose"><p>Imagina ahora que eres el delegado de protección de datos de la clínica. Llega un correo: «Soy el paciente P-0107, mándenme toda mi historia clínica». Podría ser verdad. También podría ser un familiar curioso, un empleador, una expareja o alguien que sigue el fraude del capítulo 8. <b>Entregar datos de salud a quien no es</b> es una brecha de datos, así que la clínica debe equilibrar dos deberes: responder a tiempo y no regalar los datos.</p><ol class="steps"><li><span><b>Verificar la identidad.</b> Si hay dudas razonables, la ley permite pedir información adicional (art. 12.6). La forma más segura es que el paciente entre al <b>portal</b> (<code>portal.clinica.ejemplo.com</code>) con su contraseña y su segundo factor (capítulo 7), o que presente su cédula en la recepción. Pedir más de lo necesario también es un error: no hace falta una copia de la cédula si ya se verificó con el portal.</span></li><li><span><b>Verificar con quién se habla.</b> Un familiar o un abogado necesita un poder o una prueba de representación. Sin ella, la clínica niega y explica el motivo y la vía de reclamar.</span></li><li><span><b>Buscar en todos los sistemas.</b> Agenda, facturación, historia clínica, correo, recordatorios: el derecho de acceso cubre todo lo que la clínica tiene del paciente, no solo la historia.</span></li><li><span><b>Tachar lo de terceros.</b> Si en un documento aparece otro paciente o el nombre de un empleado, la copia no puede afectar sus derechos (art. 15.4).</span></li><li><span><b>Entregar con seguridad.</b> Por el portal, o en un archivo cifrado con la clave enviada por otro canal (capítulo 5). Nada de correo sin protección.</span></li><li><span><b>Registrar.</b> Fecha de la solicitud, quién la hizo, qué se entregó y cuándo. Es la <b>responsabilidad proactiva</b> del capítulo 9 en acción.</span></li></ol></div><figure class="fig fig-flujo" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 560" style="min-width:720px" role="img" aria-label="Cómo responde la clínica una solicitud sin entregar datos a quien no es. Llega una solicitud. Primero se verifica la identidad: si no se puede, se pide la cédula o se hace entrar al portal con segundo factor. Luego se mira si quien pide quiere sus datos o los de otra persona: si son de otra persona, se pide un poder o prueba de representación y, sin ella, se niega explicando. Después se revisa si los documentos incluyen datos de terceros, como otro paciente, y se tachan. La copia se entrega por el portal o cifrada, con la clave por otro canal. Al final se registra la solicitud, qué se entregó y cuándo." xmlns="http://www.w3.org/2000/svg"><defs><marker id="10d-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="10d-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="10d-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="10d-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">DEL OTRO LADO: RESPONDER SIN ENTREGAR DATOS A QUIEN NO ES</text>
+<rect x="150" y="40" width="300" height="52" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="300.0" y="59" class="t t-s t-b" text-anchor="middle">Llega una solicitud de derechos</text>
+<text x="300.0" y="76" class="t t-s" text-anchor="middle">por el portal, el correo o la recepción</text>
+<rect x="150" y="118" width="300" height="60" rx="8" class="caja"/>
+<text x="300.0" y="137" class="t t-s t-b" text-anchor="middle">¿Se verificó quién escribe?</text>
+<text x="300.0" y="154" class="t t-s" text-anchor="middle">art. 12.6: pedir lo necesario</text>
+<rect x="150" y="204" width="300" height="60" rx="8" class="caja"/>
+<text x="300.0" y="223" class="t t-s t-b" text-anchor="middle">¿Pide sus datos o los de otra persona?</text>
+<text x="300.0" y="240" class="t t-s" text-anchor="middle">un familiar, un abogado, un empleador</text>
+<rect x="150" y="290" width="300" height="60" rx="8" class="caja"/>
+<text x="300.0" y="309" class="t t-s t-b" text-anchor="middle">¿Hay datos de terceros en la copia?</text>
+<text x="300.0" y="326" class="t t-s" text-anchor="middle">otro paciente, otro empleado</text>
+<rect x="150" y="376" width="300" height="60" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="300.0" y="395" class="t t-s t-b" text-anchor="middle">Entregar la copia</text>
+<text x="300.0" y="412" class="t t-s" text-anchor="middle">por el portal o cifrada;</text>
+<text x="300.0" y="428" class="t t-s" text-anchor="middle">la clave, por otro canal</text>
+<rect x="150" y="462" width="300" height="60" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="300.0" y="481" class="t t-s t-b" text-anchor="middle">Registrar la solicitud</text>
+<text x="300.0" y="498" class="t t-s" text-anchor="middle">fecha, qué se entregó y a quién</text>
+<line x1="300.0" y1="92" x2="300.0" y2="118" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#10d-m)"/>
+<line x1="300.0" y1="178" x2="300.0" y2="204" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#10d-m)"/>
+<line x1="300.0" y1="264" x2="300.0" y2="290" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#10d-m)"/>
+<line x1="300.0" y1="350" x2="300.0" y2="376" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#10d-m)"/>
+<line x1="300.0" y1="436" x2="300.0" y2="462" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#10d-m)"/>
+<text x="308.0" y="111" class="t t-xs" text-anchor="start">sí</text>
+<text x="308.0" y="197" class="t t-xs" text-anchor="start">sus datos</text>
+<text x="308.0" y="283" class="t t-xs" text-anchor="start">no</text>
+<rect x="560" y="112" width="320" height="72" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="720.0" y="131" class="t t-s t-b" text-anchor="middle">No: pedir más</text>
+<text x="720.0" y="148" class="t t-s" text-anchor="middle">cédula, o entrar al portal con segundo</text>
+<text x="720.0" y="164" class="t t-s" text-anchor="middle">factor; el plazo corre desde que</text>
+<text x="720.0" y="180" class="t t-s" text-anchor="middle">esté claro quién pide</text>
+<line x1="450" y1="148" x2="560" y2="148" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#10d-w)"/>
+<rect x="560" y="198" width="320" height="72" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="720.0" y="217" class="t t-s t-b" text-anchor="middle">De otra persona: pedir poder</text>
+<text x="720.0" y="234" class="t t-s" text-anchor="middle">poder escrito o prueba de representación;</text>
+<text x="720.0" y="250" class="t t-s" text-anchor="middle">sin ellos, negar y explicar el motivo</text>
+<text x="720.0" y="266" class="t t-s" text-anchor="middle">y la vía de reclamar</text>
+<line x1="450" y1="234" x2="560" y2="234" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#10d-w)"/>
+<rect x="560" y="284" width="320" height="72" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="720.0" y="303" class="t t-s t-b" text-anchor="middle">Sí: tachar esos datos</text>
+<text x="720.0" y="320" class="t t-s" text-anchor="middle">la copia no puede afectar los</text>
+<text x="720.0" y="336" class="t t-s" text-anchor="middle">derechos de otros (art. 15.4)</text>
+<line x1="450" y1="320" x2="560" y2="320" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#10d-w)"/>
+<text x="580" y="142" class="t t-xs" text-anchor="middle">no</text>
+<text x="580" y="228" class="t t-xs" text-anchor="middle">de otra persona</text>
+<text x="580" y="314" class="t t-xs" text-anchor="middle">sí</text>
+<rect x="560" y="376" width="320" height="146" rx="8" class="caja"/>
+<text x="720" y="398" class="t t-s t-b" text-anchor="middle">Por qué importa</text>
+<text x="720" y="420" class="t t-s" text-anchor="middle">Entregar la historia clínica a un impostor</text>
+<text x="720" y="438" class="t t-s" text-anchor="middle">es una brecha de datos: el engaño del</text>
+<text x="720" y="456" class="t t-s" text-anchor="middle">capítulo 8 también llama por teléfono.</text>
+<text x="720" y="474" class="t t-s" text-anchor="middle">Pedir pruebas no es obstaculizar: es</text>
+<text x="720" y="492" class="t t-s" text-anchor="middle">cumplir el principio de seguridad.</text>
+</svg></div><figcaption><b>Responder sin regalar datos.</b> Cuatro decisiones: ¿está verificada la identidad?; ¿pide sus datos o los de otra persona?; ¿la copia incluye datos de terceros?; ¿se entrega por un canal seguro? Cada «no» tiene su acción: pedir más datos, pedir un poder, tachar o cambiar de canal. Al final se registra todo.</figcaption></figure><div class="prose"><p>El mismo cuidado vale para la <b>supresión</b>. Si un paciente pide que lo borren, la clínica no puede simplemente apretar un botón: algunos datos se pueden borrar ya, otros están sujetos a plazos legales y otros están en copias de seguridad. Se notifica además a los destinatarios a quienes se comunicaron (art. 19). La mexicana la llama <b>cancelación</b> y exige un <b>periodo de bloqueo</b> antes de suprimir (art. 24), y la chilena reconoce el <b>bloqueo</b> como derecho aparte.</p></div><figure class="fig fig-esquema" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 580" style="min-width:720px" role="img" aria-label="Qué pasa con los datos del paciente P-0042 cuando pide que lo borren. Se borran hoy: la lista de promociones, los recordatorios por SMS y los mensajes sueltos del correo. Se cancelan las citas futuras de la agenda y las pasadas quedan ligadas a la historia clínica. Se conservan bloqueados: la facturación diez años y la historia clínica quince años desde la última atención, porque una ley o la norma de salud lo exigen. Las copias de seguridad conservan el dato hasta que la copia rota, 30 días en el ejemplo. El registro de accesos se conserva por seguridad. Además se avisa a los destinatarios, como la aseguradora, de lo que se borró." xmlns="http://www.w3.org/2000/svg"><defs><marker id="10e-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="10e-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="10e-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="10e-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">BORRAR DE VERDAD: EL DATO DE P-0042 EN CADA LUGAR (RGPD, ARTS. 17 Y 19)</text>
+<rect x="20" y="200" width="200" height="130" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="120.0" y="223" class="t t-s t-b" text-anchor="middle">Paciente P-0042</text>
+<text x="120.0" y="241" class="t t-s" text-anchor="middle">Pide la supresión</text>
+<text x="120.0" y="258" class="t t-s" text-anchor="middle">de todos sus datos</text>
+<text x="120" y="300" class="t t-s" text-anchor="middle">Un mes para responder</text>
+<rect x="300" y="38" width="580" height="52" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="316" y="60" class="t t-s t-b" text-anchor="start">Lista de promociones</text>
+<text x="316" y="78" class="t t-s" text-anchor="start">se borra hoy: retira el sí</text>
+<line x1="222" y1="265" x2="298" y2="64" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#10e-m)"/>
+<rect x="300" y="100" width="580" height="52" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="316" y="122" class="t t-s t-b" text-anchor="start">Recordatorios por SMS</text>
+<text x="316" y="140" class="t t-s" text-anchor="start">se borran hoy</text>
+<line x1="222" y1="265" x2="298" y2="126" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#10e-m)"/>
+<rect x="300" y="162" width="580" height="52" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="316" y="184" class="t t-s t-b" text-anchor="start">Correo</text>
+<text x="316" y="202" class="t t-s" text-anchor="start">se borran los mensajes sueltos</text>
+<line x1="222" y1="265" x2="298" y2="188" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#10e-m)"/>
+<rect x="300" y="224" width="580" height="52" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="316" y="246" class="t t-s t-b" text-anchor="start">Agenda</text>
+<text x="316" y="264" class="t t-s" text-anchor="start">cita futura cancelada; pasadas ligadas a la historia</text>
+<line x1="222" y1="265" x2="298" y2="250" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#10e-m)"/>
+<rect x="300" y="286" width="580" height="52" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="316" y="308" class="t t-s t-b" text-anchor="start">Facturación (Nube Ejemplo)</text>
+<text x="316" y="326" class="t t-s" text-anchor="start">se conserva bloqueada 10 años (ley)</text>
+<line x1="222" y1="265" x2="298" y2="312" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#10e-m)"/>
+<rect x="300" y="348" width="580" height="52" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="316" y="370" class="t t-s t-b" text-anchor="start">Historia clínica</text>
+<text x="316" y="388" class="t t-s" text-anchor="start">se conserva 15 años; acceso restringido</text>
+<line x1="222" y1="265" x2="298" y2="374" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#10e-m)"/>
+<rect x="300" y="410" width="580" height="52" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="316" y="432" class="t t-s t-b" text-anchor="start">Copias de seguridad</text>
+<text x="316" y="450" class="t t-s" text-anchor="start">desaparece al rotar la copia (30 días)</text>
+<line x1="222" y1="265" x2="298" y2="436" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#10e-m)"/>
+<rect x="300" y="472" width="580" height="52" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="316" y="494" class="t t-s t-b" text-anchor="start">Registro de accesos</text>
+<text x="316" y="512" class="t t-s" text-anchor="start">se conserva por seguridad</text>
+<line x1="222" y1="265" x2="298" y2="498" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#10e-m)"/>
+<rect x="20" y="400" width="200" height="150" rx="8" class="caja"/>
+<text x="120" y="424" class="t t-s t-b" text-anchor="middle">Leyenda</text>
+<rect x="36" y="440" width="18" height="16" rx="3" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="64" y="453" class="t t-s" text-anchor="start">se borra ya</text>
+<rect x="36" y="468" width="18" height="16" rx="3" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="64" y="481" class="t t-s" text-anchor="start">desaparece solo</text>
+<rect x="36" y="496" width="18" height="16" rx="3" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="64" y="509" class="t t-s" text-anchor="start">se conserva, con razón</text>
+<text x="120" y="535" class="t t-xs" text-anchor="middle">Se avisa a los destinatarios (art. 19)</text>
+</svg></div><figcaption><b>El dato de P-0042 en cada lugar tras pedir que lo borren.</b> En verde, lo que se borra ya (promociones, SMS, mensajes de correo); en azul, lo que desaparece solo al rotar la copia de seguridad (30 días en el ejemplo); en rojo claro, lo que se conserva con una razón: facturación por la ley tributaria, historia clínica por la norma de salud, registro de accesos por seguridad. La clínica además avisa a los destinatarios.</figcaption></figure><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Borrar de verdad: un paciente pide que lo borren y se sigue su dato por la agenda, la facturación, las copias y el correo</h3></div><p class="hint">Cambia las condiciones del paciente (si tiene facturas vigentes, atenciones recientes, un reclamo abierto, si aceptó las promociones, cada cuánto rota la copia de seguridad) y avanza con «Paso» por los sistemas de la clínica. En cada lugar verás si el dato se borra hoy, se conserva con su razón o desaparece cuando rote la copia.</p><style>
+[id="10-lab-2"] .pd10l2-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="10-lab-2"] .pd10l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="10-lab-2"] .pd10l2-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 14px;font:500 .86rem var(--f-display)}
+[id="10-lab-2"] .pd10l2-chk label{display:flex;gap:8px;align-items:center}
+[id="10-lab-2"] .pd10l2-sv{overflow-x:auto;max-width:100%}
+[id="10-lab-2"] svg.pd10l2-svg{display:block;width:100%;min-width:600px;height:auto;font-family:var(--f-display)}
+[id="10-lab-2"] .pd10l2-r{fill:var(--paper);stroke:var(--line);stroke-width:1.2}
+[id="10-lab-2"] .pd10l2-r.g{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+[id="10-lab-2"] .pd10l2-r.w{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6}
+[id="10-lab-2"] .pd10l2-r.a{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+[id="10-lab-2"] .pd10l2-r.act{stroke-width:3}
+[id="10-lab-2"] .pd10l2-p{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+[id="10-lab-2"] .pd10l2-tn{fill:var(--ink);font:700 11.5px var(--f-display)}
+[id="10-lab-2"] .pd10l2-ts{fill:var(--muted);font:500 10.5px var(--f-display)}
+[id="10-lab-2"] .pd10l2-ln{stroke:var(--line);stroke-width:1.2;fill:none}
+[id="10-lab-2"] .pd10l2-ln.on{stroke:var(--muted)}
+[id="10-lab-2"] .pd10l2-cnt{display:flex;flex-wrap:wrap;gap:8px 18px;font:600 .86rem var(--f-display)}
+[id="10-lab-2"] .pd10l2-cnt span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<div class="pd10l2-caja">
+  <span class="pd10l2-rot">Cómo es el paciente P-0042 que pide que lo borren</span>
+  <div class="pd10l2-chk" role="group" aria-label="Condiciones del paciente">
+    <label><input type="checkbox" id="pd10l2-c1" checked> Tiene facturas de los últimos 10 años</label>
+    <label><input type="checkbox" id="pd10l2-c2" checked> Tiene atenciones de los últimos 15 años</label>
+    <label><input type="checkbox" id="pd10l2-c3" checked> Había aceptado recibir promociones</label>
+    <label><input type="checkbox" id="pd10l2-c4"> Hay un reclamo o un juicio abierto</label>
+  </div>
+  <div class="ctls" style="margin-top:10px"><div class="ctl"><label for="pd10l2-rot">Las copias de seguridad rotan cada <output id="pd10l2-rotv" for="pd10l2-rot">30 días</output></label><input type="range" id="pd10l2-rot" min="7" max="365" step="1" value="30"></div></div>
+</div>
+<div class="btns" role="group" aria-label="Control de los pasos" style="margin-top:12px">
+  <button type="button" class="primary" id="pd10l2-paso">Paso</button>
+  <button type="button" id="pd10l2-todo">Todos los pasos</button>
+  <button type="button" id="pd10l2-rs">Reiniciar</button>
+</div>
+<div class="pd10l2-caja" style="margin-top:12px"><span class="pd10l2-rot">Dónde está el dato y qué pasa con él</span><div class="pd10l2-sv"><svg id="pd10l2-svg" class="pd10l2-svg" viewBox="0 0 700 462" role="img" aria-label="El paciente P-0042 a la izquierda y ocho lugares de la clínica a la derecha; cada lugar se colorea al avanzar: verde si el dato se borra hoy, azul si desaparece cuando rote la copia, rojo claro si se conserva con una razón"></svg></div></div>
+<div class="pd10l2-caja" style="margin-top:12px"><div class="pd10l2-cnt" id="pd10l2-cnt"></div></div>
+<div class="readout texto" id="pd10l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Plazos de la clínica de ejemplo (10 y 15 años) inventados para el curso: cada país fija los suyos. El diseño sigue el artículo 17 del RGPD (con sus excepciones del 17.3) y el aviso a destinatarios del artículo 19. No es asesoría legal.</p></div><div class="ml"><b>En la práctica</b><p>Una clínica que recibe pocas solicitudes al año puede llevar un cuaderno: una fila por solicitud, con la fecha de llegada, el derecho pedido, quién verificó la identidad, la fecha de respuesta y qué se entregó. Cuando son decenas al mes, conviene una herramienta de gestión de solicitudes. En los dos casos lo importante es contar el plazo desde el primer día y guardar la prueba de lo que se contestó. Es lo que el delegado enseña al personal de recepción: «si alguien pide sus datos, anota la fecha y avísame hoy».</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p>Tus datos siguen siendo tuyos: puedes saber quién los tiene, corregirlos, llevártelos y, según el caso, pedir que los borren. No necesitas abogado: escribe al responsable, guarda la prueba, cuenta el plazo y, si no responden, reclama ante la autoridad. Del otro lado, quien responde debe cumplir en el plazo <b>y</b> verificar que habla con la persona correcta. En el capítulo 11 verás cómo cambian estas reglas de un país a otro.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre pedir acceso y pedir portabilidad?</summary><p>El acceso te da una copia y te permite saber para qué se usan tus datos y con quién se comparten; la portabilidad te da los datos que tú entregaste en un formato que un programa pueda leer, para llevarlos a otro servicio.</p></details><details><summary>En el caso Google Spain, ¿qué tuvo que hacer el buscador y qué no tuvo que hacer el periódico?</summary><p>El buscador tuvo que dejar de mostrar el resultado cuando alguien buscaba el nombre de la persona; el periódico no tuvo que borrar su anuncio, que siguió existiendo.</p></details><details><summary>Un banco te niega un crédito sin que ninguna persona lo revise. ¿Qué derecho te asiste en el RGPD?</summary><p>A no ser objeto de una decisión basada únicamente en un tratamiento automatizado, y, aun cuando se permita, a pedir la intervención de una persona, expresar tu punto de vista e impugnarla.</p></details><details><summary>¿Por qué la clínica puede negarse a borrar las facturas de un paciente que pide la supresión?</summary><p>Porque una ley la obliga a conservarlas un tiempo, y el derecho de supresión no se aplica cuando el tratamiento es necesario para cumplir una obligación legal (art. 17.3.b).</p></details><details><summary>¿Por qué verificar la identidad de quien pide su historia clínica es parte de proteger sus datos?</summary><p>Porque entregarla a quien no es el titular es una brecha de datos de salud: el derecho de acceso es de la persona, no de cualquiera que escriba diciendo serlo.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el principio de «interés público» que limita el derecho al olvido y por qué un político o una persona con un cargo público tiene menos protección?<small>Pista: busca «Google Spain derecho al olvido personaje público».</small></li><li>¿Qué es la limitación del tratamiento (art. 18) y en qué casos conviene pedirla en vez de pedir el borrado?</li><li>¿Qué dice el considerando 71 del RGPD sobre los perfiles y las decisiones automatizadas, y qué ejemplos da?<small>Pista: busca «considerando 71 RGPD perfiles».</small></li><li>¿Qué dice la ley o la constitución de tu país sobre acudir a un juez si la autoridad no te responde, y cuánto suele tardar ese camino?<small>Pista: busca el nombre de tu país junto a «recurso judicial protección de datos».</small></li><li>Elige un servicio que uses: ¿qué datos tuyos no puede exportar con su herramienta de descarga y por qué crees que la portabilidad no los cubre?<small>Pista: busca la herramienta de descarga del servicio y compara con lo que ves en tu cuenta.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2014-05/cp140070en.pdf" target="_blank" rel="noopener">Sentencia Google Spain (C-131/12): comunicado de prensa del Tribunal de Justicia, en inglés <small>el caso explicado por el propio Tribunal</small></a><a class="vid" href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-012022-data-subject-rights-right-access_en" target="_blank" rel="noopener">Directrices 01/2022 del Comité Europeo de Protección de Datos sobre el derecho de acceso <small>cómo debe responder una organización, en inglés</small></a><a class="vid" href="https://takeout.google.com/" target="_blank" rel="noopener">Google Takeout <small>exportar tus datos de Google, en tu propia cuenta</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="10-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const D={
+ acceso:{n:'acceso',t:'Quiero saber qué datos suyos trata la clínica y recibir una copia.',def:'copia de todos mis datos'},
+ rectificacion:{n:'rectificación',t:'Quiero corregir datos inexactos.',def:'mi teléfono y el número de mi póliza'},
+ supresion:{n:'supresión',t:'Quiero que borren mis datos.',def:'todos mis datos, salvo los que la ley obligue a conservar'},
+ oposicion:{n:'oposición',t:'Quiero que dejen de usar mis datos para un fin.',def:'el envío de promociones por correo y SMS'},
+ portabilidad:{n:'portabilidad',t:'Quiero recibir mis datos en un formato que lea un programa.',def:'mi carné de vacunación y mis citas, en CSV o JSON'}
+};
+const L={
+ ue:{n:'RGPD',art:{acceso:'art. 15',rectificacion:'art. 16',supresion:'art. 17',oposicion:'art. 21',portabilidad:'art. 20'},aut:'la autoridad de protección de datos de su país (por ejemplo, la AEPD en España)',
+   tipo:'mes',n1:1,ext:2,txt:'un mes, prorrogable dos meses más (art. 12.3)',nota:''},
+ mx:{n:'la ley mexicana de 2025',art:{acceso:'art. 22',rectificacion:'art. 23',supresion:'art. 24 (cancelación)',oposicion:'art. 26'},aut:'la Secretaría Anticorrupción y Buen Gobierno',
+   tipo:'cal',n1:20,ext:20,txt:'20 días para decidir y 15 para hacerlo efectivo (art. 31)',nota:'',ejec:15,sinport:true},
+ co:{n:'la Ley 1581 de 2012',art:{acceso:'art. 14 (consulta)',rectificacion:'art. 15 (reclamo)',supresion:'art. 15 (reclamo)',oposicion:'art. 15 (reclamo de revocatoria)'},aut:'la Superintendencia de Industria y Comercio',
+   tipo:'hab',n1:10,ext:5,n1r:15,extr:8,txt:'10 días hábiles para consultas y 15 para reclamos (arts. 14 y 15)',nota:'',sinport:true},
+ br:{n:'la LGPD',art:{acceso:'art. 18 y 19',rectificacion:'art. 18',supresion:'art. 18',oposicion:'art. 18',portabilidad:'art. 18'},aut:'la ANPD',
+   tipo:'cal',n1:15,ext:0,txt:'15 días para la declaración completa de acceso (art. 19)',nota:'',solacc:true},
+ cl:{n:'la Ley 21.719 (en vigor desde el 15-10-2027)',art:{acceso:'art. 4',rectificacion:'art. 4',supresion:'art. 4',oposicion:'art. 4',portabilidad:'arts. 4 y 9'},aut:'la Agencia de Protección de Datos Personales',
+   tipo:'cal',n1:30,ext:30,txt:'30 días corridos, prorrogables 30 más (art. 11)',nota:''}
+};
+const ITEMS=[['Una copia de mis datos',true],['Para qué los usan',true],['A quién se los dieron',true],['Cuánto tiempo los guardan',true],['De dónde los obtuvieron',false],['Si hay decisiones automatizadas sobre mí',false]];
+let pasos=[],k=0,info={};
+const f2=n=>(n<10?'0':'')+n;
+function fmt(d){return f2(d.getDate())+'-'+f2(d.getMonth()+1)+'-'+d.getFullYear();}
+function ad(d,n){const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+function am(d,n){const x=new Date(d.getFullYear(),d.getMonth()+n,1);const u=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d.getDate(),u));return x;}
+function ah(d,n){let x=new Date(d.getTime());while(n>0){x.setDate(x.getDate()+1);const w=x.getDay();if(w!==0&&w!==6)n--;}return x;}
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function inicio(){
+  const v=$('#pd10l1-fec').value||'2026-12-14';const p=v.split('-');
+  return new Date(+p[0],+p[1]-1,+p[2]);
+}
+function chks(){
+  const c=$('#pd10l1-chk');c.textContent='';
+  if($('#pd10l1-der').value!=='acceso'){c.hidden=true;return;}
+  c.hidden=false;
+  ITEMS.forEach((it,i)=>{const l=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=it[1];cb.addEventListener('change',carta);l.appendChild(cb);l.appendChild(document.createTextNode(' '+it[0]));c.appendChild(l);});
+}
+function calcula(){
+  const ley=L[$('#pd10l1-ley').value],der=$('#pd10l1-der').value,S=inicio();
+  const id=$('#pd10l1-id').value;
+  const nosoportado=(ley.sinport&&der==='portabilidad')||(ley.solacc&&false);
+  let ini=S,faltaId=id==='nada';
+  if(faltaId)ini=ad(S,3);
+  let n1=ley.n1,ext=ley.ext,tipo=ley.tipo;
+  if(ley===L.co&&der!=='acceso'){n1=ley.n1r;ext=ley.extr;}
+  let lim,lim2;
+  if(tipo==='mes'){lim=am(ini,n1);lim2=am(ini,n1+ext);}
+  else if(tipo==='hab'){lim=ah(ini,n1);lim2=ah(lim,ext);}
+  else{lim=ad(ini,n1);lim2=ext?ad(lim,ext):lim;}
+  const sinplazo=ley===L.br&&der!=='acceso';
+  return {ley:ley,der:der,S:S,ini:ini,faltaId:faltaId,lim:lim,lim2:lim2,tipo:tipo,n1:n1,ext:ext,sinplazo:sinplazo,noport:nosoportado};
+}
+function carta(){
+  const c=calcula();const out=[];
+  const det=$('#pd10l1-det').value||D[c.der].def;
+  const art=c.ley.art[c.der]||'(esta ley no lo reconoce)';
+  out.push('Asunto: Ejercicio del derecho de '+D[c.der].n+' (paciente P-0042)');
+  out.push('');
+  out.push('A: Clínica Ejemplo, a la atención del delegado de protección de datos');
+  out.push('Fecha: '+fmt(c.S));
+  out.push('');
+  out.push('Soy el paciente P-0042 de la clínica y ejerzo mi derecho de '+D[c.der].n+', que reconoce '+c.ley.n+' ('+art+'). '+D[c.der].t);
+  out.push('');
+  if(c.der==='acceso'){
+    const marc=[];raiz.querySelectorAll('#pd10l1-chk input').forEach((cb,i)=>{if(cb.checked)marc.push('- '+ITEMS[i][0]);});
+    out.push('Solicito:');
+    (marc.length?marc:['- (marca al menos una opción)']).forEach(x=>out.push(x));
+    out.push('Detalle: '+det);
+  }else out.push('Solicito: '+det+'.');
+  out.push('');
+  const idt={portal:'Esta solicitud se envía desde mi cuenta del portal, con mi contraseña y mi segundo factor.',cedula:'Adjunto copia de mi cédula para acreditar mi identidad.',nada:'(No incluyo ningún documento que acredite mi identidad.)'}[$('#pd10l1-id').value];
+  out.push(idt);
+  out.push('Envío esta solicitud por '+$('#pd10l1-canal').value+'. Pido la respuesta por el mismo medio'+(c.der==='portabilidad'?', en un formato de lectura mecánica (CSV o JSON)':'')+'.');
+  out.push('');
+  out.push(c.sinplazo?'La ley no fija un plazo numérico para este derecho; pido respuesta sin demora.':'Según '+c.ley.txt+', espero la respuesta a más tardar el '+fmt(c.lim)+'.');
+  out.push('Si no la recibo, o es negativa, me reservo el derecho de reclamar ante '+c.ley.aut+'.');
+  out.push('');
+  out.push('Atentamente,');
+  out.push('Paciente P-0042');
+  $('#pd10l1-carta').textContent=out.join('\n');
+  return c;
+}
+function guion(){
+  const c=carta();info=c;const P=[];const r=$('#pd10l1-resp').value;
+  const add=(f,t,k,fin)=>P.push({f:f,t:t,k:k||'',fin:fin||''});
+  const hoy=c.S;
+  add(hoy,'La solicitud llega a la clínica por '+$('#pd10l1-canal').value+'. Se abre un expediente.','');
+  add(ad(hoy,1),'La recepción envía el acuse de recibo y avisa al delegado de protección de datos.','');
+  if(c.faltaId){
+    add(ad(hoy,2),'El delegado no puede saber quién escribe: pide un documento o que entre al portal con segundo factor. No entrega nada todavía.','mal');
+    add(c.ini,'Llega la identificación. El plazo se cuenta desde la solicitud completa: nueva fecha de inicio, '+fmt(c.ini)+'.','');
+  }else add(ad(hoy,1),'Identidad verificada ('+($('#pd10l1-id').value==='portal'?'portal con segundo factor':'cédula contra los datos de la ficha')+').','ok');
+  if(c.noport){
+    add(ad(c.ini,2),'La clínica responde que esta ley no reconoce el derecho de portabilidad y ofrece, por cortesía, el acceso a una copia legible.','mal','fin');
+    return P;
+  }
+  const busq={acceso:'Busca tus datos en agenda, facturación, historia clínica, correo y recordatorios por SMS, y tacha los de otras personas.',rectificacion:'Comprueba el dato nuevo, lo corrige en agenda y facturación y avisa a quienes lo recibieron (aseguradora, nube).',supresion:'Revisa qué se puede borrar ya y qué debe conservar por ley (facturas, historia clínica). Ve el laboratorio siguiente.',oposicion:'Saca tu contacto de la lista de promociones y anota la oposición para que no vuelva a entrar.',portabilidad:'Exporta tus datos de vacunación y citas a un CSV o JSON y los deja en el portal.'}[c.der];
+  add(ad(c.ini,3),busq,'');
+  const ontiempo=c.lim;
+  let resp,estado;
+  if(c.sinplazo){resp=ad(c.ini,10);}
+  else if(r==='tiempo'){resp=ad(c.lim,-3);if(resp<ad(c.ini,2))resp=ad(c.ini,2);}
+  else if(r==='prorroga'&&c.ext){
+    add(ad(c.lim,-2),'Antes de que venza el plazo, la clínica te avisa que lo prorroga y por qué (solicitud compleja). Nuevo límite: '+fmt(c.lim2)+'.','');
+    resp=ad(c.lim2,-3);
+  }else if(r==='prorroga'){resp=ad(c.lim,-3);add(resp,'Esta ley no prevé prórroga para este trámite: la clínica debe contestar en plazo.','');}
+  else resp=ad(c.lim,12);
+  const tarde=!c.sinplazo&&resp>(r==='prorroga'&&c.ext?c.lim2:c.lim);
+  info.resp=resp;info.tarde=tarde;
+  add(resp,'La clínica responde '+(c.der==='acceso'?'con la copia, por el portal':'confirmando lo hecho, por el portal')+(tarde?', pero fuera de plazo.':'.'),tarde?'mal':'ok');
+  if(c.ley===L.mx&&!tarde)add(ad(resp,c.ley.ejec),'La clínica debe hacer efectiva la decisión (en México, 15 días después de comunicarla).','');
+  if(tarde)add(ad(resp,1),'Puedes reclamar ante '+c.ley.aut+' por la demora. La clínica queda expuesta a una sanción.','mal');
+  add(ad(resp,1),'La clínica registra la solicitud, lo entregado y las fechas (responsabilidad proactiva).','ok','fin');
+  return P;
+}
+function reloj(){
+  const svg=$('#pd10l1-svg');svg.textContent='';
+  const c=info;if(!c.S)return;
+  const a=c.S.getTime(),fin=(c.lim2||c.lim).getTime(),max=Math.max(fin,(c.resp||c.lim).getTime())+3*86400000;
+  const X=t=>20+(t-a)/(max-a)*600;
+  const y=60;
+  svg.appendChild(el('rect',{x:20,y:y,width:600,height:22,rx:3,class:'pd10l1-b0'}));
+  svg.appendChild(el('rect',{x:X(c.ini.getTime()),y:y,width:Math.max(2,X(c.lim.getTime())-X(c.ini.getTime())),height:22,rx:3,class:'pd10l1-b1'}));
+  if(c.lim2&&c.lim2>c.lim)svg.appendChild(el('rect',{x:X(c.lim.getTime()),y:y,width:X(c.lim2.getTime())-X(c.lim.getTime()),height:22,rx:3,class:'pd10l1-b2'}));
+  [[a,'envío',16],[c.lim.getTime(),'límite',112],[c.lim2&&c.lim2>c.lim?c.lim2.getTime():0,'con prórroga',112]].forEach(m=>{
+    if(!m[0])return;
+    svg.appendChild(el('line',{x1:X(m[0]),y1:y-4,x2:X(m[0]),y2:y+26,stroke:'var(--muted)','stroke-width':1.2}));
+    const an=m[2]===16?'start':'middle';
+    svg.appendChild(el('text',{x:X(m[0]),y:m[2],'text-anchor':an,class:'pd10l1-ts'},m[1]));
+    if(m[2]===16)svg.appendChild(el('text',{x:X(m[0]),y:m[2]+12,'text-anchor':'start',class:'pd10l1-tx'},fmt(new Date(m[0]))));
+  });
+  if(k>=pasos.length&&c.resp){
+    const rx=X(c.resp.getTime());
+    svg.appendChild(el('polygon',{points:(rx-6)+','+(y-12)+' '+(rx+6)+','+(y-12)+' '+rx+','+(y-1),fill:c.tarde?'var(--warm)':'var(--good)'}));
+    svg.appendChild(el('text',{x:rx,y:y-18,'text-anchor':'middle',class:'pd10l1-tx'},'respuesta '+fmt(c.resp)));
+  }
+    const lt=el('text',{x:X(c.lim.getTime()),y:124,'text-anchor':'middle',class:'pd10l1-tx'},fmt(c.lim));svg.appendChild(lt);
+  if(c.lim2&&c.lim2>c.lim)svg.appendChild(el('text',{x:Math.min(X(c.lim2.getTime()),612),y:124,'text-anchor':X(c.lim2.getTime())>580?'end':'middle',class:'pd10l1-tx'},fmt(c.lim2)));
+}
+function pinta(){
+  const ul=$('#pd10l1-lis');ul.textContent='';
+  if(!k){const li=document.createElement('li');li.textContent='Pulsa «Enviar y avanzar un paso».';ul.appendChild(li);}
+  for(let i=0;i<k;i++){const p=pasos[i];const li=document.createElement('li');li.className=(p.k==='ok'?'ok':p.k==='mal'?'mal':'')+(i===k-1?' act':'');li.textContent=fmt(p.f)+' · '+p.t;ul.appendChild(li);}
+  reloj();
+  $('#pd10l1-paso').disabled=k>=pasos.length;
+  $('#pd10l1-paso').textContent=k?'Siguiente paso':'Enviar y avanzar un paso';
+  const out=$('#pd10l1-out');out.textContent='';const sp=document.createElement('span');
+  if(k<pasos.length)sp.textContent=k?('Paso '+k+' de '+pasos.length+'.'):'Cambia las opciones, lee tu solicitud y envíala.';
+  else if(info.noport)sp.textContent='Esta ley no reconoce la portabilidad como derecho aparte: la clínica puede negarla. Cambia de ley o de derecho para probar otra cosa.';
+  else if(info.tarde)sp.textContent='La clínica respondió '+Math.round((info.resp-(info.ext&&$('#pd10l1-resp').value==='prorroga'?info.lim2:info.lim))/86400000)+' días tarde. Con tu copia de la solicitud y la fecha puedes reclamar ante '+info.ley.aut+'.';
+  else if(info.faltaId)sp.textContent='La clínica respondió en plazo, pero el reloj empezó cuando completaste la identificación: sin ella no entrega datos de salud a nadie.';
+  else sp.textContent='La clínica respondió en plazo. Guarda la copia de tu solicitud y de la respuesta: es tu prueba.';
+  out.appendChild(sp);
+}
+function nuevo(){pasos=guion();k=0;pinta();}
+$('#pd10l1-paso').addEventListener('click',()=>{if(k<pasos.length){k++;pinta();}});
+$('#pd10l1-todo').addEventListener('click',()=>{k=pasos.length;pinta();});
+$('#pd10l1-rs').addEventListener('click',nuevo);
+$('#pd10l1-der').addEventListener('change',()=>{$('#pd10l1-det').value=D[$('#pd10l1-der').value].def;chks();nuevo();});
+['pd10l1-ley','pd10l1-id','pd10l1-canal','pd10l1-fec','pd10l1-resp'].forEach(i=>$('#'+i).addEventListener('change',nuevo));
+$('#pd10l1-det').addEventListener('input',()=>{pasos=guion();k=Math.min(k,pasos.length);pinta();});
+$('#pd10l1-det').value=D.acceso.def;chks();nuevo();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="10-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+let k=0;
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function fmt(d){const f=n=>(n<10?'0':'')+n;return f(d.getDate())+'-'+f(d.getMonth()+1)+'-'+d.getFullYear();}
+function reglas(){
+  const c1=$('#pd10l2-c1').checked,c2=$('#pd10l2-c2').checked,c3=$('#pd10l2-c3').checked,c4=$('#pd10l2-c4').checked,N=+$('#pd10l2-rot').value;
+  const fin=new Date(2026,11,14);fin.setDate(fin.getDate()+N);
+  return [
+   {t:'Lista de promociones',c3:true,k:'g',d:c3?'Se borra hoy: al pedir la supresión retira su consentimiento.':'No hay nada que borrar: nunca aceptó promociones.'},
+   {t:'Recordatorios por SMS',k:c4?'w':'g',d:c4?'Se conservan: hay un reclamo abierto (art. 17.3.e).':'Se borran hoy; ya no se necesitan (el plazo normal es de 90 días).'},
+   {t:'Correo',k:c4?'w':'g',d:c4?'Se conserva: puede hacer falta como prueba en el reclamo.':'Se borran los mensajes sueltos; lo que es parte de la atención pasa a la historia clínica.'},
+   {t:'Agenda (Nube Ejemplo)',k:(c2||c4)?'w':'g',d:(c2||c4)?'Cita futura cancelada; las pasadas quedan ligadas a la historia clínica y se restringen.':'Se cancelan las futuras y se borran las pasadas.'},
+   {t:'Facturación (Nube Ejemplo)',k:(c1||c4)?'w':'g',d:(c1||c4)?'Se conserva bloqueada hasta cumplir 10 años de cada factura (obligación legal, art. 17.3.b).':'No hay facturas dentro del plazo: se borra.'},
+   {t:'Historia clínica',k:(c2||c4)?'w':'g',d:(c2||c4)?'Se conserva 15 años desde la última atención (plazo de ejemplo), con acceso restringido.':'Venció el plazo de conservación: se borra o se anonimiza.'},
+   {t:'Copias de seguridad',k:'a',d:'El dato sigue en las copias hasta que rote la más antigua: el '+fmt(fin)+' ('+N+' días). Si se restaura una copia, se vuelve a borrar.'},
+   {t:'Registro de accesos',k:'w',d:'Se conserva (quién abrió cada historia y cuándo): es seguridad y prueba de cumplimiento; no tiene diagnósticos.'},
+   {t:'Aviso a destinatarios',k:'a',d:'Se informa a la aseguradora y a Nube Ejemplo de lo suprimido o rectificado (art. 19), salvo que sea imposible o desproporcionado.',aviso:true}
+  ];
+}
+function pinta(){
+  const R=reglas();
+  $('#pd10l2-rotv').textContent=$('#pd10l2-rot').value+' días';
+  const svg=$('#pd10l2-svg');svg.textContent='';
+  svg.appendChild(el('rect',{x:8,y:170,width:128,height:110,rx:10,class:'pd10l2-p'}));
+  svg.appendChild(el('text',{x:72,y:210,'text-anchor':'middle',class:'pd10l2-tn'},'Paciente P-0042'));
+  svg.appendChild(el('text',{x:72,y:228,'text-anchor':'middle',class:'pd10l2-ts'},'pide la supresión'));
+  svg.appendChild(el('text',{x:72,y:244,'text-anchor':'middle',class:'pd10l2-ts'},'de sus datos'));
+  svg.appendChild(el('text',{x:72,y:260,'text-anchor':'middle',class:'pd10l2-ts'},'plazo: un mes'));
+  R.forEach((r,i)=>{
+    const y=8+i*50;const on=i<k;
+    svg.appendChild(el('path',{d:'M138 225 C 165 225 165 '+(y+23)+' 190 '+(y+23),class:'pd10l2-ln'+(on?' on':'')}));
+    svg.appendChild(el('rect',{x:190,y:y,width:502,height:46,rx:7,class:'pd10l2-r'+(on?' '+r.k:'')+(i===k-1?' act':'')}));
+    svg.appendChild(el('text',{x:200,y:y+16,class:'pd10l2-tn'},r.t));
+    const d=on?r.d:'…';
+    let l1=d,l2='';
+    if(d.length>86){const cut=d.lastIndexOf(' ',86);l1=d.slice(0,cut);l2=d.slice(cut+1);}
+    svg.appendChild(el('text',{x:200,y:y+30,class:'pd10l2-ts'},l1));
+    if(l2)svg.appendChild(el('text',{x:200,y:y+42,class:'pd10l2-ts'},l2));
+  });
+  const cnt={g:0,w:0,a:0};R.forEach((r,i)=>{if(i<k&&!r.aviso)cnt[r.k]++;});
+  const c=$('#pd10l2-cnt');c.textContent='';
+  [['g','se borra hoy','var(--good)'],['a','desaparece solo / se avisa','var(--accent)'],['w','se conserva, con razón','var(--warm)']].forEach(x=>{const s=document.createElement('span');const i=document.createElement('i');i.style.background=x[2];s.appendChild(i);s.appendChild(document.createTextNode(cnt[x[0]]+' '+x[1]));c.appendChild(s);});
+  $('#pd10l2-paso').disabled=k>=R.length;
+  const out=$('#pd10l2-out');out.textContent='';const sp=document.createElement('span');
+  if(k===0)sp.textContent='Cambia las condiciones y pulsa «Paso»: el dato se sigue por la lista de promociones, los SMS, el correo, la agenda, la facturación, la historia clínica, las copias y el registro de accesos.';
+  else if(k<R.length)sp.textContent=R[k-1].t+': '+R[k-1].d;
+  else{
+    const g=R.filter(r=>r.k==='g').length,w=R.filter(r=>r.k==='w').length;
+    sp.textContent='Fin: de los 8 lugares, '+g+' lo borra(n) hoy, '+w+' conserva(n) el dato con una razón legal y las copias lo borran solas al rotar. «Borrar de verdad» no es apretar un botón: es decidir, lugar por lugar, qué se puede borrar ya, qué se debe conservar y cuándo desaparecerá el resto, y contestárselo al paciente dentro del plazo.';
+  }
+  out.appendChild(sp);
+}
+$('#pd10l2-paso').addEventListener('click',()=>{if(k<9){k++;pinta();}});
+$('#pd10l2-todo').addEventListener('click',()=>{k=9;pinta();});
+$('#pd10l2-rs').addEventListener('click',()=>{k=0;pinta();});
+['pd10l2-c1','pd10l2-c2','pd10l2-c3','pd10l2-c4'].forEach(i=>$('#'+i).addEventListener('change',pinta));
+$('#pd10l2-rot').addEventListener('input',pinta);
+pinta();
+})();
+</script>
+</body>
+</html>

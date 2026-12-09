@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Principios · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="principios-de-la-proteccion-de-datos">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 14</span><h1>Los principios de la protección de datos</h1><p class="lede">Hasta aquí protegiste datos con candados, contraseñas y cuidado. Este capítulo cambia de lado: ahora eres la organización que guarda los datos de otras personas, como la clínica con sus 3.200 pacientes. Qué reglas comunes tienen casi todas las leyes del mundo, quién es titular, responsable y encargado, en qué casos se pueden usar los datos de alguien (las bases legales), cuándo un «sí» vale como consentimiento y qué debe decir un aviso de privacidad. Es una introducción general y no es asesoría legal.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>De dónde viene: el Convenio 108 (1981), la directiva europea de 1995 y el RGPD (2016)</h2><div class="prose"><p>Imagina que cada ciudad inventara sus propias reglas de tránsito: el semáforo en rojo significa «pasa» en una, «detente» en otra, y nadie sabe qué hacer al cruzar la frontera. Con los datos personales pasó algo parecido. Cuando los computadores empezaron a juntar fichas de personas en bases de datos y a enviarlas por redes, cada país escribió su propia ley, o ninguna, y las empresas que trabajaban en varios países no sabían a qué atenerse.</p><p>Europa fue poniendo orden en tres pasos, y esos pasos explican por qué hoy casi todas las leyes se parecen:</p><ul><li>El <b>Convenio 108</b> (<i>Convention 108</i>) del Consejo de Europa, abierto a la firma el 28 de enero de 1981, fue el primer tratado internacional vinculante sobre protección de datos. Lo pueden firmar también países de fuera de Europa, y varios de América Latina lo han hecho. Su versión modernizada, el <b>Convenio 108+</b>, se aprobó en 2018 y todavía necesita más ratificaciones para entrar en vigor.</li><li>La <b>Directiva 95/46/CE</b> (<i>Data Protection Directive</i>), del 24 de octubre de 1995, obligó a cada país de la Unión Europea a tener una ley. Una <b>directiva</b> es una instrucción general que cada país escribe con sus palabras, y por eso salieron leyes parecidas pero no iguales.</li><li>El <b>RGPD</b> o <b>Reglamento general de protección de datos</b> (<i>General Data Protection Regulation</i>, GDPR), Reglamento (UE) 2016/679, se adoptó el 27 de abril de 2016 y se aplica desde el 25 de mayo de 2018. Un <b>reglamento</b> rige directamente en todos los países de la Unión, sin leyes intermedias, y sustituyó a la directiva.</li></ul></div><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="Línea de tiempo de la protección de datos en Europa. 28 de enero de 1981: el Convenio 108 del Consejo de Europa, primer tratado internacional vinculante sobre la materia. 24 de octubre de 1995: la Directiva 95/46/CE, que obliga a cada país de la Unión Europea a tener su propia ley. 27 de abril de 2016: se adopta el Reglamento general de protección de datos (RGPD), Reglamento (UE) 2016/679, que sustituye a la directiva. 25 de mayo de 2018: el RGPD empieza a aplicarse. Ese mismo año se aprueba el protocolo que moderniza el Convenio 108, llamado Convenio 108+, que todavía no ha entrado en vigor." xmlns="http://www.w3.org/2000/svg"><defs><marker id="09a-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="09a-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="09a-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="09a-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="24" class="t t-xs t-b t-m" text-anchor="start">TRES PASOS DE UNA IDEA: DEL TRATADO (1981) AL REGLAMENTO (2016)</text>
+<line x1="40" y1="120" x2="860" y2="120" style="stroke:var(--muted);stroke-width:2.5"/>
+<circle cx="90" cy="120" r="9" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="90" y="90" class="t t-s t-b" text-anchor="middle">28 ene 1981</text>
+<line x1="90" y1="130" x2="90" y2="160" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="3" y="160" width="174" height="200" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="90.0" y="181" class="t t-s t-b" text-anchor="middle">Convenio 108</text>
+<text x="90.0" y="197" class="t t-s" text-anchor="middle">Consejo de Europa.</text>
+<text x="90.0" y="212" class="t t-s" text-anchor="middle">Primer tratado</text>
+<text x="90.0" y="227" class="t t-s" text-anchor="middle">internacional vinculante</text>
+<text x="90.0" y="242" class="t t-s" text-anchor="middle">sobre datos personales.</text>
+<text x="90.0" y="257" class="t t-s" text-anchor="middle">Lo pueden firmar países</text>
+<text x="90.0" y="272" class="t t-s" text-anchor="middle">de fuera de Europa.</text>
+<circle cx="270" cy="120" r="9" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="270" y="90" class="t t-s t-b" text-anchor="middle">24 oct 1995</text>
+<line x1="270" y1="130" x2="270" y2="160" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="183" y="160" width="174" height="200" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="270.0" y="181" class="t t-s t-b" text-anchor="middle">Directiva 95/46/CE</text>
+<text x="270.0" y="197" class="t t-s" text-anchor="middle">Cada país de la UE debe</text>
+<text x="270.0" y="212" class="t t-s" text-anchor="middle">escribir su propia ley.</text>
+<text x="270.0" y="227" class="t t-s" text-anchor="middle">Resultado: 15 leyes</text>
+<text x="270.0" y="242" class="t t-s" text-anchor="middle">parecidas, no iguales.</text>
+<circle cx="450" cy="120" r="9" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="450" y="90" class="t t-s t-b" text-anchor="middle">27 abr 2016</text>
+<line x1="450" y1="130" x2="450" y2="160" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="363" y="160" width="174" height="200" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450.0" y="181" class="t t-s t-b" text-anchor="middle">RGPD adoptado</text>
+<text x="450.0" y="197" class="t t-s" text-anchor="middle">Reglamento (UE) 2016/679.</text>
+<text x="450.0" y="212" class="t t-s" text-anchor="middle">Una sola norma para</text>
+<text x="450.0" y="227" class="t t-s" text-anchor="middle">toda la UE, que</text>
+<text x="450.0" y="242" class="t t-s" text-anchor="middle">sustituye a la directiva.</text>
+<circle cx="630" cy="120" r="9" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="630" y="90" class="t t-s t-b" text-anchor="middle">25 may 2018</text>
+<line x1="630" y1="130" x2="630" y2="160" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="543" y="160" width="174" height="200" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="630.0" y="181" class="t t-s t-b" text-anchor="middle">RGPD se aplica</text>
+<text x="630.0" y="197" class="t t-s" text-anchor="middle">Desde esta fecha rigen</text>
+<text x="630.0" y="212" class="t t-s" text-anchor="middle">sus obligaciones y sus</text>
+<text x="630.0" y="227" class="t t-s" text-anchor="middle">multas (hasta 20 millones</text>
+<text x="630.0" y="242" class="t t-s" text-anchor="middle">de euros o el 4 %).</text>
+<circle cx="810" cy="120" r="9" class="caja" style="stroke-width:2"/>
+<text x="810" y="90" class="t t-s t-b" text-anchor="middle">2018</text>
+<line x1="810" y1="130" x2="810" y2="160" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="723" y="160" width="174" height="200" rx="8" class="caja"/>
+<text x="810.0" y="181" class="t t-s t-b" text-anchor="middle">Convenio 108+</text>
+<text x="810.0" y="197" class="t t-s" text-anchor="middle">Protocolo que moderniza</text>
+<text x="810.0" y="212" class="t t-s" text-anchor="middle">el Convenio 108.</text>
+<text x="810.0" y="227" class="t t-s" text-anchor="middle">Todavía no está en vigor:</text>
+<text x="810.0" y="242" class="t t-s" text-anchor="middle">faltan ratificaciones.</text>
+<text x="20" y="385" class="t t-xs t-m" text-anchor="start">Fuentes: Consejo de Europa (Convenio 108), EUR-Lex (Directiva 95/46/CE y Reglamento 2016/679).</text>
+</svg></div><figcaption><b>Tres pasos de una idea.</b> Cada fecha lleva su norma y lo que aportó: el Convenio 108 (1981) fijó los principios en un tratado; la Directiva 95/46/CE (1995) los volvió ley en cada país de la Unión Europea, con diferencias; el RGPD, adoptado en 2016 y aplicable desde 2018, los unificó. El protocolo de 2018 que moderniza el Convenio 108 todavía no está en vigor.</figcaption></figure><div class="prose"><p>Este curso usa el RGPD como <b>referencia</b>, no porque sea «la» ley, sino porque casi todas las leyes de América Latina, de Brasil a Chile, se escribieron mirándolo. El capítulo 11 compara varias. Todo lo que sigue es una explicación general: <b>no es asesoría legal</b>. Para un caso concreto de tu organización, consulta a una persona abogada y a la autoridad de tu país.</p></div></section>
+<section><h2>Quién es quién: titular, responsable y encargado</h2><div class="prose"><p>Las leyes reparten tres papeles, y entenderlos evita la mitad de las confusiones. Piénsalo como un restaurante que guarda las recetas de sus clientes alérgicos: tú eres la persona alérgica, el restaurante decide qué anota y para qué, y la lavandería que lava los manteles no debería leer la libreta.</p><ul><li>El <b>titular</b> (<i>data subject</i>, «interesado» en el RGPD) es la persona a quien se refieren los datos. Tú, o cada paciente de la clínica.</li><li>El <b>responsable del tratamiento</b> (<i>controller</i>) es quien <b>decide para qué y cómo</b> se usan los datos. Es la organización, no la persona que teclea: la clínica es la responsable, y Joaquín Ferrer, su administrador, firma en su nombre. Un <b>tratamiento</b> (<i>processing</i>) es cualquier cosa que se haga con un dato: recogerlo, guardarlo, consultarlo, enviarlo o borrarlo.</li><li>El <b>encargado del tratamiento</b> (<i>processor</i>) es quien trata datos <b>por cuenta del responsable y siguiendo sus instrucciones</b>. El estudio contable externo, que prepara la nómina con la planilla que Joaquín le envía, es un encargado. También lo es Nube Ejemplo, que guarda la agenda y la facturación. El RGPD (art. 28) pide un <b>contrato escrito</b> con cada encargado: qué datos, para qué, con qué medidas de seguridad, y que no los use para nada más.</li></ul></div><figure class="fig fig-arquitectura" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 520" style="min-width:720px" role="img" aria-label="Quién es quién en la protección de datos, con la clínica. Arriba, el paciente, que es el titular de los datos. A la izquierda, Clínica Ejemplo, el responsable: decide para qué y cómo se usan los datos, y Joaquín Ferrer firma en su nombre; dentro de ella, el delegado de protección de datos, un consultor externo. A la derecha, el estudio contable externo, encargado que prepara la nómina solo con instrucciones y contrato; Nube Ejemplo, encargado que guarda agenda y facturación; y la aseguradora, otro responsable que recibe los datos necesarios para pagar. Arriba a la derecha, la autoridad de protección de datos, que recibe reclamaciones y vigila." xmlns="http://www.w3.org/2000/svg"><defs><marker id="09b-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="09b-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="09b-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="09b-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">TITULAR, RESPONSABLE Y ENCARGADO: QUIÉN DECIDE Y QUIÉN OBEDECE</text>
+<rect x="340" y="36" width="220" height="70" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="450.0" y="57" class="t t-s t-b" text-anchor="middle">Titular de los datos</text>
+<text x="450.0" y="74" class="t t-s" text-anchor="middle">El paciente (P-0042)</text>
+<rect x="620" y="36" width="260" height="70" rx="8" class="caja"/>
+<text x="750.0" y="57" class="t t-s t-b" text-anchor="middle">Autoridad de protección de datos</text>
+<text x="750.0" y="73" class="t t-s" text-anchor="middle">Recibe reclamaciones, vigila y multa</text>
+<rect x="20" y="190" width="420" height="310" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="230" y="214" class="t t-b" text-anchor="middle">Clínica Ejemplo = RESPONSABLE</text>
+<text x="230" y="236" class="t t-s" text-anchor="middle">Decide para qué y cómo se usan los datos.</text>
+<text x="230" y="254" class="t t-s" text-anchor="middle">Joaquín Ferrer firma en nombre de la clínica.</text>
+<rect x="50" y="280" width="360" height="70" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="230.0" y="301" class="t t-s t-b" text-anchor="middle">Delegado de protección de datos</text>
+<text x="230.0" y="317" class="t t-s" text-anchor="middle">Asesora y vigila el cumplimiento</text>
+<text x="230.0" y="332" class="t t-s" text-anchor="middle">(consultor externo, sin nombre)</text>
+<rect x="50" y="370" width="360" height="110" rx="8" class="caja"/>
+<text x="230.0" y="391" class="t t-s t-b" text-anchor="middle">Lo que la clínica debe poder demostrar</text>
+<text x="230.0" y="407" class="t t-s" text-anchor="middle">Registro de actividades, contratos con</text>
+<text x="230.0" y="422" class="t t-s" text-anchor="middle">encargados, aviso de privacidad,</text>
+<text x="230.0" y="437" class="t t-s" text-anchor="middle">respuesta a solicitudes y a brechas.</text>
+<rect x="580" y="190" width="300" height="90" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="730.0" y="211" class="t t-s t-b" text-anchor="middle">Estudio contable externo (ENCARGADO)</text>
+<text x="730.0" y="227" class="t t-s" text-anchor="middle">Prepara la nómina con instrucciones</text>
+<text x="730.0" y="242" class="t t-s" text-anchor="middle">y un contrato escrito (art. 28)</text>
+<rect x="580" y="300" width="300" height="90" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="730.0" y="321" class="t t-s t-b" text-anchor="middle">Nube Ejemplo (ENCARGADO)</text>
+<text x="730.0" y="337" class="t t-s" text-anchor="middle">Guarda agenda y facturación</text>
+<text x="730.0" y="352" class="t t-s" text-anchor="middle">en un centro de datos de otro país</text>
+<rect x="580" y="410" width="300" height="90" rx="8" class="caja"/>
+<text x="730.0" y="431" class="t t-s t-b" text-anchor="middle">Aseguradora (otro RESPONSABLE)</text>
+<text x="730.0" y="447" class="t t-s" text-anchor="middle">Recibe lo necesario para pagar la</text>
+<text x="730.0" y="462" class="t t-s" text-anchor="middle">atención; decide por su cuenta</text>
+<line x1="450" y1="106" x2="300" y2="188" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#09b-a)"/>
+<text x="400" y="140" class="t t-s" text-anchor="start">da sus datos</text>
+<text x="400" y="154" class="t t-s" text-anchor="start">y tiene derechos</text>
+<line x1="560" y1="66" x2="620" y2="66" style="stroke:var(--muted);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#09b-m)"/>
+<text x="590" y="58" class="t t-xs" text-anchor="middle">reclama</text>
+<line x1="750" y1="106" x2="440" y2="200" style="stroke:var(--muted);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#09b-m)"/>
+<text x="640" y="168" class="t t-s" text-anchor="middle">vigila</text>
+<line x1="440" y1="235" x2="578" y2="235" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#09b-w)"/>
+<text x="509" y="227" class="t t-s" text-anchor="middle">instrucciones</text>
+<line x1="440" y1="345" x2="578" y2="345" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#09b-w)"/>
+<text x="509" y="337" class="t t-s" text-anchor="middle">instrucciones</text>
+<line x1="440" y1="455" x2="578" y2="455" style="stroke:var(--muted);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#09b-m)"/>
+<text x="509" y="447" class="t t-s" text-anchor="middle">comunica</text>
+</svg></div><figcaption><b>Quién decide y quién obedece.</b> Arriba, el paciente (titular) y la autoridad de protección de datos. A la izquierda, la clínica como responsable, con su delegado de protección de datos. A la derecha, dos encargados (el estudio contable y Nube Ejemplo, que actúan con instrucciones y contrato) y la aseguradora, que es otro responsable porque decide por su cuenta qué hace con lo que recibe. Las flechas continuas son instrucciones o datos; las punteadas, comunicaciones y vigilancia.</figcaption></figure><div class="prose"><p>Una regla práctica: <b>el papel se decide por quién manda sobre los datos, no por el nombre del contrato</b>. Si el estudio contable empezara a usar los sueldos de los empleados para ofrecerles préstamos por su cuenta, dejaría de ser encargado y pasaría a ser responsable de ese uso, con todas sus obligaciones. Y cuando dos organizaciones deciden juntas, son <b>corresponsables</b> (art. 26).</p><p>Cada ley pone sus propios nombres. En México y Chile se dice «titular», «responsable» y «encargado», como aquí. En Brasil, la Ley General de Protección de Datos (LGPD) habla de <i>titular</i>, <i>controlador</i> y <i>operador</i>, y llama <i>encarregado</i> a la persona que vigila el cumplimiento, que en el RGPD es el delegado.</p><p>El <b>delegado de protección de datos</b> (<i>data protection officer</i>, DPO) es la persona que asesora a la organización, vigila que cumpla la ley y es el punto de contacto con la autoridad y con los titulares. El RGPD lo exige en ciertos casos, como el tratamiento a gran escala de datos de salud (art. 37). A partir de este capítulo la clínica tiene el suyo: un consultor externo, sin nombre, que figura en el aviso de privacidad.</p></div></section>
+<section><h2>Las bases legales: consentimiento, contrato, obligación legal, interés vital e interés legítimo</h2><div class="prose"><p>La regla más importante de todo el capítulo es esta: <b>no se puede tratar un dato personal porque sí</b>. Hace falta una <b>base legal</b> (<i>legal basis</i>), una razón que la ley reconoce. El RGPD, en su artículo 6, da <b>seis</b>. El temario del curso nombra cinco; la sexta, el interés público, también existe, pero casi nunca le toca a una empresa privada.</p></div><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:720px" role="img" aria-label="Las seis bases legales del artículo 6 del RGPD con un ejemplo de la clínica. Consentimiento: la persona dice sí libremente, como las promociones por correo. Contrato: hace falta para dar el servicio, como agendar y cobrar la cita. Obligación legal: una ley manda tratar el dato, como guardar las facturas 10 años. Interés vital: salvar la vida de alguien, como atender a un paciente inconsciente. Interés público: una misión pública lo requiere, casi nunca aplica a una clínica privada. Interés legítimo: un interés razonable que no pasa por encima de los derechos de la persona, como la cámara de la recepción." xmlns="http://www.w3.org/2000/svg"><defs><marker id="09c-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="09c-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="09c-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="09c-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">SEIS BASES LEGALES (RGPD, ART. 6.1): TODO USO DE DATOS NECESITA POR LO MENOS UNA</text>
+<rect x="20" y="40" width="280" height="190" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="160.0" y="65" class="t t-s t-b" text-anchor="middle">a) Consentimiento</text>
+<text x="160.0" y="84" class="t t-s" text-anchor="middle">La persona dice sí, libremente.</text>
+<text x="160.0" y="102" class="t t-s" text-anchor="middle">En la clínica: promociones</text>
+<text x="160.0" y="120" class="t t-s" text-anchor="middle">por correo.</text>
+<text x="160.0" y="138" class="t t-s" text-anchor="middle">Puedes retirarlo cuando quieras.</text>
+<rect x="315" y="40" width="280" height="190" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="455.0" y="65" class="t t-s t-b" text-anchor="middle">b) Contrato</text>
+<text x="455.0" y="84" class="t t-s" text-anchor="middle">Hace falta para dar el servicio.</text>
+<text x="455.0" y="102" class="t t-s" text-anchor="middle">En la clínica: agendar la cita</text>
+<text x="455.0" y="120" class="t t-s" text-anchor="middle">y cobrarla.</text>
+<text x="455.0" y="138" class="t t-s" text-anchor="middle">Puedes llevarte tus datos.</text>
+<rect x="610" y="40" width="280" height="190" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="750.0" y="65" class="t t-s t-b" text-anchor="middle">c) Obligación legal</text>
+<text x="750.0" y="84" class="t t-s" text-anchor="middle">Una ley manda tratar el dato.</text>
+<text x="750.0" y="102" class="t t-s" text-anchor="middle">En la clínica: guardar las</text>
+<text x="750.0" y="120" class="t t-s" text-anchor="middle">facturas 10 años.</text>
+<text x="750.0" y="138" class="t t-s" text-anchor="middle">No se puede pedir borrarlas.</text>
+<rect x="20" y="245" width="280" height="190" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="160.0" y="270" class="t t-s t-b" text-anchor="middle">d) Interés vital</text>
+<text x="160.0" y="289" class="t t-s" text-anchor="middle">Salvar la vida de alguien.</text>
+<text x="160.0" y="307" class="t t-s" text-anchor="middle">En la clínica: paciente</text>
+<text x="160.0" y="325" class="t t-s" text-anchor="middle">inconsciente en urgencias.</text>
+<text x="160.0" y="343" class="t t-s" text-anchor="middle">Solo si no puede consentir.</text>
+<rect x="315" y="245" width="280" height="190" rx="8" class="caja"/>
+<text x="455.0" y="270" class="t t-s t-b" text-anchor="middle">e) Interés público</text>
+<text x="455.0" y="289" class="t t-s" text-anchor="middle">Una misión pública lo exige.</text>
+<text x="455.0" y="307" class="t t-s" text-anchor="middle">La clínica privada casi</text>
+<text x="455.0" y="325" class="t t-s" text-anchor="middle">nunca la usa: es de las</text>
+<text x="455.0" y="343" class="t t-s" text-anchor="middle">autoridades. Puedes oponerte.</text>
+<rect x="610" y="245" width="280" height="190" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="750.0" y="270" class="t t-s t-b" text-anchor="middle">f) Interés legítimo</text>
+<text x="750.0" y="289" class="t t-s" text-anchor="middle">Un interés razonable que no</text>
+<text x="750.0" y="307" class="t t-s" text-anchor="middle">pisa tus derechos.</text>
+<text x="750.0" y="325" class="t t-s" text-anchor="middle">En la clínica: la cámara de</text>
+<text x="750.0" y="343" class="t t-s" text-anchor="middle">la recepción. Puedes oponerte.</text>
+</svg></div><figcaption><b>Las seis bases legales del artículo 6 del RGPD.</b> Cada tarjeta lleva la idea en una línea, un ejemplo de la clínica y qué puede hacer la persona: retirar su consentimiento, llevarse sus datos (portabilidad) u oponerse. Con la base legal cambia lo que puedes exigir, no solo lo que la organización puede hacer.</figcaption></figure><div class="prose"><ol class="steps"><li><span><b>Consentimiento</b> (<i>consent</i>): la persona dice sí, libremente, para un fin concreto. La clínica lo usa para enviar promociones por correo. Se puede retirar cuando se quiera.</span></li><li><span><b>Contrato</b> (<i>contract</i>): el uso es necesario para dar el servicio que la persona pidió. Agendar la cita y cobrarla. También cubre pasos previos a pedido suyo.</span></li><li><span><b>Obligación legal</b> (<i>legal obligation</i>): una ley manda tratar el dato. La clínica guarda las facturas diez años porque la norma tributaria de su país se lo exige (el plazo concreto lo fija cada país). Un juez que ordena entregar una historia clínica es otro caso.</span></li><li><span><b>Interés vital</b> (<i>vital interests</i>): proteger la vida de alguien. Un paciente inconsciente llega a urgencias sin documentos: el equipo consulta su historial sin pedirle permiso, porque no puede darlo.</span></li><li><span><b>Interés público</b> (<i>public task</i>): una autoridad o quien cumple una misión pública, como una campaña oficial de vacunación. La clínica privada casi nunca usa esta base.</span></li><li><span><b>Interés legítimo</b> (<i>legitimate interests</i>): la organización tiene un interés razonable y los derechos de la persona no pesan más. La cámara de la recepción, para cuidar el local, es el ejemplo clásico. Exige una <b>ponderación</b>: comparar el interés de la clínica con lo que pierde la persona.</span></li></ol><p>Hay un detalle importante para la clínica. Los datos de salud son sensibles (más abajo), así que para tratarlos hace falta, además de una base del artículo 6, una <b>condición del artículo 9</b>. La atención médica la tiene: el RGPD permite tratar datos de salud para el diagnóstico y la asistencia sanitaria cuando lo hace un profesional sujeto a secreto profesional (art. 9.2.h y 9.3).</p><p>La base elegida <b>cambia lo que puede pedir la persona</b>. Con consentimiento puede retirarlo y llevarse sus datos; con contrato puede llevárselos pero no «retirar» nada; con obligación legal, ni lo uno ni lo otro; con interés legítimo o público puede oponerse. Por eso la elección no es un trámite: se decide <b>antes</b> de usar el dato y se dice en el aviso. El laboratorio te deja practicar con diez usos de la clínica.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Con qué base?: diez usos de datos de la clínica; elige la base legal de cada uno y mira la explicación</h3></div><p class="hint">Para cada uso (cobrar, recordar la cita, enviar promociones, entregar la historia clínica a un juez…) elige una de las seis bases del artículo 6 del RGPD. El laboratorio dice si es la mejor, explica por qué y, en la figura, ilumina qué puedes hacer tú como titular con esa base: retirar el consentimiento, llevarte tus datos u oponerte. Al final muestra tu puntaje.</p><style>
+[id="09-lab-1"] .pd9l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="09-lab-1"] .pd9l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="09-lab-1"] .pd9l1-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font:600 .85rem var(--f-display);color:var(--muted)}
+[id="09-lab-1"] .pd9l1-uso{font:600 1.05rem/1.35 var(--f-display);color:var(--ink);margin:2px 0 0}
+[id="09-lab-1"] .pd9l1-bases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:10px}
+[id="09-lab-1"] .pd9l1-bases button{text-align:left;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 .86rem var(--f-display);cursor:pointer}
+[id="09-lab-1"] .pd9l1-bases button small{display:block;font:500 .74rem var(--f-display);color:var(--muted)}
+[id="09-lab-1"] .pd9l1-bases button:disabled{cursor:default;opacity:.85}
+[id="09-lab-1"] .pd9l1-bases button.ok{border-color:var(--good);background:var(--good-soft)}
+[id="09-lab-1"] .pd9l1-bases button.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="09-lab-1"] .pd9l1-sv{overflow-x:auto;max-width:100%}
+[id="09-lab-1"] svg.pd9l1-svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--f-display)}
+[id="09-lab-1"] .pd9l1-th{fill:var(--muted);font:700 10.5px var(--f-display);letter-spacing:.04em}
+[id="09-lab-1"] .pd9l1-nom{fill:var(--ink);font:600 12px var(--f-display)}
+[id="09-lab-1"] .pd9l1-f{fill:var(--paper);stroke:var(--line);stroke-width:1}
+[id="09-lab-1"] .pd9l1-f.ok{fill:var(--good-soft);stroke:var(--good);stroke-width:2}
+[id="09-lab-1"] .pd9l1-f.mal{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2}
+[id="09-lab-1"] .pd9l1-si{fill:var(--good);font:700 14px var(--f-display)}
+[id="09-lab-1"] .pd9l1-no{fill:var(--muted);font:500 13px var(--f-display)}
+[id="09-lab-1"] .pd9l1-lis{list-style:none;margin:0;padding:0;font:500 .82rem var(--f-display);display:grid;gap:4px}
+[id="09-lab-1"] .pd9l1-lis li{padding:3px 8px;border-radius:6px;background:var(--paper)}
+[id="09-lab-1"] .pd9l1-lis li.ok{background:var(--good-soft)}
+[id="09-lab-1"] .pd9l1-lis li.mal{background:var(--warm-soft)}
+</style>
+<div class="pd9l1-caja">
+  <div class="pd9l1-top"><span id="pd9l1-n">Uso 1 de 10</span><span id="pd9l1-p">Aciertos: 0</span></div>
+  <span class="pd9l1-rot" style="margin-top:8px">La clínica quiere hacer esto con datos de sus pacientes o empleados</span>
+  <p class="pd9l1-uso" id="pd9l1-uso"></p>
+  <div class="pd9l1-bases" id="pd9l1-bases" role="group" aria-label="Las seis bases legales del artículo 6 del RGPD"></div>
+</div>
+<div class="btns" role="group" aria-label="Control del ejercicio" style="margin-top:12px">
+  <button type="button" class="primary" id="pd9l1-sig" disabled>Siguiente uso</button>
+  <button type="button" id="pd9l1-rs">Reiniciar</button>
+</div>
+<div class="pd9l1-caja" style="margin-top:12px"><span class="pd9l1-rot">Con esa base, qué puedes hacer tú como titular (RGPD, arts. 7.3, 20 y 21)</span><div class="pd9l1-sv"><svg id="pd9l1-svg" class="pd9l1-svg" viewBox="0 0 640 262" role="img" aria-label="Tabla de las seis bases legales con tres columnas: retirar el consentimiento, llevarte tus datos y oponerte. Se ilumina la fila de la base elegida"></svg></div></div>
+<div class="pd9l1-caja" style="margin-top:12px"><span class="pd9l1-rot">Tus respuestas</span><ul class="pd9l1-lis" id="pd9l1-lis"></ul></div>
+<div class="readout texto" id="pd9l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Ejercicio general basado en el RGPD (art. 6.1); otras leyes agrupan o nombran las bases de otra forma, y en algunos usos caben dos respuestas razonables: el laboratorio las acepta y lo dice. No es asesoría legal.</p></div></section>
+<section><h2>Consentimiento de verdad: libre, informado, específico y que se puede retirar</h2><div class="prose"><p>Todos hemos pulsado «Aceptar» sin leer. El RGPD define el <b>consentimiento</b> (art. 4.11) como una manifestación de voluntad <b>libre, específica, informada e inequívoca</b>, dada mediante una declaración o una clara acción afirmativa. Traducido: nadie puede decidir por ti en silencio.</p><ul><li><b>Libre</b>: no puedes estar obligado. Si dar la cita depende de aceptar promociones, el «sí» no es libre (art. 7.4).</li><li><b>Específico</b>: un sí por cada finalidad. «Aceptar todo» junta usos que no tienen nada que ver.</li><li><b>Informado</b>: sabes quién pide tus datos, para qué los quiere y que puedes retirar el permiso.</li><li><b>Inequívoco</b>: una acción tuya. Una casilla ya marcada no es una acción tuya.</li><li><b>Retirable</b>: <b>tan fácil retirarlo como darlo</b> (art. 7.3). Si se dio con un clic, no puede pedirse una carta firmada para quitarlo.</li><li><b>Demostrable</b>: la organización debe poder probar que lo tiene (art. 7.1): fecha, texto que se mostró y versión.</li></ul></div><figure class="fig fig-comparacion" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:720px" role="img" aria-label="Consentimiento que no vale frente a consentimiento que vale. A la izquierda, lo que no vale: una casilla ya marcada, un solo clic para aceptar todo, la letra pequeña dentro de términos largos, negar el servicio si no se acepta y exigir una carta para retirarlo. A la derecha, lo que vale: una casilla vacía que tú marcas, una casilla por finalidad, un texto claro y separado, que la cita no dependa de ello y que retirarlo sea tan fácil como darlo. Abajo: la clínica debe poder demostrar fecha, texto mostrado y versión." xmlns="http://www.w3.org/2000/svg"><defs><marker id="09d-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="09d-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="09d-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="09d-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">CONSENTIMIENTO: LIBRE, INFORMADO, ESPECÍFICO Y QUE SE PUEDE RETIRAR (RGPD, ARTS. 4 Y 7)</text>
+<rect x="20" y="40" width="425" height="340" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="232" y="66" class="t t-b" text-anchor="middle" style="fill:var(--warm)">No vale</text>
+<rect x="455" y="40" width="425" height="340" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="667" y="66" class="t t-b" text-anchor="middle" style="fill:var(--good)">Vale</text>
+<rect x="40" y="86" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<path d="M44 94 l4 4 l7 -9" fill="none" style="stroke:var(--warm);stroke-width:2.4"/>
+<rect x="475" y="86" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+
+<text x="68" y="100" class="t t-s" text-anchor="start">Casilla ya marcada: «Acepto»</text>
+<text x="503" y="100" class="t t-s" text-anchor="start">Casilla vacía: la marcas tú</text>
+<rect x="40" y="136" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<path d="M44 140 l10 10 m0 -10 l-10 10" fill="none" style="stroke:var(--warm);stroke-width:2"/>
+<rect x="475" y="136" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<path d="M479 145 l4 4 l7 -9" fill="none" style="stroke:var(--good);stroke-width:2.4"/>
+<text x="68" y="150" class="t t-s" text-anchor="start">«Aceptar todo» en un solo clic</text>
+<text x="503" y="150" class="t t-s" text-anchor="start">Una casilla por cada finalidad</text>
+<rect x="40" y="186" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<path d="M44 190 l10 10 m0 -10 l-10 10" fill="none" style="stroke:var(--warm);stroke-width:2"/>
+<rect x="475" y="186" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<path d="M479 195 l4 4 l7 -9" fill="none" style="stroke:var(--good);stroke-width:2.4"/>
+<text x="68" y="200" class="t t-s" text-anchor="start">Letra pequeña dentro de unos</text>
+<text x="503" y="200" class="t t-s" text-anchor="start">Texto claro, aparte de los demás</text>
+<text x="68" y="235" class="t t-s" text-anchor="start">términos de 12 páginas</text>
+<text x="503" y="235" class="t t-s" text-anchor="start">asuntos del formulario</text>
+<rect x="40" y="271" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<path d="M44 275 l10 10 m0 -10 l-10 10" fill="none" style="stroke:var(--warm);stroke-width:2"/>
+<rect x="475" y="271" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<path d="M479 280 l4 4 l7 -9" fill="none" style="stroke:var(--good);stroke-width:2.4"/>
+<text x="68" y="285" class="t t-s" text-anchor="start">Sin marcarla no te dan la cita</text>
+<text x="503" y="285" class="t t-s" text-anchor="start">La cita no depende de ella</text>
+<rect x="40" y="321" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<path d="M44 325 l10 10 m0 -10 l-10 10" fill="none" style="stroke:var(--warm);stroke-width:2"/>
+<rect x="475" y="321" width="18" height="18" rx="3" class="caja" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<path d="M479 330 l4 4 l7 -9" fill="none" style="stroke:var(--good);stroke-width:2.4"/>
+<text x="68" y="335" class="t t-s" text-anchor="start">Para retirarlo, una carta firmada</text>
+<text x="503" y="335" class="t t-s" text-anchor="start">Retirar es tan fácil como dar: un clic</text>
+<rect x="20" y="396" width="860" height="58" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="450" y="420" class="t t-s" text-anchor="middle">La clínica debe poder demostrarlo (art. 7.1): guarda la fecha, el texto exacto que se mostró y su versión.</text>
+<text x="450" y="440" class="t t-s" text-anchor="middle">Para datos de salud el RGPD pide consentimiento explícito si esa es la condición elegida (art. 9.2.a).</text>
+</svg></div><figcaption><b>Consentimiento que no vale y consentimiento que vale.</b> A la izquierda, cinco malas prácticas habituales: casilla premarcada, «aceptar todo», letra pequeña, condicionar el servicio y complicar la retirada. A la derecha, su versión correcta. Abajo, lo que la clínica debe guardar para demostrarlo.</figcaption></figure><div class="prose"><p>Casi todas las leyes de la región piden lo mismo con otras palabras. La nueva ley mexicana de 2025, por ejemplo, exige en su art. 11 pedir de nuevo el consentimiento cuando cambia la finalidad del tratamiento. Es un cambio respecto de la ley de 2010, que aceptaba finalidades «compatibles o análogas».</p><p><b>Tecnología para esto.</b> Los sitios web usan <b>plataformas de gestión del consentimiento</b> (<i>consent management platforms</i>, CMP), como Cookiebot, OneTrust o Klaro (esta última de código abierto), que muestran el aviso de cookies, guardan la elección de cada visitante con su fecha y su versión, y avisan al sitio qué puede cargar. El capítulo 2 mostró cómo se ve desde el lado del visitante.</p></div></section>
+<section><h2>Los principios: finalidad, minimización, exactitud, plazo de conservación, seguridad y responsabilidad proactiva</h2><div class="prose"><p>Las bases legales dicen <b>cuándo</b> se pueden usar los datos. Los principios dicen <b>cómo</b> hacerlo. El artículo 5 del RGPD tiene siete, y casi las mismas ideas, con otros nombres, están en cada ley de la región.</p></div><figure class="fig fig-comparacion" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 520" style="min-width:720px" role="img" aria-label="Los principios del artículo 5 del RGPD con un ejemplo de la clínica. Licitud, lealtad y transparencia: una base legal y un aviso claro. Limitación de la finalidad: el teléfono sirve para citas, no para vender seguros. Minimización: no pedir el estado civil para una vacuna. Exactitud: actualizar teléfono y póliza en cada cita. Limitación del plazo de conservación: la cámara 30 días y los SMS 90 días, plazos de ejemplo del curso. Integridad y confidencialidad: nómina cifrada e historia clínica solo para su médico. Responsabilidad proactiva: registro de actividades, delegado y contratos con encargados." xmlns="http://www.w3.org/2000/svg"><defs><marker id="09e-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="09e-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="09e-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="09e-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">LOS PRINCIPIOS COMUNES (RGPD, ART. 5): QUÉ EXIGEN Y CÓMO SE VEN EN LA CLÍNICA</text>
+<rect x="20" y="36" width="860" height="30" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="35" y="56" class="t t-s t-b" text-anchor="start">Principio</text>
+<text x="270" y="56" class="t t-s t-b" text-anchor="start">Qué exige</text>
+<text x="560" y="56" class="t t-s t-b" text-anchor="start">En la clínica</text>
+<rect x="20" y="76" width="860" height="52" rx="8" class="caja"/>
+<text x="35" y="107" class="t t-s t-b" text-anchor="start">Licitud, lealtad y transparencia</text>
+<text x="270" y="107" class="t t-s" text-anchor="start">Una base legal y decir la verdad</text>
+<text x="560" y="107" class="t t-s" text-anchor="start">Aviso de privacidad claro y completo</text>
+<rect x="20" y="136" width="860" height="52" rx="8" class="caja"/>
+<text x="35" y="167" class="t t-s t-b" text-anchor="start">Limitación de la finalidad</text>
+<text x="270" y="167" class="t t-s" text-anchor="start">Usar el dato solo para lo que se dijo</text>
+<text x="560" y="167" class="t t-s" text-anchor="start">El teléfono sirve para citas, no para ventas</text>
+<rect x="20" y="196" width="860" height="52" rx="8" class="caja"/>
+<text x="35" y="227" class="t t-s t-b" text-anchor="start">Minimización</text>
+<text x="270" y="227" class="t t-s" text-anchor="start">Pedir solo lo necesario</text>
+<text x="560" y="227" class="t t-s" text-anchor="start">No pedir estado civil para una vacuna</text>
+<rect x="20" y="256" width="860" height="52" rx="8" class="caja"/>
+<text x="35" y="287" class="t t-s t-b" text-anchor="start">Exactitud</text>
+<text x="270" y="287" class="t t-s" text-anchor="start">Datos correctos y al día</text>
+<text x="560" y="287" class="t t-s" text-anchor="start">Confirmar teléfono y póliza en cada cita</text>
+<rect x="20" y="316" width="860" height="52" rx="8" class="caja"/>
+<text x="35" y="347" class="t t-s t-b" text-anchor="start">Limitación del plazo</text>
+<text x="270" y="347" class="t t-s" text-anchor="start">No guardar más de lo necesario</text>
+<text x="560" y="347" class="t t-s" text-anchor="start">Cámara 30 días, SMS 90 días (de ejemplo)</text>
+<rect x="20" y="376" width="860" height="52" rx="8" class="caja"/>
+<text x="35" y="407" class="t t-s t-b" text-anchor="start">Integridad y confidencialidad</text>
+<text x="270" y="407" class="t t-s" text-anchor="start">Seguridad adecuada al riesgo</text>
+<text x="560" y="407" class="t t-s" text-anchor="start">Nómina cifrada; historia solo para su médico</text>
+<rect x="20" y="436" width="860" height="52" rx="8" class="caja"/>
+<text x="35" y="467" class="t t-s t-b" text-anchor="start">Responsabilidad proactiva</text>
+<text x="270" y="467" class="t t-s" text-anchor="start">Poder demostrar que se cumple</text>
+<text x="560" y="467" class="t t-s" text-anchor="start">Registro, delegado y contratos con encargados</text>
+</svg></div><figcaption><b>Los principios del artículo 5 y cómo se ven en la clínica.</b> Siete filas: licitud, lealtad y transparencia; limitación de la finalidad; minimización; exactitud; limitación del plazo; integridad y confidencialidad; y responsabilidad proactiva. Cada una con lo que exige y un ejemplo de la clínica. Los plazos de la cámara (30 días) y de los SMS (90 días) son inventados para el curso.</figcaption></figure><div class="prose"><ol class="steps"><li><span><b>Licitud, lealtad y transparencia</b> (<i>lawfulness, fairness and transparency</i>): tener una base legal, no engañar y explicar con claridad. La <b>lealtad</b> (<i>fairness</i>) es no usar los datos de una forma que la persona no esperaría.</span></li><li><span><b>Limitación de la finalidad</b> (<i>purpose limitation</i>): se recogen con un fin concreto y no se usan para otro incompatible. El teléfono que diste para recordar tu cita no sirve para venderte un seguro.</span></li><li><span><b>Minimización de datos</b> (<i>data minimisation</i>): solo lo necesario. Si una vacuna no necesita tu estado civil, el formulario no debe preguntarlo (lo corregirás en el capítulo 12).</span></li><li><span><b>Exactitud</b> (<i>accuracy</i>): datos correctos y actualizados. Un teléfono viejo manda recordatorios a otra persona.</span></li><li><span><b>Limitación del plazo de conservación</b> (<i>storage limitation</i>): guardarlos solo el tiempo necesario. Es lo que pasa con la grabación de la cámara, que se borra a los 30 días, o con los recordatorios por SMS, a los 90 (plazos de ejemplo del curso; cada país fija los suyos para la historia clínica).</span></li><li><span><b>Integridad y confidencialidad</b> (<i>integrity and confidentiality</i>), o seguridad: proteger los datos con medidas técnicas y de organización adecuadas al riesgo. Es todo lo que aprendiste en los capítulos 3 a 8: cifrar la nómina, usar un segundo factor, que la historia clínica la abra solo su médico.</span></li><li><span><b>Responsabilidad proactiva</b> (<i>accountability</i>): la organización no solo cumple, sino que <b>puede demostrarlo</b> (art. 5.2): registros, contratos con encargados, un delegado, evaluaciones de riesgo. Hace falta un papel, no solo buena fe.</span></li></ol><p><b>Tecnología para esto.</b> Para demostrar, las organizaciones llevan un <b>registro de actividades de tratamiento</b> (<i>record of processing activities</i>, RoPA): una lista de qué datos tratan, para qué, con qué base, con quién los comparten y por cuánto tiempo. Puede ser una hoja de cálculo bien llevada o un programa especializado de gobierno de datos. Las herramientas de <b>prevención de pérdida de datos</b> (<i>data loss prevention</i>, DLP), como las de Microsoft Purview o Google Workspace, vigilan que ciertos datos, por ejemplo una cédula o una tarjeta, no salgan por correo sin protección.</p></div></section>
+<section><h2>Datos sensibles y datos de menores: las reglas más estrictas</h2><div class="prose"><p>El capítulo 1 explicó los datos sensibles. El RGPD los llama <b>categorías especiales de datos</b> (art. 9): origen étnico o racial, opiniones políticas, convicciones religiosas o filosóficas, afiliación sindical, datos genéticos y biométricos para identificar a una persona, <b>datos de salud</b> y vida u orientación sexual. La regla de partida es <b>la prohibición</b>, con excepciones: el consentimiento explícito, la asistencia sanitaria con secreto profesional, la protección de la vida, el cumplimiento de una reclamación legal y otras (art. 9.2).</p><p>Para la clínica quiere decir dos cosas distintas: tratar datos de salud <b>para atender al paciente</b> tiene su excepción; usarlos <b>para otra cosa</b> (por ejemplo una campaña que invite a «pacientes con diabetes» a comprar un producto) necesita otra condición, normalmente el consentimiento explícito.</p><p>Los <b>menores</b> tienen reglas propias. Para los servicios de internet que se ofrecen directamente a niños, el RGPD fija en 16 años la edad desde la que el niño puede consentir solo, y los países de la Unión pueden bajarla hasta 13 (art. 8). Chile, en su ley de 2024, llama niños a los menores de 14 años; Brasil pide el consentimiento de un padre o responsable legal para los datos de niños. En la clínica, el carné de vacunación de un niño lo gestionan sus padres.</p></div></section>
+<section><h2>El aviso de privacidad: qué debe decir y cómo leerlo</h2><div class="prose"><p>El <b>aviso de privacidad</b> (<i>privacy notice</i>) es el documento donde la organización cumple el principio de transparencia. En el RGPD son los artículos 13 y 14; en México la ley lo llama «aviso de privacidad» y lista su contenido en el artículo 15.</p></div><figure class="fig fig-esquema" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:720px" role="img" aria-label="Las seis preguntas que debe responder un aviso de privacidad. Quién eres: el responsable y cómo contactarlo, incluido el delegado. Qué datos recoges. Para qué los usas y con qué base legal. Con quién los compartes, incluso si salen a otro país. Por cuánto tiempo los guardas. Qué derechos tengo y a quién reclamo si no me responden. Referencias: artículos 13 y 14 del RGPD y artículo 15 de la ley mexicana de 2025." xmlns="http://www.w3.org/2000/svg"><defs><marker id="09f-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="09f-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="09f-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="09f-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">EL AVISO DE PRIVACIDAD: SEIS PREGUNTAS QUE NO PUEDE DEJAR SIN RESPUESTA</text>
+<rect x="20" y="40" width="280" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="160.0" y="65" class="t t-s t-b" text-anchor="middle">1. ¿Quién eres?</text>
+<text x="160.0" y="84" class="t t-s" text-anchor="middle">El responsable y cómo</text>
+<text x="160.0" y="102" class="t t-s" text-anchor="middle">contactarlo, y al delegado</text>
+<text x="160.0" y="120" class="t t-s" text-anchor="middle">de protección de datos.</text>
+<rect x="315" y="40" width="280" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="455.0" y="65" class="t t-s t-b" text-anchor="middle">2. ¿Qué datos recoges?</text>
+<text x="455.0" y="84" class="t t-s" text-anchor="middle">Cuáles, y cuáles son</text>
+<text x="455.0" y="102" class="t t-s" text-anchor="middle">sensibles (salud, por</text>
+<text x="455.0" y="120" class="t t-s" text-anchor="middle">ejemplo).</text>
+<rect x="610" y="40" width="280" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="750.0" y="65" class="t t-s t-b" text-anchor="middle">3. ¿Para qué y con qué base?</text>
+<text x="750.0" y="84" class="t t-s" text-anchor="middle">Cada finalidad con su base</text>
+<text x="750.0" y="102" class="t t-s" text-anchor="middle">legal: contrato, ley,</text>
+<text x="750.0" y="120" class="t t-s" text-anchor="middle">consentimiento…</text>
+<rect x="20" y="190" width="280" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="160.0" y="215" class="t t-s t-b" text-anchor="middle">4. ¿Con quién los compartes?</text>
+<text x="160.0" y="234" class="t t-s" text-anchor="middle">Encargados, aseguradoras,</text>
+<text x="160.0" y="252" class="t t-s" text-anchor="middle">autoridades, y si los datos</text>
+<text x="160.0" y="270" class="t t-s" text-anchor="middle">salen a otro país.</text>
+<rect x="315" y="190" width="280" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="455.0" y="215" class="t t-s t-b" text-anchor="middle">5. ¿Cuánto tiempo?</text>
+<text x="455.0" y="234" class="t t-s" text-anchor="middle">El plazo de conservación</text>
+<text x="455.0" y="252" class="t t-s" text-anchor="middle">o el criterio para fijarlo.</text>
+<rect x="610" y="190" width="280" height="135" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="750.0" y="215" class="t t-s t-b" text-anchor="middle">6. ¿Qué derechos tengo?</text>
+<text x="750.0" y="234" class="t t-s" text-anchor="middle">Cuáles, cómo ejercerlos y</text>
+<text x="750.0" y="252" class="t t-s" text-anchor="middle">ante qué autoridad reclamar</text>
+<text x="750.0" y="270" class="t t-s" text-anchor="middle">si no responden.</text>
+<rect x="20" y="345" width="860" height="62" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450" y="370" class="t t-s" text-anchor="middle">Un buen aviso se lee en dos minutos, usa palabras de todos los días y no esconde nada en letra pequeña.</text>
+<text x="450" y="390" class="t t-s t-m" text-anchor="middle">Base: RGPD arts. 13 y 14; en México, art. 15 de la ley de 2025 (identidad, datos, finalidades, derechos).</text>
+</svg></div><figcaption><b>Seis preguntas que un aviso no puede dejar sin responder.</b> Quién es el responsable y cómo contactarlo; qué datos recoge; para qué los usa y con qué base legal; con quién los comparte, incluso si salen a otro país; por cuánto tiempo los guarda; y qué derechos tienes y ante quién reclamar.</figcaption></figure><div class="prose"><p>Cómo se lee uno bueno: busca esas seis respuestas. Un aviso que dice «podremos usar tus datos para fines comerciales y otros» no dice <b>para qué</b>; uno que no dice <b>por cuánto tiempo</b> incumple un requisito básico, y uno que oculta que los datos salen a otro país esconde justo lo que más te interesa. El de la clínica es el mismo formulario del capítulo 12, y tiene fallos que verás ahora.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Aviso de privacidad marcado: pasa por un aviso de ejemplo de la clínica y resalta dónde dice qué datos, para qué, con qué base, por cuánto tiempo, con quién y qué derechos</h3></div><p class="hint">Elige una categoría y pulsa las frases que la contienen. «Revisar» te dice qué marcaste bien, qué te faltó y qué respuesta <b>no existe</b> en el aviso. Cambia entre el aviso original y el corregido para ver qué lo arregla.</p><style>
+[id="09-lab-2"] .pd9l2-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="09-lab-2"] .pd9l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="09-lab-2"] .pd9l2-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:6px}
+[id="09-lab-2"] .pd9l2-cats button{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 .82rem var(--f-display);cursor:pointer}
+[id="09-lab-2"] .pd9l2-cats button i{width:12px;height:12px;border-radius:3px;flex:none}
+[id="09-lab-2"] .pd9l2-cats button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+[id="09-lab-2"] .pd9l2-av{display:grid;gap:6px;margin-top:10px}
+[id="09-lab-2"] .pd9l2-fr{padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);font:500 .9rem/1.4 var(--f-body);color:var(--ink);cursor:pointer;position:relative}
+[id="09-lab-2"] .pd9l2-fr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[id="09-lab-2"] .pd9l2-fr b{display:block;font:700 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+[id="09-lab-2"] .pd9l2-fr.c0{background:var(--accent-soft);border-color:var(--accent)}
+[id="09-lab-2"] .pd9l2-fr.c1{background:var(--good-soft);border-color:var(--good)}
+[id="09-lab-2"] .pd9l2-fr.c2{background:var(--warm-soft);border-color:var(--warm)}
+[id="09-lab-2"] .pd9l2-fr.c3{background:var(--c-tra-s);border-color:var(--c-tra)}
+[id="09-lab-2"] .pd9l2-fr.c4{background:var(--c-fis-s);border-color:var(--c-fis)}
+[id="09-lab-2"] .pd9l2-fr.c5{background:var(--d-casa-s);border-color:var(--d-casa)}
+[id="09-lab-2"] .pd9l2-i0{background:var(--accent)}[id="09-lab-2"] .pd9l2-i1{background:var(--good)}[id="09-lab-2"] .pd9l2-i2{background:var(--warm)}
+[id="09-lab-2"] .pd9l2-i3{background:var(--c-tra)}[id="09-lab-2"] .pd9l2-i4{background:var(--c-fis)}[id="09-lab-2"] .pd9l2-i5{background:var(--d-casa)}
+[id="09-lab-2"] .pd9l2-sv{overflow-x:auto;max-width:100%}
+[id="09-lab-2"] svg.pd9l2-svg{display:block;width:100%;min-width:560px;height:auto;font-family:var(--f-display)}
+[id="09-lab-2"] .pd9l2-ch{fill:var(--paper);stroke:var(--line);stroke-width:1.2}
+[id="09-lab-2"] .pd9l2-ch.ok{fill:var(--good-soft);stroke:var(--good);stroke-width:2}
+[id="09-lab-2"] .pd9l2-ch.mal{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2}
+[id="09-lab-2"] .pd9l2-tn{fill:var(--ink);font:700 11px var(--f-display)}
+[id="09-lab-2"] .pd9l2-ts{fill:var(--muted);font:500 10px var(--f-display)}
+[id="09-lab-2"] .pd9l2-lis{list-style:none;margin:0;padding:0;font:500 .83rem/1.4 var(--f-display);display:grid;gap:4px}
+[id="09-lab-2"] .pd9l2-lis li{padding:4px 8px;border-radius:6px;background:var(--paper)}
+[id="09-lab-2"] .pd9l2-lis li.ok{background:var(--good-soft)}
+[id="09-lab-2"] .pd9l2-lis li.mal{background:var(--warm-soft)}
+</style>
+<div class="opciones">
+  <label>Aviso que vas a revisar
+    <select id="pd9l2-ver"><option value="A" selected>Aviso original de la clínica</option><option value="B">Aviso corregido</option></select>
+  </label>
+</div>
+<div class="pd9l2-caja" style="margin-top:12px">
+  <span class="pd9l2-rot">1. Elige qué buscas · 2. Pulsa las frases que lo dicen (otra vez para quitarla)</span>
+  <div class="pd9l2-cats" id="pd9l2-cats" role="group" aria-label="Categorías para marcar"></div>
+  <div class="pd9l2-av" id="pd9l2-av"></div>
+</div>
+<div class="btns" role="group" aria-label="Control" style="margin-top:12px">
+  <button type="button" class="primary" id="pd9l2-rev">Revisar</button>
+  <button type="button" id="pd9l2-sol">Marcar por mí</button>
+  <button type="button" id="pd9l2-rs">Reiniciar</button>
+</div>
+<div class="pd9l2-caja" style="margin-top:12px"><span class="pd9l2-rot">Qué responde el aviso a las seis preguntas</span><div class="pd9l2-sv"><svg id="pd9l2-svg" class="pd9l2-svg" viewBox="0 0 640 84" role="img" aria-label="Seis fichas, una por pregunta del aviso de privacidad, que se colorean al revisar: verde si el aviso responde completa, rojo si falta algo"></svg></div></div>
+<div class="pd9l2-caja" style="margin-top:12px"><span class="pd9l2-rot">Resultado de la revisión</span><ul class="pd9l2-lis" id="pd9l2-lis"></ul></div>
+<div class="readout texto" id="pd9l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">El aviso es inventado y corresponde al formulario original de la clínica del curso. Las seis preguntas salen de los artículos 13 y 14 del RGPD. No es asesoría legal.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Busca el aviso de privacidad de un servicio que uses y marca en él las seis respuestas</h3></div><p>Hazlo con un sitio o una aplicación que ya uses (una tienda, tu banco, una red social). No necesitas registrarte ni dar ningún dato.</p><ol class="steps"><li><span>Abre el sitio y baja hasta el pie de la página: busca el enlace «Privacidad», «Política de privacidad» o «Aviso de privacidad». En una aplicación del teléfono suele estar en su ficha de la tienda de aplicaciones y en sus ajustes.</span></li><li><span>Copia en un bloc de notas, o subraya, las frases que contestan cada pregunta: quién es el responsable, qué datos recoge, para qué y con qué base, con quién los comparte, por cuánto tiempo los guarda y qué derechos tienes.</span></li><li><span>Anota las que no encuentres y las que estén en palabras tan generales que no digan nada («fines comerciales», «mejorar la experiencia»).</span></li></ol><p><b>Qué observar:</b> cuántas de las seis preguntas se contestan con claridad. Es normal que falte el plazo de conservación o la base legal; si faltan varias, el aviso cumple la forma pero no la transparencia. Si el servicio está en la Unión Europea, el aviso debe mencionar el delegado de protección de datos cuando exista y tu derecho a reclamar ante la autoridad.</p></div><div class="ml"><b>En la práctica</b><p>Cuando la clínica nombra a su delegado de protección de datos, su primera tarea no es redactar políticas: es hacer el inventario. Revisa los datos que ya tiene (los del capítulo 1), le asigna a cada uso una base legal, comprueba que cada encargado (el estudio contable, Nube Ejemplo) tenga su contrato y apunta todo en el registro de actividades. De esa lista salen después el aviso de privacidad, los plazos de conservación y las respuestas a las solicitudes de derechos del capítulo 10.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p>Todo tratamiento de datos necesita una base legal, una finalidad clara y un plazo. Quien decide es el responsable; quien obedece, el encargado, y entre ambos hay un contrato. El consentimiento solo vale si es libre, específico, informado y fácil de retirar, y el aviso de privacidad es donde la organización dice la verdad sobre todo eso. En el capítulo 10 verás qué puedes <b>exigir</b> tú como titular.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Quién es el responsable y quién el encargado cuando la clínica manda la nómina al estudio contable externo?</summary><p>La clínica es la responsable (decide para qué y cómo se usan los datos) y el estudio contable es el encargado, que los trata por cuenta de ella, con instrucciones y un contrato escrito.</p></details><details><summary>¿Por qué «consiento» no sirve como base legal para guardar las facturas diez años?</summary><p>Porque guardarlas lo manda una ley: la base es la obligación legal, y la persona no puede retirarla. El consentimiento solo sirve cuando el sí puede ser libre y retirable.</p></details><details><summary>Un formulario trae una casilla ya marcada que dice «Acepto recibir promociones». ¿Qué le falta para ser un consentimiento válido?</summary><p>Que sea una acción afirmativa de la persona (la casilla debe estar vacía), una finalidad por casilla y que no condicione el servicio.</p></details><details><summary>¿Qué principio se rompe si el teléfono entregado para recordar la cita se usa para ofrecer un seguro?</summary><p>La limitación de la finalidad: los datos se recogieron para un fin y se usan para otro incompatible.</p></details><details><summary>¿Por qué usar datos de salud para atender al paciente no necesita consentimiento, pero usarlos en una campaña comercial sí?</summary><p>Porque la asistencia sanitaria tiene su propia excepción en el artículo 9 del RGPD (con secreto profesional), mientras que una campaña comercial es otra finalidad que necesita otra condición, normalmente el consentimiento explícito.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la ponderación del interés legítimo (<i>legitimate interests assessment</i>) y qué tres preguntas se hace una organización antes de usar esa base?<small>Pista: busca «legitimate interests assessment ICO» o la guía del Comité Europeo de Protección de Datos.</small></li><li>¿Qué es un corresponsable del tratamiento y qué dice el artículo 26 del RGPD sobre repartir las obligaciones entre dos organizaciones?</li><li>¿Qué es el Marco de Transparencia y Consentimiento (<i>Transparency and Consent Framework</i>) de IAB Europe y por qué fue cuestionado por las autoridades de protección de datos?<small>Pista: busca «IAB Europe TCF decisión autoridad belga».</small></li><li>¿Qué significa que el RGPD sea un reglamento y no una directiva, y qué margen les deja a los países en cosas como la edad del consentimiento de los menores?</li><li>¿Qué es el principio de lealtad (<i>fairness</i>) y qué ejemplos de uso «desleal» de datos se discuten en las guías europeas?</li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807" target="_blank" rel="noopener">Reglamento (UE) 2016/679 (RGPD), texto consolidado en español (BOE) <small>el texto completo, con sus considerandos, para leer los artículos 5 a 9 y 13 a 14</small></a><a class="vid" href="https://www.edps.europa.eu/data-protection/our-work/subjects/international-cooperation_en" target="_blank" rel="noopener">Cooperación internacional en protección de datos (Supervisor Europeo de Protección de Datos) <small>incluye el Convenio 108 y otros acuerdos, en inglés</small></a><a class="vid" href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_es" target="_blank" rel="noopener">Directrices 05/2020 del Comité Europeo de Protección de Datos sobre el consentimiento <small>qué es un consentimiento válido, con ejemplos</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="09-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const B=[
+ {k:'a',n:'a) Consentimiento',d:'La persona dice sí, libremente',r:[1,1,0]},
+ {k:'b',n:'b) Contrato',d:'Hace falta para dar el servicio',r:[0,1,0]},
+ {k:'c',n:'c) Obligación legal',d:'Una ley lo manda',r:[0,0,0]},
+ {k:'d',n:'d) Interés vital',d:'Proteger una vida',r:[0,0,0]},
+ {k:'e',n:'e) Interés público',d:'Una misión pública lo exige',r:[0,0,1]},
+ {k:'f',n:'f) Interés legítimo',d:'Interés razonable, tras ponderar',r:[0,0,1]}
+];
+const U=[
+ {t:'Agendar la cita que el paciente pidió en el portal.',c:'b',x:[],e:'Sin sus datos no hay cita: hace falta para dar el servicio que él pidió, así que la base es el contrato. Como son datos de salud, además se apoya en la condición de asistencia sanitaria del artículo 9.'},
+ {t:'Enviar un SMS recordando la cita de mañana.',c:'b',x:['f'],e:'Recordar la cita es parte del servicio: contrato. Algunas autoridades aceptan también el interés legítimo. Lo que no se vale es meter publicidad en el mismo mensaje: eso necesita otra base.'},
+ {t:'Guardar las facturas durante diez años.',c:'c',x:[],e:'Lo manda la norma tributaria de cada país: obligación legal. Por eso el paciente no puede pedir que se borren antes de tiempo (art. 17.3.b). El plazo exacto lo fija cada país.'},
+ {t:'Enviar por correo promociones de vacunación a toda la base de pacientes.',c:'a',x:[],e:'Es publicidad: ni hace falta para dar el servicio ni lo manda una ley. Lo normal es pedir consentimiento, con una forma fácil de darse de baja. Con interés legítimo y derecho de oposición algunas leyes lo permiten, pero para mensajes electrónicos suelen exigir permiso.'},
+ {t:'Entregar a un juez la historia clínica de un paciente, porque la pidió por orden judicial.',c:'c',x:[],e:'Una orden judicial es una obligación legal. La clínica no puede negarse, y el paciente no puede retirar nada. Entrega solo lo que la orden pide.'},
+ {t:'Consultar el historial de alergias de un paciente que llega inconsciente y sin documentos.',c:'d',x:[],e:'Proteger una vida cuando la persona no puede consentir: interés vital. Termina cuando el paciente recupera la conciencia; después se vuelve a la base normal.'},
+ {t:'Grabar con una cámara la puerta de la recepción para cuidar el local.',c:'f',x:[],e:'Cuidar los bienes es un interés razonable, pero hay que ponderarlo: aviso visible, cámara que no apunta a donde se desviste el paciente y grabación que se borra a los 30 días. Si pesa más la intimidad, no se puede.'},
+ {t:'Pagar el sueldo de los 14 empleados cada mes.',c:'b',x:[],e:'Es el contrato de trabajo. La nómina tiene además obligaciones legales (impuestos, seguridad social), que son otra base para esos otros usos.'},
+ {t:'Publicar en las redes sociales la foto de una paciente en la inauguración del consultorio.',c:'a',x:[],e:'Nada obliga a publicarla ni hace falta para atenderla. Solo vale su consentimiento, libre, para esa foto y esa finalidad, y ella puede retirarlo después.'},
+ {t:'Enviar una encuesta de satisfacción a quienes se atendieron esta semana.',c:'f',x:['a'],e:'Mejorar el servicio es un interés razonable de la clínica y poco invasivo para el paciente: interés legítimo, con una forma de oponerse. También sería válido pedir consentimiento si la clínica prefiere ese camino.'}
+];
+let i=0,ok=0,resp=[];
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function tabla(sel,cor){
+  const svg=$('#pd9l1-svg');svg.textContent='';
+  const cols=[['Retirar tu «sí»',300],['Llevarte tus datos',420],['Oponerte',540]];
+  svg.appendChild(el('text',{x:10,y:16,class:'pd9l1-th'},'BASE LEGAL'));
+  cols.forEach(c=>svg.appendChild(el('text',{x:c[1],y:16,'text-anchor':'middle',class:'pd9l1-th'},c[0].toUpperCase())));
+  B.forEach((b,j)=>{
+    const y=26+j*38;
+    let cl='pd9l1-f';
+    if(sel!==null&&b.k===cor)cl+=' ok';else if(sel===b.k)cl+=' mal';
+    svg.appendChild(el('rect',{x:4,y:y,width:632,height:34,rx:6,class:cl}));
+    svg.appendChild(el('text',{x:12,y:y+21,class:'pd9l1-nom'},b.n));
+    b.r.forEach((v,m)=>svg.appendChild(el('text',{x:cols[m][1],y:y+22,'text-anchor':'middle',class:v?'pd9l1-si':'pd9l1-no'},v?'sí':'no')));
+  });
+}
+function lista(){
+  const ul=$('#pd9l1-lis');ul.textContent='';
+  U.forEach((u,j)=>{
+    const li=document.createElement('li');
+    if(j<resp.length){
+      const bueno=resp[j]===u.c||u.x.indexOf(resp[j])>=0;
+      li.className=bueno?'ok':'mal';
+      li.textContent=(j+1)+'. '+(bueno?'✔ ':'✘ ')+u.t+' → tú: '+resp[j]+(bueno?'':'; mejor: '+u.c);
+    }else{li.textContent=(j+1)+'. '+u.t;}
+    ul.appendChild(li);
+  });
+}
+function pinta(){
+  const u=U[i];
+  $('#pd9l1-n').textContent='Uso '+(i+1)+' de '+U.length;
+  $('#pd9l1-p').textContent='Aciertos: '+ok;
+  $('#pd9l1-uso').textContent=u.t;
+  const cont=$('#pd9l1-bases');cont.textContent='';
+  const hecho=resp.length>i;
+  B.forEach(b=>{
+    const bt=document.createElement('button');bt.type='button';
+    const t=document.createTextNode(b.n);bt.appendChild(t);
+    const sm=document.createElement('small');sm.textContent=b.d;bt.appendChild(sm);
+    if(hecho){
+      bt.disabled=true;
+      if(b.k===u.c||u.x.indexOf(b.k)>=0&&b.k===resp[i])bt.className='ok';
+      else if(b.k===resp[i])bt.className='mal';
+    }
+    bt.addEventListener('click',()=>elige(b.k));
+    cont.appendChild(bt);
+  });
+  tabla(hecho?resp[i]:null,u.c);
+  lista();
+  $('#pd9l1-sig').disabled=!hecho||i>=U.length-1&&true;
+  const out=$('#pd9l1-out');out.textContent='';const sp=document.createElement('span');
+  if(!hecho)sp.textContent='Elige la base legal que mejor sirve para este uso.';
+  else{
+    const bueno=resp[i]===u.c||u.x.indexOf(resp[i])>=0;
+    sp.textContent=(bueno?(resp[i]===u.c?'Bien. ':'Válida también. '):'No es la mejor. ')+u.e;
+    if(i===U.length-1)sp.textContent+=' Fin: acertaste '+ok+' de '+U.length+'. La base se elige antes de usar el dato y decide qué puede pedir la persona.';
+  }
+  out.appendChild(sp);
+}
+function elige(k){
+  if(resp.length>i)return;
+  const u=U[i];resp.push(k);
+  if(k===u.c||u.x.indexOf(k)>=0)ok++;
+  pinta();
+  if(i<U.length-1)$('#pd9l1-sig').disabled=false;
+}
+$('#pd9l1-sig').addEventListener('click',()=>{if(i<U.length-1){i++;pinta();}});
+$('#pd9l1-rs').addEventListener('click',()=>{i=0;ok=0;resp=[];pinta();});
+pinta();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="09-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const C=[
+ {k:'quien',n:'¿Quién eres?',req:['resp','deleg'],falta:{deleg:'no dice cómo contactar al delegado de protección de datos'}},
+ {k:'datos',n:'¿Qué datos?',req:['datos'],falta:{}},
+ {k:'para',n:'¿Para qué y con qué base?',req:['fin','base'],falta:{base:'dice para qué usa los datos, pero no con qué base legal',vago:'«otros fines comerciales o estadísticos» no dice para qué'}},
+ {k:'con',n:'¿Con quién?',req:['con','pais'],falta:{}},
+ {k:'plazo',n:'¿Cuánto tiempo?',req:['plazo'],falta:{}},
+ {k:'der',n:'¿Qué derechos?',req:['der','reclama'],falta:{reclama:'no dice ante qué autoridad se puede reclamar'}}
+];
+const BASE=[
+ {t:'Clínica Ejemplo, representada por su administrador, es la responsable del tratamiento de sus datos personales.',c:'quien',f:['resp']},
+ {t:'Recogemos su nombre, cédula, fecha de nacimiento, sexo, teléfono, correo, dirección, estado civil, profesión, aseguradora y póliza, el motivo de la consulta y cómo nos conoció.',c:'datos',f:['datos']},
+ {t:'Usamos estos datos para agendar y prestar la atención médica, cobrarla y recordarle sus citas.',c:'para',f:['fin']},
+ {t:'Mantenemos medidas de seguridad para proteger su información.',c:'otro',f:[]},
+ {t:'Su historia clínica se conserva 15 años desde la última atención y la facturación, 10 años.',c:'plazo',f:['plazo']},
+ {t:'Compartimos datos con su aseguradora, con el laboratorio que procesa sus exámenes y con el proveedor de la nube donde guardamos la agenda y la facturación, que tiene sus servidores en otro país.',c:'con',f:['con','pais']},
+ {t:'Usted puede pedir acceso, rectificación, supresión, oposición y portabilidad escribiendo a privacidad@clinica.ejemplo.com.',c:'der',f:['der']},
+ {t:'La clínica atiende de lunes a viernes de 08:00 a 17:00.',c:'otro',f:[]}
+];
+const A=BASE.slice();
+A.splice(3,0,{t:'También podemos usarlos para promociones y otros fines comerciales o estadísticos.',c:'para',f:['vago']});
+const B=BASE.slice();
+B.splice(1,0,{t:'Nuestro delegado de protección de datos, un consultor externo, atiende en delegado@clinica.ejemplo.com.',c:'quien',f:['deleg']});
+B.splice(4,0,{t:'Solo le enviaremos promociones si usted lo acepta en una casilla aparte, y puede retirarlo en cualquier momento.',c:'para',f:['fin']});
+B.splice(5,0,{t:'Cada uso tiene su base legal: la atención y el cobro, el contrato; guardar las facturas, la ley; las promociones, su consentimiento.',c:'para',f:['base']});
+B.splice(B.length-1,0,{t:'Si no recibe respuesta, puede reclamar ante la autoridad de protección de datos de su país.',c:'der',f:['reclama']});
+let S,marks,act=null,revisado=false;
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function idxCat(k){return C.findIndex(c=>c.k===k);}
+function estado(cat){
+  const fl=[];S.forEach(s=>{if(s.c===cat.k)s.f.forEach(f=>fl.push(f));});
+  const falt=cat.req.filter(r=>fl.indexOf(r)<0);
+  const msgs=falt.map(f=>cat.falta[f]||'falta '+f);
+  if(fl.indexOf('vago')>=0)msgs.push(cat.falta.vago);
+  return msgs;
+}
+function pintaCats(){
+  const cont=$('#pd9l2-cats');cont.textContent='';
+  C.forEach((c,j)=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',act===j?'true':'false');
+    const i=document.createElement('i');i.className='pd9l2-i'+j;b.appendChild(i);
+    b.appendChild(document.createTextNode(c.n));
+    b.addEventListener('click',()=>{act=act===j?null:j;pintaCats();});
+    cont.appendChild(b);
+  });
+}
+function pintaAviso(){
+  const av=$('#pd9l2-av');av.textContent='';
+  S.forEach((s,j)=>{
+    const d=document.createElement('div');d.className='pd9l2-fr'+(marks[j]!==null?' c'+marks[j]:'');
+    d.setAttribute('role','button');d.setAttribute('tabindex','0');
+    d.setAttribute('aria-pressed',marks[j]!==null?'true':'false');
+    if(marks[j]!==null){const b=document.createElement('b');b.textContent=C[marks[j]].n;d.appendChild(b);}
+    d.appendChild(document.createTextNode(s.t));
+    const f=()=>{
+      if(act===null){mensaje('Primero elige arriba qué buscas.');return;}
+      marks[j]=marks[j]===act?null:act;revisado=false;pintaAviso();resultado();
+    };
+    d.addEventListener('click',f);
+    d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});
+    av.appendChild(d);
+  });
+}
+function mensaje(t){const out=$('#pd9l2-out');out.textContent='';const sp=document.createElement('span');sp.textContent=t;out.appendChild(sp);}
+function fichas(){
+  const svg=$('#pd9l2-svg');svg.textContent='';
+  C.forEach((c,j)=>{
+    const x=4+j*105;
+    let cl='pd9l2-ch',st='sin revisar';
+    if(revisado){const m=estado(c);if(m.length){cl+=' mal';st='incompleta';}else{cl+=' ok';st='completa';}}
+    svg.appendChild(el('rect',{x:x,y:6,width:99,height:72,rx:8,class:cl}));
+    svg.appendChild(el('text',{x:x+49.5,y:30,'text-anchor':'middle',class:'pd9l2-tn'},String(j+1)+'. '+c.n.replace(/[¿?]/g,'').split(' ').slice(0,2).join(' ')));
+    svg.appendChild(el('text',{x:x+49.5,y:50,'text-anchor':'middle',class:'pd9l2-ts'},st));
+    svg.appendChild(el('text',{x:x+49.5,y:66,'text-anchor':'middle',class:'pd9l2-ts'},revisado?(estado(c).length?'falta algo':'respondida'):'pulsa Revisar'));
+  });
+}
+function resultado(){
+  fichas();
+  const ul=$('#pd9l2-lis');ul.textContent='';
+  if(!revisado){const li=document.createElement('li');li.textContent='Pulsa «Revisar» cuando hayas marcado las frases.';ul.appendChild(li);return;}
+  let bien=0;
+  C.forEach((c,j)=>{
+    const verd=[],mio=[];
+    S.forEach((s,i)=>{if(s.c===c.k)verd.push(i);if(marks[i]===j)mio.push(i);});
+    const acierta=mio.filter(i=>verd.indexOf(i)>=0).length;
+    const sobra=mio.length-acierta;
+    const m=estado(c);
+    const li=document.createElement('li');
+    let t=(j+1)+'. '+c.n+' ';
+    if(acierta===verd.length&&sobra===0){t+='Marcaste todo lo que corresponde. ';bien++;li.className='ok';}
+    else{li.className='mal';t+=acierta?'Marcaste '+acierta+' de '+verd.length+' frases'+(sobra?' y '+sobra+' que no corresponden. ':'. '):(mio.length?'Lo que marcaste no corresponde. ':'No marcaste nada. ');}
+    t+=m.length?'El aviso queda incompleto: '+m.join('; ')+'.':'El aviso lo responde bien.';
+    li.textContent=t;ul.appendChild(li);
+  });
+  const inc=C.filter(c=>estado(c).length).length;
+  mensaje('Marcaste bien '+bien+' de 6 categorías. '+(inc?'Este aviso deja '+inc+' pregunta'+(inc>1?'s':'')+' sin responder del todo: '+C.filter(c=>estado(c).length).map(c=>c.n.replace(/[¿?]/g,'')).join(', ')+'. Cambia al aviso corregido para ver qué lo arregla.':'Este aviso responde completas las seis preguntas. Compáralo con el original: sumó el delegado, la base legal de cada uso y la autoridad ante la que reclamar, y dejó de decir «otros fines».'));
+}
+function nuevo(){
+  S=$('#pd9l2-ver').value==='A'?A:B;marks=S.map(()=>null);act=null;revisado=false;
+  pintaCats();pintaAviso();resultado();
+  mensaje('Elige una categoría, pulsa las frases que la contienen y después «Revisar». Hay frases que no pertenecen a ninguna: no las marques.');
+}
+$('#pd9l2-rev').addEventListener('click',()=>{revisado=true;resultado();});
+$('#pd9l2-sol').addEventListener('click',()=>{marks=S.map(s=>s.c==='otro'?null:idxCat(s.c));revisado=true;pintaAviso();resultado();});
+$('#pd9l2-rs').addEventListener('click',nuevo);
+$('#pd9l2-ver').addEventListener('change',nuevo);
+nuevo();
+})();
+</script>
+</body>
+</html>

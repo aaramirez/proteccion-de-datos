@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brechas de datos · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="brechas-de-datos">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 14</span><h1>Cuando los datos se escapan: brechas y respuesta</h1><p class="lede">Tarde o temprano, a toda organización se le escapan datos: un correo al destinatario equivocado, un portátil perdido, una carpeta compartida con el enlace abierto. Lo que distingue a una buena organización no es que nunca le pase, sino lo que hace en las primeras horas. Este capítulo explica qué es una brecha, cómo ocurren las más comunes, qué se hace en el orden correcto (contener, evaluar, documentar), a quién y cuándo se avisa, y qué aprendieron Equifax y Cambridge Analytica. Cierra con el caso integrador del curso: la clínica descubre que la agenda de sus 3.200 pacientes estuvo publicada un mes, y lo seguimos desde la llamada de un paciente hasta el informe final.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Qué es una brecha: confidencialidad, integridad y disponibilidad</h2><div class="prose"><p>Una <b>brecha de datos</b> (<i>data breach</i>) o, en el lenguaje del RGPD (el Reglamento General de Protección de Datos europeo, del capítulo 11), una <b>violación de la seguridad de los datos personales</b> (art. 4, apartado 12) es cualquier incidente que causa la <b>destrucción, pérdida, alteración, comunicación o acceso no autorizados</b> a datos personales, sea por accidente o a propósito. Fíjate en dos cosas. Primero, no hace falta un atacante: un empleado que manda un correo a quien no debía provoca una brecha. Segundo, no solo se trata de que alguien <b>lea</b> lo que no debía: también cuenta que el dato se <b>cambie</b> o que <b>desaparezca</b>.</p><p>Por eso la seguridad de la información se mira con tres ojos, que se conocen por sus siglas en inglés, <b>CIA</b>: confidencialidad, integridad y disponibilidad.</p></div><div class="analogia"><b>Imagínalo así</b><p>El archivo de historias clínicas de la clínica es como una caja fuerte con un cuaderno dentro. <b>Confidencialidad</b>: solo la abre quien debe (si alguien extraño lee el cuaderno, hay brecha). <b>Integridad</b>: lo escrito es lo que se escribió (si alguien cambia en secreto una alergia, hay brecha, y puede ser mortal). <b>Disponibilidad</b>: la caja se abre cuando hace falta (si un incendio o un secuestro de los datos la deja inaccesible el día de una emergencia, hay brecha). Las tres se pueden romper sin que se rompa la otra.</p></div><figure class="fig fig-esquema" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 360" style="min-width:700px" role="img" aria-label="Los tres tipos de brecha, con ejemplos de la clínica. Confidencialidad: alguien no autorizado ve datos, por ejemplo la carpeta de la agenda abierta a cualquiera con el enlace. Integridad: alguien cambia datos sin permiso, por ejemplo una alergia modificada en una historia clínica. Disponibilidad: los datos dejan de estar disponibles, por ejemplo un ransomware que cifra la agenda un lunes de consulta. El RGPD cuenta las tres como violación de la seguridad de los datos personales." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f14d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="f14d1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f14d1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">CIA: LAS TRES PROPIEDADES QUE UNA BRECHA ROMPE</text>
+<path d="M430 60 L330 280 L530 280 Z" class="ln" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="430" y="176" class="t t-b" text-anchor="middle" style="fill:var(--accent)">datos</text>
+<text x="430" y="194" class="t t-b" text-anchor="middle" style="fill:var(--accent)">personales</text>
+<rect x="560" y="40" width="280" height="100" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="576" y="62" class="t t-b" text-anchor="start" style="fill:var(--warm)">Confidencialidad</text>
+<text x="576" y="82" class="t t-s" text-anchor="start">Alguien no autorizado ve los datos.</text>
+<text x="576" y="106" class="t t-s t-m" text-anchor="start">Ej.: la carpeta de la agenda abierta a</text>
+<text x="576" y="119" class="t t-s t-m" text-anchor="start">«cualquiera con el enlace».</text>
+<path d="M554 78 L436 72" class="ln" marker-end="url(#f14d1-m)"/>
+<rect x="20" y="220" width="280" height="110" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="36" y="242" class="t t-b" text-anchor="start">Integridad</text>
+<text x="36" y="262" class="t t-s" text-anchor="start">Alguien cambia los datos sin permiso.</text>
+<text x="36" y="286" class="t t-s t-m" text-anchor="start">Ej.: una alergia modificada en una</text>
+<text x="36" y="299" class="t t-s t-m" text-anchor="start">historia clínica.</text>
+<path d="M304 270 L334 276" class="ln" marker-end="url(#f14d1-m)"/>
+<rect x="560" y="220" width="280" height="110" rx="10" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="576" y="242" class="t t-b" text-anchor="start" style="fill:var(--accent)">Disponibilidad</text>
+<text x="576" y="262" class="t t-s" text-anchor="start">Los datos dejan de estar disponibles</text>
+<text x="576" y="275" class="t t-s" text-anchor="start">cuando hacen falta.</text>
+<text x="576" y="300" class="t t-s t-m" text-anchor="start">Ej.: un ransomware cifra la agenda un</text>
+<text x="576" y="313" class="t t-s t-m" text-anchor="start">lunes de consulta.</text>
+<path d="M556 270 L526 276" class="ln" marker-end="url(#f14d1-m)"/>
+</svg></div><figcaption><b>Los tres tipos de brecha, con ejemplos de la clínica.</b> Un triángulo con tres vértices. Confidencialidad: alguien no autorizado ve datos (la carpeta de la agenda abierta a cualquiera). Integridad: alguien cambia datos sin permiso (una alergia modificada en una historia clínica). Disponibilidad: los datos dejan de estar disponibles (un <i>ransomware</i>, un programa malicioso que cifra los archivos y pide un pago por la llave, cifra la agenda un lunes de consulta). El RGPD cuenta las tres como brecha.</figcaption></figure></section>
+<section><h2>Cómo ocurren: el correo equivocado, el portátil perdido, el <i>phishing</i> y el <i>ransomware</i></h2><div class="prose"><p>La imagen del hacker encapuchado es poco representativa. Casi todas las brechas vienen de cuatro puertas que ya conoces del curso, más una quinta que se olvida:</p><ol class="steps"><li><span><b>El error humano.</b> Un correo al destinatario equivocado, una lista de pacientes puesta en «Para» en lugar de «CCO» (copia oculta), una planilla adjunta que no era. Es una de las causas más frecuentes en los informes de las autoridades. Los errores se reducen con diseño (el capítulo 12): confirmación antes de enviar, cifrado de lo restringido, copias ocultas por defecto.</span></li><li><span><b>El dispositivo perdido o robado.</b> Un portátil olvidado en el taxi, un teléfono con la agenda. Perderlo sigue siendo un incidente que se <b>documenta</b>, y rompe la disponibilidad si no hay copia de lo que tenía. Pero si el disco está cifrado de forma sólida (capítulo 5) y la llave no está comprometida, el ladrón se lleva una caja que no puede abrir, y normalmente no hay que avisar a las personas (RGPD, art. 34, apartado 3, letra a) ni, si el riesgo es improbable, a la autoridad (art. 33). Es el caso en que cifrar cambia la obligación de avisar.</span></li><li><span><b>El <i>phishing</i> y el fraude.</b> Alguien entrega su clave en un sitio falso o hace una transferencia al «jefe» (capítulo 8). Con la cuenta ajena, el atacante entra como si fuera esa persona.</span></li><li><span><b>El <i>ransomware</i>.</b> El programa del esquema anterior: cifra los archivos de la organización y pide un pago por la llave. Rompe la <b>disponibilidad</b> y, muchas veces, también la confidencialidad: los atacantes suelen copiar los datos antes de cifrarlos y amenazan con publicarlos.</span></li><li><span><b>El permiso abierto.</b> Una carpeta compartida con «cualquiera con el enlace», un servicio en la nube mal configurado, una base de datos sin contraseña. No hay ataque ingenioso: la puerta estaba sin cerradura, y un buscador, un investigador o un delincuente la encuentra. Es la brecha de la clínica de este capítulo.</span></li></ol></div><figure class="fig fig-esquema" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 860 360" style="min-width:700px" role="img" aria-label="Cinco puertas por las que se escapan los datos, con la propiedad que rompe y la defensa que la cierra. Error humano, por ejemplo un correo al destinatario equivocado: rompe la confidencialidad; se reduce con confirmación antes de enviar, copia oculta por defecto y cifrado de lo restringido (capítulo 12). Dispositivo perdido o robado: es un incidente que se documenta y rompe la disponibilidad si no hay copia; con cifrado sólido y la llave a salvo, normalmente no hay que avisar a las personas; se cierra con cifrado de disco y copias (capítulo 5). Phishing y fraude: rompe la confidencialidad y a veces la integridad; se cierra con segundo factor y verificar por otro canal (capítulos 7 y 8). Ransomware: rompe la disponibilidad y a menudo la confidencialidad; se cierra con copias 3-2-1 y actualizar (capítulo 5). Permiso abierto, por ejemplo un enlace compartido a cualquiera: rompe la confidencialidad; se cierra con acceso por necesidad y revisión mensual (capítulo 12)." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f14d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="f14d2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f14d2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">CINCO PUERTAS HACIA UNA BRECHA</text>
+<rect x="20" y="36" width="156" height="232" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="98.0" y="60" class="t t-s t-b" text-anchor="middle">Error humano</text>
+<text x="30" y="90" class="t t-s" text-anchor="start">Un correo al</text>
+<text x="30" y="103" class="t t-s" text-anchor="start">destinatario</text>
+<text x="30" y="116" class="t t-s" text-anchor="start">equivocado, una lista</text>
+<text x="30" y="129" class="t t-s" text-anchor="start">en «Para» y no en</text>
+<text x="30" y="142" class="t t-s" text-anchor="start">«CCO».</text>
+<text x="30" y="167" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">Rompe:</text>
+<text x="30" y="180" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">confidencialidad</text>
+<text x="30" y="205" class="t t-xs t-b t-m" text-anchor="start" style="letter-spacing:0">Defensa:</text>
+<text x="30" y="219" class="t t-s" text-anchor="start" style="fill:var(--good)">Confirmar antes de</text>
+<text x="30" y="232" class="t t-s" text-anchor="start" style="fill:var(--good)">enviar, copia oculta</text>
+<text x="30" y="245" class="t t-s" text-anchor="start" style="fill:var(--good)">por defecto, cifrar lo</text>
+<text x="30" y="258" class="t t-s" text-anchor="start" style="fill:var(--good)">restringido (cap. 12).</text>
+<path d="M98.0 270 L98.0 296" class="ln" marker-end="url(#f14d2-m)"/>
+<rect x="185" y="36" width="156" height="232" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="263.0" y="60" class="t t-s t-b" text-anchor="middle">Dispositivo perdido</text>
+<text x="195" y="90" class="t t-s" text-anchor="start">Un portátil olvidado</text>
+<text x="195" y="103" class="t t-s" text-anchor="start">en el taxi, un</text>
+<text x="195" y="116" class="t t-s" text-anchor="start">teléfono con la</text>
+<text x="195" y="129" class="t t-s" text-anchor="start">agenda.</text>
+<text x="195" y="154" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">Rompe:</text>
+<text x="195" y="167" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">disponibilidad,</text>
+<text x="195" y="180" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">si no hay copia</text>
+<text x="195" y="196" class="t t-xs t-b t-m" text-anchor="start" style="letter-spacing:0">Defensa:</text>
+<text x="195" y="205" class="t t-s" text-anchor="start" style="fill:var(--good)">Cifrar y tener copia</text>
+<text x="195" y="218" class="t t-s" text-anchor="start" style="fill:var(--good)">(cap. 5). Siempre se</text>
+<text x="195" y="231" class="t t-s" text-anchor="start" style="fill:var(--good)">documenta; con la</text>
+<text x="195" y="244" class="t t-s" text-anchor="start" style="fill:var(--good)">llave a salvo, casi</text>
+<text x="195" y="257" class="t t-s" text-anchor="start" style="fill:var(--good)">nunca se avisa.</text>
+<path d="M263.0 270 L263.0 296" class="ln" marker-end="url(#f14d2-m)"/>
+<rect x="350" y="36" width="156" height="232" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="428.0" y="60" class="t t-s t-b" text-anchor="middle">Phishing y fraude</text>
+<text x="360" y="90" class="t t-s" text-anchor="start">Alguien entrega su</text>
+<text x="360" y="103" class="t t-s" text-anchor="start">clave en un sitio</text>
+<text x="360" y="116" class="t t-s" text-anchor="start">falso o paga al</text>
+<text x="360" y="129" class="t t-s" text-anchor="start">«jefe».</text>
+<text x="360" y="154" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">Rompe:</text>
+<text x="360" y="167" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">confidencialidad</text>
+<text x="360" y="192" class="t t-xs t-b t-m" text-anchor="start" style="letter-spacing:0">Defensa:</text>
+<text x="360" y="206" class="t t-s" text-anchor="start" style="fill:var(--good)">Segundo factor y</text>
+<text x="360" y="219" class="t t-s" text-anchor="start" style="fill:var(--good)">verificar por otro</text>
+<text x="360" y="232" class="t t-s" text-anchor="start" style="fill:var(--good)">canal (caps. 7 y 8).</text>
+<path d="M428.0 270 L428.0 296" class="ln" marker-end="url(#f14d2-m)"/>
+<rect x="515" y="36" width="156" height="232" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="593.0" y="60" class="t t-s t-b" text-anchor="middle">Ransomware</text>
+<text x="525" y="90" class="t t-s" text-anchor="start">Un programa cifra los</text>
+<text x="525" y="103" class="t t-s" text-anchor="start">archivos y pide un</text>
+<text x="525" y="116" class="t t-s" text-anchor="start">pago.</text>
+<text x="525" y="141" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">Rompe:</text>
+<text x="525" y="154" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">disponibilidad (y a</text>
+<text x="525" y="167" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">veces</text>
+<text x="525" y="180" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">confidencialidad)</text>
+<text x="525" y="205" class="t t-xs t-b t-m" text-anchor="start" style="letter-spacing:0">Defensa:</text>
+<text x="525" y="219" class="t t-s" text-anchor="start" style="fill:var(--good)">Copias 3-2-1 probadas,</text>
+<text x="525" y="232" class="t t-s" text-anchor="start" style="fill:var(--good)">actualizar a tiempo</text>
+<text x="525" y="245" class="t t-s" text-anchor="start" style="fill:var(--good)">(cap. 5).</text>
+<path d="M593.0 270 L593.0 296" class="ln" marker-end="url(#f14d2-m)"/>
+<rect x="680" y="36" width="156" height="232" rx="9" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="758.0" y="60" class="t t-s t-b" text-anchor="middle">Permiso abierto</text>
+<text x="690" y="90" class="t t-s" text-anchor="start">Una carpeta compartida</text>
+<text x="690" y="103" class="t t-s" text-anchor="start">con «cualquiera con el</text>
+<text x="690" y="116" class="t t-s" text-anchor="start">enlace».</text>
+<text x="690" y="141" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">Rompe:</text>
+<text x="690" y="154" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">confidencialidad</text>
+<text x="690" y="179" class="t t-xs t-b t-m" text-anchor="start" style="letter-spacing:0">Defensa:</text>
+<text x="690" y="193" class="t t-s" text-anchor="start" style="fill:var(--good)">Acceso por necesidad y</text>
+<text x="690" y="206" class="t t-s" text-anchor="start" style="fill:var(--good)">revisión mensual (cap.</text>
+<text x="690" y="219" class="t t-s" text-anchor="start" style="fill:var(--good)">12).</text>
+<path d="M758.0 270 L758.0 296" class="ln" marker-end="url(#f14d2-m)"/>
+<rect x="20" y="298" width="820" height="44" rx="9" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.4"/>
+<text x="430" y="326" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">BRECHA: destrucción, pérdida, alteración, comunicación o acceso no autorizados a datos personales</text>
+</svg></div><figcaption><b>Cinco puertas por las que se escapan los datos.</b> Cinco tarjetas con una flecha hacia «brecha»: error humano (correo equivocado), dispositivo perdido, <i>phishing</i>, <i>ransomware</i> y permiso abierto. Cada tarjeta indica qué propiedad rompe (confidencialidad, disponibilidad o ambas) y la defensa del curso que la cierra (capítulos 5, 8, 12 y este).</figcaption></figure></section>
+<section><h2>Las primeras horas: contener, evaluar y documentar</h2><div class="prose"><p>Lo que se hace en las primeras horas decide casi todo, y hay un orden. Tres verbos, en este orden:</p><p><b>Contener</b> (<i>contain</i>): detener la fuga antes de entenderla del todo. Cerrar el enlace compartido, desconectar el equipo infectado de la red, cambiar la clave de la cuenta comprometida, pedir que se retire lo publicado. Es como cortar el agua en una tubería rota: primero se corta, luego se busca la causa. Un detalle crítico: <b>antes de borrar o apagar nada, se preserva la evidencia</b>. Una carpeta borrada a toda prisa se lleva el registro de quién la abrió, y sin ese registro nadie sabrá qué pasó.</p><p><b>Evaluar</b> (<i>assess</i>): contestar cuatro preguntas. ¿Qué datos eran (qué campos, de qué personas)? ¿Cuántas personas? ¿Desde cuándo y hasta cuándo estuvo expuesto? ¿Quién pudo accederlos (el registro de accesos de la nube o del sistema)? Y de ahí sale lo que decide cómo se avisa: <b>¿qué riesgo corren las personas?</b>, que no es lo mismo que el riesgo de la clínica. Se considera qué se puede hacer con los datos (suplantar identidad, estafar, discriminar), qué tan fácil es, qué tan grave y cuántos afectados hay. Una lista de teléfonos y cédulas de 3.200 personas sirve para que un estafador escriba mensajes convincentes: riesgo alto.</p><p><b>Documentar</b> (<i>document</i>): anotar todo, desde el principio, con hora: qué se supo, cuándo, quién lo supo, qué se hizo y por qué. El RGPD obliga a documentar <b>toda</b> brecha, también las que no se avisan (art. 33, apartado 5). La razón es práctica: la hora del conocimiento marca el reloj del aviso, y la autoridad pedirá ver cómo se decidió.</p></div><figure class="fig fig-flujo" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 860 400" style="min-width:700px" role="img" aria-label="La respuesta a una brecha con su reloj de 72 horas. El reloj empieza en T0, cuando la clínica tiene conocimiento. En las primeras horas se contiene (cerrar la fuga y preservar la evidencia), se evalúa (qué datos, cuántas personas, desde cuándo, qué riesgo) y se documenta todo con su hora, durante todo el proceso. Antes de las 72 horas se avisa a la autoridad, por fases si hace falta. Si el riesgo para las personas es alto, se les avisa también, sin demora. Si el aviso a la autoridad llega después de las 72 horas, debe explicar el retraso. Al final se escribe el informe y se aprende." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f14d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="f14d3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f14d3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">REACCIONAR: CONTENER, EVALUAR, DOCUMENTAR, AVISAR, APRENDER</text>
+<path d="M230.0 44 L230.0 330" class="vida"/>
+<text x="230.0" y="42" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">T0: conocimiento</text>
+<path d="M377.5 44 L377.5 330" class="vida"/>
+<text x="377.5" y="42" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">+24 h</text>
+<path d="M525.0 44 L525.0 330" class="vida"/>
+<text x="525.0" y="42" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">+48 h</text>
+<path d="M672.5 44 L672.5 330" class="vida"/>
+<text x="672.5" y="42" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0">+72 h: límite</text>
+<rect x="230.0" y="50" width="442.5" height="8" rx="4" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<rect x="672.5" y="50" width="147.5" height="8" rx="4" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="746.25" y="76" class="t t-xs t-b" text-anchor="middle" style="letter-spacing:0;fill:var(--warm)">fuera de plazo</text>
+<text x="20" y="102" class="t t-s t-b" text-anchor="start">1. Contener</text>
+<text x="20" y="115" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">cerrar la fuga y guardar la evidencia</text>
+<rect x="230.0" y="92" width="18.4375" height="22" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="20" y="142" class="t t-s t-b" text-anchor="start">2. Evaluar</text>
+<text x="20" y="155" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">qué datos, cuántas personas, qué riesgo</text>
+<rect x="230.0" y="132" width="73.75" height="22" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="20" y="182" class="t t-s t-b" text-anchor="start">3. Documentar</text>
+<text x="20" y="195" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">todo, con su hora, de principio a fin</text>
+<rect x="230.0" y="172" width="442.5" height="22" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="20" y="222" class="t t-s t-b" text-anchor="start">4. Avisar a la autoridad</text>
+<text x="20" y="235" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">por fases; si se pasa, explicar el retraso</text>
+<rect x="254.58333333333334" y="212" width="417.91666666666663" height="22" rx="5" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="20" y="262" class="t t-s t-b" text-anchor="start">5. Avisar a las personas</text>
+<text x="20" y="275" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">sin demora, si el riesgo es alto</text>
+<rect x="254.58333333333334" y="252" width="221.25000000000003" height="22" rx="5" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="20" y="302" class="t t-s t-b" text-anchor="start">6. Informe y lecciones</text>
+<text x="20" y="315" class="t t-xs t-m" text-anchor="start" style="letter-spacing:0">qué cambiar para que no se repita</text>
+<rect x="721.6666666666667" y="292" width="98.33333333333326" height="22" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="238.0" y="244" class="t t-xs" text-anchor="middle"></text>
+<rect x="20" y="340" width="820" height="44" rx="9" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="430" y="360" class="t t-s t-b" text-anchor="middle">El plazo corre desde que la clínica tiene conocimiento, no desde que ocurrió la brecha ni desde que termina la</text>
+<text x="430" y="375" class="t t-s t-b" text-anchor="middle">investigación.</text>
+</svg></div><figcaption><b>La respuesta a una brecha, con su reloj de 72 horas.</b> Una línea de tiempo de 72 horas empieza en el momento en que la clínica tiene conocimiento (T0). Primeras horas: contener (cerrar la fuga y preservar la evidencia), evaluar (qué datos, cuántas personas, desde cuándo, qué riesgo) y documentar (todo con su hora). Antes de las 72 horas: avisar a la autoridad. Si el riesgo para las personas es alto: avisar también a las personas, sin demora. Al final: informe y lecciones. Si no se llega a avisar dentro de las 72 horas, el aviso explica el retraso.</figcaption></figure></section>
+<section><h2>Avisar: a la autoridad (72 horas en el RGPD) y a las personas afectadas</h2><div class="prose"><p>Hay dos avisos distintos, con reglas distintas, y es común confundirlos. Todo lo que sigue es del RGPD, como referencia: otras leyes tienen otros plazos, y esto no es asesoría legal.</p><p><b>Aviso a la autoridad de protección de datos</b> (art. 33). El responsable debe notificar a la autoridad <b>sin dilación indebida y, de ser posible, a más tardar 72 horas después de haber tenido constancia</b> de la brecha, salvo que sea improbable que suponga un riesgo para los derechos y libertades de las personas. Si no llega a tiempo, el aviso debe explicar el motivo del retraso. Si todavía no se sabe todo, se puede avisar <b>por fases</b>: primero lo que se sabe y después el resto. El aviso debe incluir: la naturaleza de la brecha (con las categorías y el número aproximado de personas y de registros), el contacto del delegado de protección de datos, las posibles consecuencias y las medidas tomadas o propuestas. Y si quien sufre la brecha es un <b>encargado</b> (el estudio contable, el proveedor de la nube), debe avisar al responsable <b>sin dilación</b>, y el responsable es quien avisa a la autoridad.</p><p><b>Aviso a las personas afectadas</b> (art. 34). Solo cuando es <b>probable un riesgo alto</b> para ellas. Se les avisa <b>sin dilación indebida</b>, con un lenguaje claro y sencillo, y diciendo qué pasó, a quién consultar, qué consecuencias puede haber y qué se hizo; y casi siempre, qué pueden hacer ellas para protegerse (cambiar una clave, desconfiar de un mensaje). Hay excepciones: si los datos estaban <b>cifrados</b> de forma que nadie puede leerlos, si el responsable tomó después medidas que eliminan el riesgo alto, o si avisar uno por uno exigiría un esfuerzo desproporcionado (entonces se hace un comunicado público).</p><p>El incumplimiento se sanciona. Las obligaciones de los artículos 25 a 39 (que incluyen estos avisos) están sujetas a multas de <b>hasta 10 millones de euros o el 2 % de la facturación mundial</b>, y la violación de los principios básicos (capítulo 9) y de los derechos (capítulo 10), de <b>hasta 20 millones o el 4 %</b> (art. 83). En ambos casos el tope es <b>la cifra que sea mayor</b> entre el monto fijo y el porcentaje. En otros países, los plazos y los montos son otros. Dos ejemplos, para que veas la variedad (comprueba siempre el texto vigente): en Brasil, la autoridad (la ANPD, <i>Autoridade Nacional de Proteção de Dados</i>) fijó en 2024 un plazo de <b>tres días hábiles</b> para comunicar un incidente que pueda causar riesgo o daño relevante; en Colombia, según la Superintendencia de Industria y Comercio, los incidentes de seguridad se reportan al Registro Nacional de Bases de Datos en <b>15 días hábiles</b>. En Estados Unidos, la norma de notificación de brechas de la ley de salud (HIPAA, <i>Health Insurance Portability and Accountability Act</i>) pide avisar a las personas sin demora injustificada y a más tardar a los <b>60 días</b>.</p></div><figure class="fig fig-comparacion" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 860 346" style="min-width:700px" role="img" aria-label="Dos avisos, dos reglas. Aviso a la autoridad, artículo 33 del RGPD: cuándo, sin dilación indebida y de ser posible en 72 horas; a quién, la autoridad de protección de datos; cuándo no hace falta, si es improbable que haya riesgo para las personas (pero se documenta); qué lleva, la naturaleza de la brecha, el número aproximado de personas y registros, el contacto del delegado, las consecuencias probables y las medidas tomadas. Aviso a las personas, artículo 34: cuándo, sin dilación indebida y solo si el riesgo es alto; a quién, a cada persona afectada o con un comunicado público si avisar una por una es desproporcionado; cuándo no hace falta, si los datos estaban cifrados e ilegibles o el riesgo alto ya no es probable; qué lleva, lo mismo en lenguaje claro y sencillo, con lo que la persona puede hacer." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f14d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="f14d4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f14d4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">DOS AVISOS DISTINTOS (RGPD, ARTS. 33 Y 34)</text>
+<rect x="20" y="36" width="404" height="292" rx="10" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="34" y="62" class="t t-b" text-anchor="start">Aviso a la autoridad</text>
+<text x="410" y="62" class="t t-s t-b t-mono" text-anchor="end">art. 33</text>
+<text x="34" y="84" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">¿Cuándo?</text>
+<text x="34" y="100" class="t t-s" text-anchor="start">Sin dilación indebida y, de ser posible, en 72 horas desde</text>
+<text x="34" y="114" class="t t-s" text-anchor="start">que se tuvo conocimiento.</text>
+<text x="34" y="144" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">¿A quién?</text>
+<text x="34" y="160" class="t t-s" text-anchor="start">A la autoridad de protección de datos.</text>
+<text x="34" y="190" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">¿Cuándo no hace falta?</text>
+<text x="34" y="206" class="t t-s" text-anchor="start">Si es improbable que haya riesgo para las personas (y aun así</text>
+<text x="34" y="220" class="t t-s" text-anchor="start">se documenta).</text>
+<text x="34" y="250" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">¿Qué lleva?</text>
+<text x="34" y="266" class="t t-s" text-anchor="start">Qué pasó, número aproximado de personas y registros, contacto</text>
+<text x="34" y="280" class="t t-s" text-anchor="start">del delegado, consecuencias probables y medidas.</text>
+<rect x="436" y="36" width="404" height="292" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="450" y="62" class="t t-b" text-anchor="start">Aviso a las personas</text>
+<text x="826" y="62" class="t t-s t-b t-mono" text-anchor="end">art. 34</text>
+<text x="450" y="84" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">¿Cuándo?</text>
+<text x="450" y="100" class="t t-s" text-anchor="start">Sin dilación indebida, solo si el riesgo para ellas es alto.</text>
+<text x="450" y="130" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">¿A quién?</text>
+<text x="450" y="146" class="t t-s" text-anchor="start">A cada persona afectada (o un comunicado público si es</text>
+<text x="450" y="160" class="t t-s" text-anchor="start">desproporcionado).</text>
+<text x="450" y="190" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">¿Cuándo no hace falta?</text>
+<text x="450" y="206" class="t t-s" text-anchor="start">Si los datos estaban cifrados e ilegibles, o el riesgo alto</text>
+<text x="450" y="220" class="t t-s" text-anchor="start">ya no es probable.</text>
+<text x="450" y="250" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">¿Qué lleva?</text>
+<text x="450" y="266" class="t t-s" text-anchor="start">Lo mismo, en lenguaje claro y sencillo, y qué puede hacer</text>
+<text x="450" y="280" class="t t-s" text-anchor="start">cada persona.</text>
+</svg></div><figcaption><b>Dos avisos, dos reglas.</b> Dos columnas. A la autoridad (art. 33): cuándo, sin dilación y de ser posible en 72 horas; a quién, la autoridad de protección de datos; cuándo no hace falta, si es improbable que haya riesgo; qué lleva, naturaleza, número de personas, contacto del delegado, consecuencias y medidas. A las personas (art. 34): cuándo, sin dilación y solo si el riesgo es alto; a quién, a cada persona afectada (o comunicado público); cuándo no hace falta, si los datos estaban cifrados o el riesgo ya no existe; qué lleva, lo mismo en lenguaje claro y qué puede hacer cada persona.</figcaption></figure></section>
+<section><h2>Casos públicos: Equifax (2017) y Cambridge Analytica (2018)</h2><div class="caso"><b>Un caso real</b><p><b>Equifax (2017).</b> Equifax, una de las tres grandes agencias de crédito de Estados Unidos, sufrió entre mayo y julio de 2017 el robo de datos de unos <b>147 millones de personas</b>: nombres, números de seguro social, fechas de nacimiento y direcciones, entre otros. Los atacantes entraron por una vulnerabilidad conocida en un componente de software (Apache Struts) cuya corrección ya estaba disponible meses antes, y que la empresa no había aplicado. La brecha se descubrió a finales de julio y se anunció el 7 de septiembre de 2017. En julio de 2019, Equifax acordó pagar al menos <b>575 millones de dólares</b>, hasta 700, en un acuerdo con la Comisión Federal de Comercio (FTC, <i>Federal Trade Commission</i>), la Oficina de Protección Financiera del Consumidor (CFPB, <i>Consumer Financial Protection Bureau</i>) y los estados. Lecciones: <b>actualizar a tiempo</b>, saber qué sistemas se tienen y dividir la red para que un acceso no abra todo. Y que una empresa de datos de millones de personas acumula un riesgo a la medida de lo que guarda.</p></div><div class="caso"><b>Un caso real</b><p><b>Cambridge Analytica (2018).</b> Aquí nadie «entró» a ningún sistema. En 2014, una aplicación de pruebas de personalidad en Facebook recogió, además de los datos de quienes la instalaron, los de sus <b>amigos</b>, que nunca habían dado su permiso. Esos datos se pasaron a la consultora Cambridge Analytica, contra las reglas de la propia plataforma. En marzo de 2018, la prensa lo reveló, y Facebook estimó que los datos de <b>hasta 87 millones de personas</b> se habían compartido de forma inadecuada. En julio de 2019, la FTC anunció (24 de julio) que Facebook acordó pagar <b>5.000 millones de dólares</b>, por violar la orden que la propia FTC le había impuesto en 2012; un tribunal federal aprobó el acuerdo en 2020. Lección: una brecha puede ser un <b>uso más allá de lo permitido</b>, no solo un robo. Esa es la finalidad del capítulo 9: los datos se dieron para una cosa y se usaron para otra.</p></div><div class="prose"><p>Los dos casos muestran la misma regla desde ángulos distintos: la mayor parte del daño de una brecha no ocurre en el momento de la fuga, sino en <b>cómo se maneja después</b>: cuánto tarda en descubrirse, qué se dice y a quién, y qué se arregla para que no se repita. La respuesta técnica a incidentes (aislar equipos, analizar registros, buscar al intruso) se estudia en <a href="https://aaramirez.github.io/seguridad-informatica/12-deteccion-y-respuesta.html" target="_blank" rel="noopener">Seguridad informática</a>; este capítulo se queda con las decisiones que toma una organización, y con las personas afectadas.</p></div></section>
+<section><h2>Caso integrador: una filtración en la clínica, de la primera alerta al informe final</h2><div class="prose"><p>Lo que sigue es el caso con el que cierra el curso. Reúne casi todo lo anterior: una carpeta abierta (capítulo 12), un SMS (mensaje de texto, <i>short message service</i>) falso (capítulo 8), datos personales de 3.200 pacientes (capítulo 1), un técnico externo (capítulo 9), un registro de accesos, un plazo legal y un aviso a los pacientes.</p><p><b>Cómo empezó.</b> El martes 3 de noviembre de 2026, el técnico de sistemas, que es externo y trabaja por horas, creó en la nube de la clínica una carpeta compartida con «cualquiera con el enlace» y subió una exportación de la agenda (<code>agenda-export-2026-11-03.csv</code>) para hacer una prueba. Tenía a los <b>3.200 pacientes</b>, con nombre, cédula, teléfono, correo, fecha de nacimiento y la fecha y el servicio de su última cita. <b>Sin diagnósticos.</b> Terminó la prueba y nadie cerró la carpeta.</p></div><figure class="fig fig-flujo" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 860 462" style="min-width:700px" role="img" aria-label="La brecha de la clínica, del 3 de noviembre al 18 de diciembre de 2026. Martes 3-11: el técnico de sistemas crea una carpeta compartida con «cualquiera con el enlace» con una exportación de la agenda de 3.200 pacientes, sin diagnósticos. Viernes 20-11: el registro de accesos muestra 41 aperturas desde esta fecha, hasta el 7-12. Lunes 7-12 a las 09:40: un paciente llama por un SMS falso y otro encuentra el archivo en un foro; la clínica tiene conocimiento y empieza el reloj de 72 horas. 10:15: contención, se quita el enlace. 10:30 a 14:00: evaluación. 14:00: el delegado abre el expediente. Martes 8-12: aviso a la autoridad y a los 3.200 pacientes. Jueves 10-12 a las 09:40: vencería el plazo de 72 horas. Viernes 18-12: informe final y lecciones." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="f14d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="f14d5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f14d5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">LÍNEA DE TIEMPO DE LA BRECHA DE LA CLÍNICA</text>
+<text x="184" y="62" class="t t-s t-b" text-anchor="end">Mar 3-11</text>
+<path d="M200 40 L200 444" class="ln" style="stroke-width:2.4"/>
+<circle cx="200" cy="58" r="7" style="fill:var(--warm);stroke:var(--card);stroke-width:2"/>
+<text x="220" y="62" class="t t-s" text-anchor="start">El técnico comparte una carpeta con «cualquiera con el enlace» y sube la exportación de la</text>
+<text x="220" y="76" class="t t-s" text-anchor="start">agenda: 3.200 pacientes, sin diagnósticos.</text>
+<text x="184" y="110" class="t t-s t-b" text-anchor="end">Vie 20-11</text>
+<circle cx="200" cy="106" r="7" style="fill:var(--warm);stroke:var(--card);stroke-width:2"/>
+<text x="220" y="110" class="t t-s" text-anchor="start">El registro muestra 41 aperturas desde esta fecha (hasta el 7-12).</text>
+<text x="184" y="152" class="t t-s t-b" text-anchor="end">Lun 7-12, 09:40</text>
+<circle cx="200" cy="148" r="7" style="fill:var(--accent);stroke:var(--card);stroke-width:2"/>
+<text x="220" y="152" class="t t-s" text-anchor="start">Un paciente llama por un SMS falso y otro halla el archivo en un foro. La clínica tiene</text>
+<text x="220" y="166" class="t t-s" text-anchor="start">conocimiento: empieza el reloj de 72 horas.</text>
+<text x="184" y="200" class="t t-s t-b" text-anchor="end">10:15</text>
+<circle cx="200" cy="196" r="7" style="fill:var(--good);stroke:var(--card);stroke-width:2"/>
+<text x="220" y="200" class="t t-s" text-anchor="start">Contención: se quita el enlace público y se guarda el registro de accesos.</text>
+<text x="184" y="242" class="t t-s t-b" text-anchor="end">10:30 a 14:00</text>
+<circle cx="200" cy="238" r="7" style="fill:var(--good);stroke:var(--card);stroke-width:2"/>
+<text x="220" y="242" class="t t-s" text-anchor="start">Evaluación: qué datos, cuántas personas, desde cuándo (3-11), quién accedió (41 aperturas desde</text>
+<text x="220" y="256" class="t t-s" text-anchor="start">el 20-11).</text>
+<text x="184" y="290" class="t t-s t-b" text-anchor="end">14:00</text>
+<circle cx="200" cy="286" r="7" style="fill:var(--good);stroke:var(--card);stroke-width:2"/>
+<text x="220" y="290" class="t t-s" text-anchor="start">El delegado de protección de datos abre el expediente.</text>
+<text x="184" y="332" class="t t-s t-b" text-anchor="end">Mar 8-12</text>
+<circle cx="200" cy="328" r="7" style="fill:var(--good);stroke:var(--card);stroke-width:2"/>
+<text x="220" y="332" class="t t-s" text-anchor="start">Aviso a la autoridad (dentro del plazo) y aviso a los 3.200 pacientes, por correo y SMS, sin</text>
+<text x="220" y="346" class="t t-s" text-anchor="start">enlaces.</text>
+<text x="184" y="380" class="t t-s t-b" text-anchor="end">Jue 10-12, 09:40</text>
+<circle cx="200" cy="376" r="7" style="fill:var(--accent);stroke:var(--card);stroke-width:2"/>
+<text x="220" y="380" class="t t-s" text-anchor="start">Aquí vencería el plazo de 72 horas del RGPD.</text>
+<text x="184" y="422" class="t t-s t-b" text-anchor="end">Vie 18-12</text>
+<circle cx="200" cy="418" r="7" style="fill:var(--good);stroke:var(--card);stroke-width:2"/>
+<text x="220" y="422" class="t t-s" text-anchor="start">Informe final y lecciones: borrar exportaciones de prueba, prohibir enlaces abiertos, revisar</text>
+<text x="220" y="436" class="t t-s" text-anchor="start">accesos cada mes.</text>
+</svg></div><figcaption><b>La brecha de la clínica, del 3 de noviembre al 18 de diciembre de 2026.</b> Una línea de tiempo con los hitos: martes 3-11, la carpeta se comparte con «cualquiera con el enlace»; viernes 20-11, el registro de accesos muestra 41 aperturas desde esta fecha; lunes 7-12 a las 09:40, un paciente llama por un SMS falso y otro encuentra el archivo en un foro; 10:15, contención (se quita el enlace); 10:30 a 14:00, evaluación; 14:00, el delegado abre el expediente; martes 8-12, aviso a la autoridad y a los 3.200 pacientes; jueves 10-12 a las 09:40, límite de las 72 horas; viernes 18-12, informe final.</figcaption></figure><div class="prose"><p><b>Lunes 7 de diciembre, 09:40.</b> Un paciente llama a la recepción: recibió un SMS «de la clínica» con su nombre y la fecha de su última cita, que le pide pagar una «multa por inasistencia» de 12,50 USD en un enlace. Es un <i>smishing</i> (capítulo 8) y el mensaje lleva datos reales. Casi a la vez, otro paciente avisa que encontró un archivo con los datos de muchos pacientes publicado en un foro. A las 09:40 la clínica <b>tiene conocimiento</b> del incidente: el reloj de 72 horas empieza aquí. Si se aplica el RGPD, vence el <b>jueves 10 de diciembre a las 09:40</b>. (Las directrices del Comité Europeo de Protección de Datos hablan de «certeza razonable» de que ocurrió un incidente con datos personales; una llamada con un SMS falso y un archivo publicado ya la da.)</p><p><b>10:15, contención.</b> Joaquín Ferrer, el administrador, y el técnico encuentran la carpeta y quitan el enlace público. <b>Antes de borrar nada</b>, guardan el registro de accesos de la nube.</p><p><b>10:30 a 14:00, evaluación.</b> Responden las cuatro preguntas. ¿Qué datos? Nombre, cédula, teléfono, correo, fecha de nacimiento y fecha y servicio de la última cita. Aunque no hay diagnósticos, el servicio de la última cita («Vacunación», «Consulta general») dice que la persona fue atendida: puede considerarse un dato relativo a la salud y se trata con cuidado. ¿Cuántas personas? 3.200. ¿Desde cuándo? Desde el 3 de noviembre (34 días con el enlace abierto). ¿Quién accedió? El registro dice que el enlace se abrió <b>41 veces desde el 20 de noviembre</b>, desde direcciones que la clínica no conoce. Con eso, la conclusión: no se puede descartar que haya copias circulando, ya hay un fraude en marcha y los datos sirven para suplantar la identidad de 3.200 personas. <b>Riesgo alto.</b></p><p><b>14:00, el delegado.</b> El delegado de protección de datos abre el expediente (el registro de brechas, art. 33.5), recibe la cronología y asume la comunicación con la autoridad.</p><p><b>Martes 8 de diciembre, los avisos.</b> Dentro del plazo y con más de un día de margen, Joaquín, como responsable, avisa a la autoridad, por fases: lo que se sabe y lo que falta. El mismo día se avisa a los 3.200 pacientes, por correo y por SMS, <b>sin enlaces</b> (sería idéntico al ataque) y con un teléfono para consultas.</p><p><b>Viernes 18 de diciembre, el informe final.</b> La clínica cierra el expediente con las lecciones: borrar toda exportación de prueba y usar datos de prueba falsos (capítulo 12), prohibir los enlaces abiertos en la nube de la clínica (solo se comparte con personas con nombre), revisar los accesos de la nube cada mes, y repasar con todo el personal cómo detectar un SMS falso.</p></div><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Simulacro de brecha: la clínica descubre su base de pacientes en un foro; toma decisiones contra el reloj y mira las consecuencias de cada una</h3></div><p class="hint">Es lunes 7 de diciembre, 09:40: el reloj de 72 horas corre. En cada paso eliges entre tres opciones (por ejemplo, qué hacer con la carpeta: borrarla de inmediato, quitar el enlace y guardar el registro, o esperar a mañana) y ves la consecuencia: cuánto tiempo gastas, qué quedó establecido y cómo se mueve el reloj. Al final, el laboratorio compara tu camino con el que siguió la clínica: aviso a la autoridad el martes 8-12, dentro del plazo, y aviso a los pacientes sin enlaces. Reinicia y prueba otro camino.</p><style>
+[id="14-lab-1"] .pd14l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="14-lab-1"] .pd14l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="14-lab-1"] .pd14l1-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start;margin-top:12px}
+[id="14-lab-1"] svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="14-lab-1"] .pd14l1-sit{font:500 .95rem/1.45 var(--f-body);color:var(--ink);margin:0 0 8px}
+[id="14-lab-1"] .pd14l1-ops{display:grid;gap:8px}
+[id="14-lab-1"] .pd14l1-op{text-align:left;font:600 .88rem/1.35 var(--f-display);padding:9px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+[id="14-lab-1"] .pd14l1-op:disabled{cursor:default}
+[id="14-lab-1"] .pd14l1-op.sel.good{border-color:var(--good);background:var(--good-soft)}
+[id="14-lab-1"] .pd14l1-op.sel.mid{border-color:var(--accent);background:var(--accent-soft)}
+[id="14-lab-1"] .pd14l1-op.sel.bad{border-color:var(--warm);background:var(--warm-soft)}
+[id="14-lab-1"] .pd14l1-op.apag{opacity:.55}
+[id="14-lab-1"] .pd14l1-cons{margin:8px 0 0;font:500 .88rem/1.45 var(--f-body);color:var(--ink)}
+[id="14-lab-1"] .pd14l1-est{display:grid;gap:4px;margin:0;padding:0;list-style:none;font:500 .84rem var(--f-display)}
+[id="14-lab-1"] .pd14l1-est li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:3px 0}
+[id="14-lab-1"] .pd14l1-est li span:last-child{font-family:var(--f-mono);font-weight:700;text-align:right}
+[id="14-lab-1"] .pd14l1-est .v{color:var(--good)}
+[id="14-lab-1"] .pd14l1-est .r{color:var(--warm)}
+[id="14-lab-1"] .pd14l1-est .p{color:var(--muted)}
+[id="14-lab-1"] .pd14l1-reloj{font:700 1.5rem var(--f-display);color:var(--ink);margin:0 0 2px}
+[id="14-lab-1"] .pd14l1-reloj small{display:block;font:500 .82rem var(--f-body);color:var(--muted)}
+[id="14-lab-1"] .pd14l1-fin{width:100%;border-collapse:collapse;font:500 .82rem var(--f-display);margin-top:6px}
+[id="14-lab-1"] .pd14l1-fin td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+</style>
+<div class="pd14l1-caja">
+  <span class="pd14l1-rot">El reloj de 72 horas</span>
+  <p class="pd14l1-reloj" id="pd14l1-rel" aria-live="polite"></p>
+  <div id="pd14l1-svg" role="img" aria-label="Línea de tiempo de 72 horas desde el lunes 7 de diciembre a las 09:40 hasta el jueves 10 a las 09:40, con la hora actual y los avisos"></div>
+</div>
+<div class="pd14l1-pan">
+  <div class="pd14l1-caja">
+    <span class="pd14l1-rot" id="pd14l1-paso">Paso 1 de 6</span>
+    <p class="pd14l1-sit" id="pd14l1-sit"></p>
+    <div class="pd14l1-ops" id="pd14l1-ops"></div>
+    <p class="pd14l1-cons" id="pd14l1-cons" aria-live="polite"></p>
+    <div class="btns" style="margin-top:10px" role="group" aria-label="Avance">
+      <button type="button" class="primary" id="pd14l1-sig" disabled>Paso siguiente</button>
+      <button type="button" id="pd14l1-rs">Reiniciar</button>
+    </div>
+  </div>
+  <div class="pd14l1-caja">
+    <span class="pd14l1-rot">Cómo va el caso</span>
+    <ul class="pd14l1-est" id="pd14l1-est"></ul>
+  </div>
+</div>
+<div class="readout texto" id="pd14l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Los plazos son los del RGPD como referencia (art. 33): 72 horas desde que la clínica tuvo conocimiento, a las 09:40 del lunes 7-12-2026, hasta el jueves 10-12-2026 a las 09:40. No es asesoría legal y otras leyes tienen otros plazos. Los tiempos de cada decisión son aproximados, pero respetan el caso real de la clínica: contener a las 10:15, evaluar hasta las 14:00 y avisar el martes 8-12.</p></div><div class="prose"><p>El aviso a los pacientes es el que más se hace mal: un correo que parece otro <i>phishing</i>, que minimiza o que habla como un abogado. Un buen aviso tiene seis partes, que son las que pide el artículo 34 y la buena práctica: <b>qué pasó, qué datos, qué puede pasar, qué hicimos, qué debes hacer tú, y a quién llamar</b>. Y está escrito para alguien que no sabe nada de seguridad.</p></div><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Redacta el aviso a los pacientes con una plantilla guiada y compáralo con un aviso que confunde</h3></div><p class="hint">Armas el aviso de la clínica eligiendo, para cada una de las seis partes, entre tres redacciones: una clara, una que minimiza o culpa a otro y una que confunde con jerga o con un enlace. El aviso se arma en vivo en el panel y una lista de verificación marca qué partes cumplen. Después, cambia a «Un aviso que confunde» y mira, anotado frase por frase, qué hace mal.</p><style>
+[id="14-lab-2"] .pd14l2-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="14-lab-2"] .pd14l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="14-lab-2"] .pd14l2-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;align-items:start;margin-top:12px}
+[id="14-lab-2"] fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;padding:6px 10px;min-width:0}
+[id="14-lab-2"] legend{font:700 .8rem var(--f-display);color:var(--ink);padding:0 4px}
+[id="14-lab-2"] fieldset label{display:flex;gap:8px;align-items:flex-start;font:500 .82rem/1.35 var(--f-body);padding:3px 0;color:var(--ink);cursor:pointer}
+[id="14-lab-2"] fieldset input{margin-top:3px;flex:none}
+[id="14-lab-2"] .pd14l2-mail{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:12px 14px;font:500 .88rem/1.5 var(--f-body);color:var(--ink)}
+[id="14-lab-2"] .pd14l2-mail p{margin:0 0 8px}
+[id="14-lab-2"] .pd14l2-mail p.vac{color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:4px 8px;font-style:italic}
+[id="14-lab-2"] .pd14l2-mail p.asu{font:700 .9rem var(--f-display)}
+[id="14-lab-2"] .pd14l2-lista{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font:500 .82rem var(--f-display)}
+[id="14-lab-2"] .pd14l2-lista li{display:flex;gap:8px;align-items:flex-start}
+[id="14-lab-2"] .pd14l2-lista b{flex:none;width:18px;text-align:center}
+[id="14-lab-2"] .pd14l2-lista .ok b{color:var(--good)}
+[id="14-lab-2"] .pd14l2-lista .no b{color:var(--warm)}
+[id="14-lab-2"] .pd14l2-lista .pe b{color:var(--muted)}
+[id="14-lab-2"] .pd14l2-lista span{min-width:0;color:var(--ink)}
+[id="14-lab-2"] .pd14l2-lista .pe span{color:var(--muted)}
+[id="14-lab-2"] .pd14l2-tag{display:block;margin:2px 0 8px;padding:3px 8px;border-left:3px solid var(--warm);background:var(--warm-soft);font:600 .78rem/1.35 var(--f-display);color:var(--warm);border-radius:0 6px 6px 0}
+</style>
+<div class="btns" role="group" aria-label="Qué aviso ver">
+  <button type="button" class="primary" id="pd14l2-v1" aria-pressed="true">Tu aviso (lo armas tú)</button>
+  <button type="button" id="pd14l2-v2" aria-pressed="false">Un aviso que confunde</button>
+  <button type="button" id="pd14l2-rs">Reiniciar</button>
+</div>
+<div class="pd14l2-pan" id="pd14l2-a">
+  <div class="pd14l2-caja"><span class="pd14l2-rot">Elige cómo redactar cada parte</span><div id="pd14l2-op"></div></div>
+  <div class="pd14l2-caja"><span class="pd14l2-rot">El correo que recibirían los pacientes</span><div class="pd14l2-mail" id="pd14l2-mail"></div>
+    <ul class="pd14l2-lista" id="pd14l2-lis" aria-live="polite"></ul></div>
+</div>
+<div class="pd14l2-pan" id="pd14l2-b" hidden>
+  <div class="pd14l2-caja"><span class="pd14l2-rot">Un aviso que confunde, con sus fallas</span><div class="pd14l2-mail" id="pd14l2-conf"></div></div>
+  <div class="pd14l2-caja"><span class="pd14l2-rot">Qué debería tener y no tiene</span><ul class="pd14l2-lista" id="pd14l2-falta"></ul></div>
+</div>
+<div class="readout texto" id="pd14l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Las seis partes son las que pide el artículo 34 del RGPD y la buena práctica: qué pasó, qué datos, qué puede pasar, qué se hizo, qué debe hacer la persona y a quién consultar. El aviso va por correo y por SMS, sin enlaces. Las direcciones y fechas son las del caso ficticio de la clínica.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Busca la autoridad de protección de datos de tu país y lee qué pide al notificar una brecha</h3></div><p>Vas a leer una página oficial y no a enviar nada. El objetivo es que sepas dónde se avisa de una brecha en tu país y qué se exige antes de que te toque.</p><ol class="steps"><li><span>Busca el nombre de la autoridad de tu país con la lista de miembros de la Asamblea Global de Privacidad (<code>globalprivacyassembly.org/participation-in-the-assembly/members/</code>) o, en Europa, la del Comité Europeo de Protección de Datos (<code>edpb.europa.eu/about-edpb/about-edpb/members_en</code>). En Iberoamérica, la Red Iberoamericana de Protección de Datos (<code>redipd.org</code>) enlaza a las autoridades de cada país.</span></li><li><span>Entra al sitio de la autoridad y busca «brecha», «violación de seguridad» o «incidente de seguridad».</span></li><li><span>Lee la página sobre cómo y cuándo notificar y anota tres cosas: el plazo, qué datos debe incluir el aviso y si hay un formulario.</span></li><li><span>Si tu país no tiene una autoridad o ley general, anótalo y busca si alguna norma sectorial (salud, banca, telecomunicaciones) exige avisar.</span></li></ol><p><b>Qué observar:</b> en cuánto tiempo hay que avisar y qué datos pide el aviso, y si coincide con las 72 horas del RGPD o con otro plazo. Cada país es distinto y las páginas cambian: confirma siempre en el sitio oficial. Compara lo que encuentres con los seis elementos del aviso a los pacientes del laboratorio.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p>Una brecha se maneja mejor con un plan escrito antes: contener sin borrar la evidencia, evaluar qué datos y qué riesgo corren las personas, avisar a la autoridad a tiempo y a las personas con palabras claras, y aprender para que no se repita. Nadie está libre de que se le escapen datos; lo que cuenta es la hora a la que se actuó.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las tres propiedades de CIA y qué brecha es cada una?</summary><p>Confidencialidad (alguien no autorizado ve datos), integridad (alguien los cambia) y disponibilidad (dejan de estar disponibles, por ejemplo, por un <i>ransomware</i>).</p></details><details><summary>¿Por qué se preserva la evidencia antes de borrar la carpeta expuesta?</summary><p>Porque el registro de accesos es lo que dice quién la abrió y cuándo; sin él no se puede evaluar el daño ni demostrar qué se hizo.</p></details><details><summary>¿Cuándo empieza a correr el plazo de 72 horas del RGPD?</summary><p>Desde que la organización tuvo conocimiento de la brecha (en el caso de la clínica, a las 09:40 del lunes), no desde que se produjo ni desde que se terminó de investigar.</p></details><details><summary>¿Se avisa siempre a las personas afectadas?</summary><p>No: solo cuando hay probabilidad de riesgo alto, y hay excepciones, como que los datos estuvieran cifrados.</p></details><details><summary>¿Por qué el aviso a los pacientes de la clínica no lleva enlaces?</summary><p>Porque el ataque usa un mensaje falso con un enlace; un aviso real con un enlace se parece al engaño y enseña a hacer clic. Se da un teléfono para consultas.</p></details><details><summary>¿Qué fue Cambridge Analytica y por qué cuenta como brecha si nadie entró a un sistema?</summary><p>Datos de hasta 87 millones de personas se compartieron más allá de lo permitido; es un uso indebido de datos, no un robo.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dicen las directrices 9/2022 del Comité Europeo de Protección de Datos sobre cuándo se considera que el responsable «tuvo conocimiento» de una brecha?<small>Pista: busca «EDPB guidelines 9/2022 personal data breach notification awareness».</small></li><li>¿Qué es un registro de brechas y qué debe contener según el RGPD?<small>Pista: busca «art. 33.5 RGPD documentación de brechas».</small></li><li>¿Cómo se evalúa la gravedad de una brecha? ¿Qué factores propone la agencia europea de ciberseguridad (ENISA, <i>European Union Agency for Cybersecurity</i>)?<small>Pista: busca «ENISA recommendations for a methodology of the assessment of severity of personal data breaches».</small></li><li>¿Qué es el <i>doxing</i> y cómo se relaciona con las brechas de datos?<small>Pista: busca «doxing qué es».</small></li><li>¿Qué debe hacer una organización si un encargado (un proveedor) sufre una brecha con los datos que la organización le confió?<small>Pista: busca «art. 33.2 RGPD encargado notifica sin dilación».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-92022-personal-data-breach-notification-under_en" target="_blank" rel="noopener">Directrices 9/2022 del CEPD sobre la notificación de brechas de datos personales <small>cómo interpretan las autoridades europeas el plazo, el riesgo y el contenido del aviso, en inglés</small></a><a class="vid" href="https://www.aepd.es/guias/guia-brechas-seguridad.pdf" target="_blank" rel="noopener">Guía para la gestión y notificación de brechas de seguridad (AEPD) <small>la guía de la autoridad española, en español</small></a><a class="vid" href="https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807" target="_blank" rel="noopener">Reglamento (UE) 2016/679 en el BOE <small>el texto del RGPD en español (arts. 4.12, 33, 34 y 83)</small></a><a class="vid" href="https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf" target="_blank" rel="noopener">Informe del Congreso de EE. UU. sobre la brecha de Equifax (2018) <small>cómo ocurrió la brecha de 2017, en inglés</small></a><a class="vid" href="https://about.fb.com/news/2018/04/restricting-data-access/" target="_blank" rel="noopener">Facebook (2018): «An Update on Our Plans to Restrict Data Access on Facebook» <small>donde la empresa estimó hasta 87 millones de personas, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="14-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const LIM=4320;               /* minutos desde el lunes 09:40 hasta el jueves 09:40 */
+const T_MAR=1460;             /* martes 8-12, 10:00 */
+const T_VIE=5780;             /* viernes 11-12, 10:00 */
+const DIAS=['lun 7-12','mar 8-12','mié 9-12','jue 10-12','vie 11-12','sáb 12-12','dom 13-12'];
+function hora(m){const t=9*60+40+m;const d=Math.floor(t/1440);const r=t%1440;return DIAS[d]+', '+String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');}
+function dur(m){const h=Math.floor(m/60);return h>=48?Math.round(h/24)+' días':(h>=1?h+' h':m+' min');}
+let S;
+function nuevo(){return {paso:0,t:0,cerrado:false,evid:null,alcance:'',riesgo:'',doc:false,deleg:false,aut:null,pac:null,lec:null,pts:0,hist:[],marc:[],elegido:-1};}
+const PASOS=[
+ {sit:'Lunes 7 de diciembre, 09:40. Un paciente llama a la recepción: recibió un SMS «de la clínica» con su nombre y su última cita que le pide pagar una «multa por inasistencia» de 12,50 USD en un enlace. Otro paciente encontró un archivo con datos de muchos pacientes en un foro. Joaquín y el técnico descubren que la exportación de la agenda está en una carpeta compartida con «cualquiera con el enlace». ¿Qué haces primero?',
+  ops:[
+   {t:'Borrar la carpeta compartida ahora mismo, para que desaparezca.',c:'mid',dt:10,f:s=>{s.cerrado=true;s.evid=false;},m:'inicio',cons:'Contuviste en 10 minutos, pero al borrar la carpeta se fue con ella su registro de accesos. Sin ese registro no sabrás quién abrió el enlace ni cuántas veces: tendrás que asumir lo peor.'},
+   {t:'Quitar el enlace público y guardar una copia del registro de accesos de la nube.',c:'good',dt:35,f:s=>{s.cerrado=true;s.evid=true;},m:'contención',cons:'A las 10:15 el enlace ya no funciona y tienes el registro guardado: quién abrió la carpeta, cuándo y desde dónde. Contuviste sin destruir la evidencia.'},
+   {t:'Esperar a que el técnico llegue mañana para decidir con calma.',c:'bad',dt:1440,f:s=>{s.cerrado=true;s.evid=true;},m:'contención tardía',cons:'Pasó un día entero con el archivo abierto y en un foro: más copias, más mensajes falsos. Y gastaste un tercio del plazo de 72 horas sin hacer nada.'}]},
+ {sit:'Con el enlace cerrado, toca evaluar. ¿Qué miras?',
+  ops:[
+   {t:'Solo si había diagnósticos. No los había, así que no es grave.',c:'bad',dt:30,f:s=>{s.alcance='parcial';s.riesgo='mal';},cons:'Te quedas con una conclusión falsa: el archivo no tenía diagnósticos, pero tenía nombre, cédula, teléfono, correo, fecha de nacimiento y la última cita de 3.200 personas, y el SMS falso demuestra que ya se usan para estafar. Evaluaste riesgo bajo donde era alto.'},
+   {t:'Qué datos, cuántas personas, desde cuándo, quién accedió y qué se puede hacer con ellos.',c:'good',dt:210,f:s=>{s.alcance='completo';s.riesgo='alto';},cons:null},
+   {t:'Pedirle al técnico que averigüe todo y avise cuando termine.',c:'mid',dt:720,f:s=>{s.alcance='completo';s.riesgo='alto';},cons:'Terminó la evaluación, pero tardó medio día porque la hiciste esperar. Y el técnico es parte del incidente: conviene que quien decide no dependa solo de él.'}]},
+ {sit:'Ya sabes qué pasó. ¿Cómo lo registras y a quién involucras?',
+  ops:[
+   {t:'Anotar la cronología con horas y abrir el expediente con el delegado de protección de datos.',c:'good',dt:30,f:s=>{s.doc=true;s.deleg=true;},cons:'A las 14:00 el expediente está abierto: qué se supo y cuándo (a las 09:40), qué se hizo y por qué. El delegado asume la comunicación con la autoridad.'},
+   {t:'Dejar la documentación para el informe final: ahora hay cosas más urgentes.',c:'mid',dt:0,f:s=>{s.doc=false;s.deleg=true;},cons:'Avisas al delegado, pero sin cronología. Cuando la autoridad pregunte a qué hora supieron y qué decidieron, tendrán que reconstruirlo de memoria. El RGPD pide documentar toda brecha.'},
+   {t:'Resolverlo entre Joaquín y el técnico, sin involucrar al delegado ni escribir nada.',c:'bad',dt:0,f:s=>{s.doc=false;s.deleg=false;},cons:'Sin delegado y sin papeles, nadie sabe quién decide qué ni cuándo corre el reloj. Es la forma más rápida de llegar tarde.'}]},
+ {sit:'Hay riesgo para los pacientes y la clínica es la responsable del tratamiento. ¿Qué pasa con la autoridad de protección de datos?',
+  ops:[
+   {t:'Avisar por fases mañana por la mañana: lo que ya se sabe, y completarlo después.',c:'good',abs:T_MAR,f:s=>{s.aut=null;},m:'autoridad',cons:null,kind:'aut'},
+   {t:'Esperar a tener el informe completo del técnico y del estudio, que tardará varios días.',c:'bad',abs:T_VIE,f:s=>{},m:'autoridad',cons:null,kind:'aut'},
+   {t:'No avisar: no había diagnósticos, así que no es una brecha grave.',c:'bad',dt:0,f:s=>{s.aut='nunca';},cons:'Sin aviso a la autoridad no hay manera de demostrar que se actuó bien, y no avisar cuando había riesgo es una infracción por sí misma (art. 33; multa de hasta 10 millones de euros o el 2 % de la facturación mundial, la cifra que sea mayor). Además, el riesgo era alto: había un fraude en marcha.'}]},
+ {sit:'Los 3.200 pacientes corren riesgo: ya circulan mensajes falsos con sus datos. ¿Cómo les avisas?',
+  ops:[
+   {t:'Correo y SMS a todos, en lenguaje claro, sin enlaces, con un teléfono de consultas.',c:'good',dt:60,f:s=>{s.pac='ok';},m:'pacientes',cons:'El aviso explica qué pasó, qué datos, qué puede pasar, qué hizo la clínica y qué hacer, y no lleva enlaces: un aviso real con un enlace se parece al ataque. El teléfono de consultas absorbe las dudas.'},
+   {t:'Un correo que dice: «Haz clic aquí para verificar que tus datos están a salvo».',c:'bad',dt:30,f:s=>{s.pac='enlace';},m:'pacientes',cons:'Es exactamente el truco del ataque: un mensaje «de la clínica» con un enlace. Les enseñas a hacer clic en enlaces de la clínica, y el siguiente SMS falso lo aprovecha.'},
+   {t:'No avisarles: ya se cerró el enlace, así que el problema está resuelto.',c:'bad',dt:0,f:s=>{s.pac='no';},cons:'El enlace está cerrado, pero el archivo ya circula. Los pacientes seguirán recibiendo mensajes falsos con sus datos sin saber que son falsos, y no pueden protegerse. Cuando hay riesgo alto, avisarles es obligatorio (art. 34).'}]},
+ {sit:'Viernes 18 de diciembre: informe final y lecciones. ¿Qué cambias para que no se repita?',
+  ops:[
+   {t:'Borrar toda exportación de prueba, usar datos de prueba falsos, prohibir enlaces abiertos, revisar accesos cada mes y repasar con el personal cómo reconocer un SMS falso.',c:'good',dt:0,f:s=>{s.lec='ok';},cons:'Atiendes la causa (datos reales en pruebas y enlaces abiertos), el control (revisar accesos) y a las personas (formación). Es el aprendizaje que cierra el expediente.'},
+   {t:'Cambiar las claves del técnico y seguir como antes.',c:'mid',dt:0,f:s=>{s.lec='poco';},cons:'Cambiar claves no toca la causa: el próximo técnico puede volver a compartir una exportación con un enlace abierto.'},
+   {t:'Despedir al técnico y no cambiar nada más.',c:'bad',dt:0,f:s=>{s.lec='no';},cons:'Se culpa a una persona y el proceso queda igual: los datos reales siguen sirviendo para pruebas y los enlaces abiertos siguen permitidos.'}]}
+];
+function el(n,a,p){const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function reloj(){
+  const c=$('#pd14l1-svg');c.textContent='';
+  const W=620,H=108,x0=14,x1=606,max=6000;const X=m=>x0+(Math.min(m,max))/max*(x1-x0);
+  const s=el('svg',{viewBox:'0 0 '+W+' '+H},c);
+  el('rect',{x:X(0),y:44,width:X(LIM)-X(0),height:18,rx:4,style:'fill:var(--accent-soft);stroke:var(--accent)'},s);
+  el('rect',{x:X(LIM),y:44,width:X(max)-X(LIM),height:18,rx:4,style:'fill:var(--warm-soft);stroke:var(--warm)'},s);
+  const lm=el('text',{x:(X(0)+X(LIM))/2,y:57,'text-anchor':'middle',style:'fill:var(--accent);font-size:11px;font-weight:700'},s);lm.textContent='plazo de 72 horas';
+  const lf=el('text',{x:(X(LIM)+X(max))/2,y:57,'text-anchor':'middle',style:'fill:var(--warm);font-size:11px;font-weight:700'},s);lf.textContent='fuera de plazo';
+  [[0,'lun 09:40'],[1440,'mar 09:40'],[2880,'mié 09:40'],[LIM,'jue 09:40']].forEach(a=>{el('line',{x1:X(a[0]),y1:40,x2:X(a[0]),y2:68,style:'stroke:var(--ink);stroke-width:1.2'},s);const t=el('text',{x:Math.min(Math.max(X(a[0]),34),W-34),y:82,'text-anchor':'middle',style:'fill:var(--muted);font-size:10px'},s);t.textContent=a[1];});
+  S.marc.forEach((m,ix)=>{const bad=m.t>LIM;el('circle',{cx:X(m.t),cy:53,r:5,style:'fill:'+(bad?'var(--warm)':'var(--good)')+';stroke:var(--card);stroke-width:1.5'},s);const t=el('text',{x:Math.min(Math.max(X(m.t),30),W-30),y:(ix%2?12:28),'text-anchor':'middle',style:'fill:var(--ink);font-size:10px;font-weight:700'},s);t.textContent=m.n;});
+  el('path',{d:'M'+X(S.t)+' 40 L'+X(S.t)+' 68',style:'stroke:var(--ink);stroke-width:2.4'},s);
+  const ta=el('text',{x:Math.min(Math.max(X(S.t),40),W-40),y:100,'text-anchor':'middle',style:'fill:var(--ink);font-size:11px;font-weight:700'},s);ta.textContent='ahora';
+}
+function fila(ul,a,b,c){const li=document.createElement('li');const s1=document.createElement('span');s1.textContent=a;const s2=document.createElement('span');s2.textContent=b;s2.className=c||'p';li.appendChild(s1);li.appendChild(s2);ul.appendChild(li);}
+function estado(){
+  const ul=$('#pd14l1-est');ul.textContent='';
+  fila(ul,'Enlace público',S.cerrado?'cerrado':'abierto',S.cerrado?'v':'r');
+  fila(ul,'Registro de accesos guardado',S.evid===null?'—':(S.evid?'sí':'no, se perdió'),S.evid===null?'p':(S.evid?'v':'r'));
+  fila(ul,'Alcance conocido',S.alcance===''?'—':(S.alcance==='completo'?'completo':'parcial'),S.alcance===''?'p':(S.alcance==='completo'?'v':'r'));
+  fila(ul,'Riesgo para las personas',S.riesgo===''?'—':(S.riesgo==='alto'?'alto (bien evaluado)':'mal evaluado'),S.riesgo===''?'p':(S.riesgo==='alto'?'v':'r'));
+  fila(ul,'Cronología y expediente',S.paso<3?'—':(S.doc?'sí':'no'),S.paso<3?'p':(S.doc?'v':'r'));
+  fila(ul,'Delegado informado',S.paso<3?'—':(S.deleg?'sí':'no'),S.paso<3?'p':(S.deleg?'v':'r'));
+  fila(ul,'Autoridad avisada',S.paso<4?'—':(S.aut==='nunca'?'nunca':(S.aut===null?'—':hora(S.aut)+(S.aut>LIM?' (tarde)':''))),S.paso<4?'p':(S.aut==='nunca'||S.aut>LIM?'r':'v'));
+  fila(ul,'Pacientes avisados',S.pac===null?'—':(S.pac==='ok'?'claro, sin enlaces':(S.pac==='enlace'?'con enlace':'no')),S.pac===null?'p':(S.pac==='ok'?'v':'r'));
+  $('#pd14l1-rel').textContent='';
+  const rl=$('#pd14l1-rel');rl.appendChild(document.createTextNode(hora(S.t)));
+  const sm=document.createElement('small');sm.textContent=S.t<=LIM?('quedan '+dur(LIM-S.t)+' de las 72 horas'):('pasaron '+dur(S.t-LIM)+' del plazo de 72 horas');rl.appendChild(sm);
+  reloj();
+}
+function pinta(){
+  estado();
+  const p=PASOS[S.paso];
+  if(!p){final();return;}
+  $('#pd14l1-paso').textContent='Paso '+(S.paso+1)+' de '+PASOS.length;
+  $('#pd14l1-sit').textContent=p.sit;
+  const ops=$('#pd14l1-ops');ops.textContent='';
+  p.ops.forEach((o,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='pd14l1-op'+(S.elegido===i?' sel '+o.c:(S.elegido>=0?' apag':''));b.textContent=o.t;
+    b.disabled=S.elegido>=0;b.addEventListener('click',()=>elige(i));ops.appendChild(b);
+  });
+  $('#pd14l1-sig').disabled=S.elegido<0;
+  $('#pd14l1-sig').textContent=S.paso===PASOS.length-1?'Ver el resultado':'Paso siguiente';
+  if(S.elegido<0){$('#pd14l1-cons').textContent='';
+    const o=$('#pd14l1-out');o.textContent='';const sp=document.createElement('span');sp.textContent=S.paso===0?'Elige una opción. Cada decisión gasta tiempo del plazo, y algunas cierran caminos: por ejemplo, borrar evidencia o esperar.':'Elige una opción para ver su consecuencia.';o.appendChild(sp);}
+}
+function elige(i){
+  const p=PASOS[S.paso],o=p.ops[i];S.elegido=i;
+  const antes=S.t;
+  if(o.abs!==undefined){S.t=Math.max(S.t+60,o.abs);}else S.t+=o.dt;
+  o.f(S);S.pts+=(o.c==='good'?2:(o.c==='mid'?1:0));
+  let cons=o.cons;
+  if(S.paso===1&&i===1){cons=S.evid?'Con el registro de accesos en la mano, la evaluación da el cuadro completo: 3.200 pacientes, con nombre, cédula, teléfono, correo, fecha de nacimiento y la última cita; la carpeta estuvo abierta 34 días y el enlace se abrió 41 veces desde el 20-11, desde direcciones desconocidas. Concluyes: riesgo alto.':'Revisas todo, pero sin registro de accesos no puedes saber cuántas veces se abrió ni desde dónde: tienes que asumir que fue mucho. Concluyes riesgo alto, pero sin pruebas.';}
+  if(o.kind==='aut'){
+    S.aut=S.t;const tarde=S.t>LIM;
+    cons=tarde?'Avisas el '+hora(S.t)+': pasaron las 72 horas. Todavía debes avisar, y el aviso tendrá que explicar el motivo del retraso (art. 33.1). Esperar a tener «todo» fue un error: el RGPD permite avisar por fases.':'Avisas el '+hora(S.t)+', dentro de las 72 horas (el límite era el '+hora(LIM)+'). Primero lo que sabes (qué datos, cuántas personas, qué hiciste) y después completas lo que falta: el RGPD lo permite.';
+    S.marc.push({t:S.t,n:'autoridad'});
+  }else if(o.m&&!(o.kind)){S.marc.push({t:S.t,n:o.m==='inicio'?'contención':o.m});}
+  S.hist.push({p:S.paso,i:i,c:o.c});
+  $('#pd14l1-cons').textContent=cons+(S.t>antes&&o.abs===undefined&&o.dt>0?'  (+'+dur(o.dt)+')':'');
+  const out=$('#pd14l1-out');out.textContent='';const sp=document.createElement('span');
+  sp.textContent=(o.c==='good'?'Buena decisión. ':(o.c==='mid'?'Decisión regular. ':'Mala decisión. '))+'Reloj: '+hora(S.t)+'.';out.appendChild(sp);
+  estado();
+  const ops=$('#pd14l1-ops');[...ops.children].forEach((b,k)=>{b.disabled=true;b.className='pd14l1-op'+(k===i?' sel '+o.c:' apag');});
+  $('#pd14l1-sig').disabled=false;
+  $('#pd14l1-sig').textContent=S.paso===PASOS.length-1?'Ver el resultado':'Paso siguiente';
+}
+function final(){
+  $('#pd14l1-paso').textContent='Resultado';
+  $('#pd14l1-sit').textContent='Terminó el simulacro. Esto fue lo que decidiste, frente a lo que hizo la clínica:';
+  const ops=$('#pd14l1-ops');ops.textContent='';
+  const tb=document.createElement('table');tb.className='pd14l1-fin';
+  const ETQ=['Contener','Evaluar','Documentar','Avisar a la autoridad','Avisar a los pacientes','Aprender'];
+  const ICON={good:'bien',mid:'regular',bad:'mal'};
+  S.hist.forEach(h=>{const tr=document.createElement('tr');const a=document.createElement('td');a.textContent=ETQ[h.p];const b=document.createElement('td');b.textContent=PASOS[h.p].ops[h.i].t;const c=document.createElement('td');c.textContent=ICON[h.c];c.style.fontWeight='700';c.style.color=h.c==='good'?'var(--good)':(h.c==='bad'?'var(--warm)':'var(--accent)');tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);tb.appendChild(tr);});
+  ops.appendChild(tb);
+  $('#pd14l1-cons').textContent='La clínica: contuvo a las 10:15 guardando el registro, evaluó hasta las 14:00, abrió el expediente con el delegado, avisó a la autoridad el martes 8-12 (dentro del plazo), avisó a los 3.200 pacientes sin enlaces y cerró con lecciones el viernes 18-12.';
+  $('#pd14l1-sig').disabled=true;$('#pd14l1-sig').textContent='Fin del simulacro';
+  const plazo=typeof S.aut==='number'&&S.aut<=LIM;
+  const o=$('#pd14l1-out');o.textContent='';const sp=document.createElement('span');
+  sp.textContent='Obtuviste '+S.pts+' de 12 puntos. '+(plazo?'La autoridad quedó avisada dentro del plazo de 72 horas.':(S.aut==='nunca'?'La autoridad nunca fue avisada.':'El aviso a la autoridad llegó fuera de plazo.'))+' '+(S.pts>=11?'Casi igual al camino de la clínica: lo que más pesa es contener sin borrar evidencia, avisar por fases y a tiempo, y escribir a los pacientes sin enlaces.':'Reinicia y prueba otro camino: la diferencia casi siempre está en las dos primeras horas y en cuándo se avisa.');
+  o.appendChild(sp);
+  estado();
+}
+function sig(){if(S.elegido<0)return;S.paso++;S.elegido=-1;$('#pd14l1-cons').textContent='';pinta();}
+$('#pd14l1-sig').addEventListener('click',sig);
+$('#pd14l1-rs').addEventListener('click',()=>{S=nuevo();pinta();});
+S=nuevo();pinta();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="14-lab-2"]');
+const $=s=>raiz.querySelector(s);
+/* cada parte: título, y tres opciones [texto, clase (ok/no), por qué] ; orden fijo mezclado */
+const P=[
+ {n:'1. Qué pasó',o:[
+  ['Se detectó una exposición no intencional de un repositorio con permisos de acceso permisivos a través de un vector de compartición por URL pública.','no','jerga: nadie que no sea técnico entiende qué pasó.'],
+  ['El lunes 7 de diciembre de 2026 descubrimos que una carpeta con una exportación de nuestra agenda estuvo publicada en internet, sin contraseña, desde el 3 de noviembre. Quedó abierta por error, después de una prueba técnica.','ok','dice qué, cuándo y cómo, sin jerga.'],
+  ['Es posible que algunos datos hayan sido accedidos de forma no autorizada.','no','es vago: no dice qué pasó, cuándo ni por qué, y suena a minimizar.']]},
+ {n:'2. Qué datos',o:[
+  ['Toda su información en la clínica, incluida su historia clínica.','no','es falso (no había historias clínicas) y asusta sin razón.'],
+  ['Algunos datos personales de contacto.','no','no dice cuáles: la persona no sabe de qué protegerse.'],
+  ['Estaban su nombre, cédula, teléfono, correo, fecha de nacimiento y la fecha y el servicio de su última cita. No estaban diagnósticos, historias clínicas ni datos de pago.','ok','lista los datos exactos y también dice lo que no se filtró.']]},
+ {n:'3. Qué puede pasar',o:[
+  ['Con esos datos, alguien puede escribirle haciéndose pasar por la clínica, por ejemplo para pedirle dinero por una «multa». Ya recibimos avisos de mensajes así.','ok','dice las consecuencias probables, con un ejemplo real.'],
+  ['No creemos que haya riesgo para usted.','no','minimiza: hay un fraude en marcha, y la persona baja la guardia.'],
+  ['Existen posibles vectores de reutilización de los datos con finalidades de naturaleza fraudulenta.','no','jerga: dice algo cierto de un modo que nadie entiende.']]},
+ {n:'4. Qué hicimos',o:[
+  ['El incidente fue responsabilidad exclusiva de un proveedor externo.','no','culpa a otro en lugar de decir qué hizo la clínica: la responsable es la clínica.'],
+  ['El lunes a las 10:15 cerramos el acceso público, guardamos el registro de quién entró, avisamos a la autoridad de protección de datos y revisamos todos los accesos de nuestra nube. Ya no se pueden crear enlaces abiertos.','ok','medidas concretas, con hora, que la persona puede creer.'],
+  ['La clínica se toma muy en serio su privacidad y ha adoptado todas las medidas necesarias.','no','frase vacía: no dice ninguna medida concreta.']]},
+ {n:'5. Qué debe hacer usted',o:[
+  ['Haga clic en este enlace para verificar si sus datos fueron afectados: portal.clinica.ejemplo.com/verificar','no','un enlace en el aviso es idéntico al ataque: enseña a hacer clic.'],
+  ['No se requiere ninguna acción de su parte.','no','es falso: debería desconfiar de los mensajes que le lleguen.'],
+  ['Desconfíe de cualquier mensaje que le pida dinero o datos, aunque mencione su nombre o su cita. La clínica no cobra multas por mensaje ni pide pagos por enlaces. No haga clic en los enlaces de esos mensajes.','ok','da acciones concretas y una regla fácil de recordar.']]},
+ {n:'6. A quién consultar',o:[
+  ['Si desea más información, visite nuestro sitio web.','no','no da un contacto humano: la gente con dudas se queda sola.'],
+  ['Para consultas llame al teléfono de atención de la clínica (lunes a viernes, de 08:00 a 17:00) o escriba al delegado de protección de datos: delegado@clinica.ejemplo.com. No le pediremos datos ni dinero por esos medios.','ok','da un teléfono y el contacto del delegado, como pide el art. 34.'],
+  ['Responda a este correo con su cédula para que confirmemos su caso.','no','pide datos por correo: es lo que haría un estafador.']]}
+];
+const CONF=[
+ ['Estimado cliente: Le informamos que, en el marco de la mejora continua de nuestros procesos, se detectó una situación que pudo haber afectado la confidencialidad de algunos datos.','no dice qué pasó, cuándo ni cuáles datos; «cliente» en vez de paciente; suena a trámite, no a una persona.'],
+ ['Por favor, haga clic en el siguiente enlace para verificar el estado de su información: portal.clinica.ejemplo.com/verificar','un enlace en un aviso de filtración es igual al ataque: enseña a hacer clic en enlaces de la clínica.'],
+ ['Como medida de precaución, hemos reforzado nuestros controles de seguridad.','no dice qué medida; es una frase que cualquiera podría escribir.'],
+ ['No se requiere ninguna otra acción de su parte.','falso: debería desconfiar de mensajes que pidan dinero o datos.'],
+ ['Atentamente, el equipo de Atención al Cliente.','sin nombre de un responsable, sin teléfono y sin contacto del delegado.']
+];
+const FALTA=['Qué pasó, con fecha y en palabras sencillas','Qué datos se filtraron (y cuáles no)','Qué consecuencias pueden tener las personas','Qué hizo la clínica, con hora','Qué debe hacer la persona, sin enlaces','Un teléfono o contacto humano'];
+/* orden de presentación fijo, distinto en cada parte, para que la buena no esté siempre en el mismo lugar */
+const ORD=[[0,1,2],[2,0,1],[1,0,2],[0,2,1],[2,1,0],[1,0,2]];
+let sel=[-1,-1,-1,-1,-1,-1];
+function p(txt,cls){const e=document.createElement('p');e.textContent=txt;if(cls)e.className=cls;return e;}
+function pinta(){
+  const op=$('#pd14l2-op');op.textContent='';
+  P.forEach((pt,i)=>{
+    const f=document.createElement('fieldset');const lg=document.createElement('legend');lg.textContent=pt.n;f.appendChild(lg);
+    ORD[i].forEach(k=>{
+      const l=document.createElement('label');const r=document.createElement('input');r.type='radio';r.name='pd14l2-'+i;r.checked=sel[i]===k;
+      r.addEventListener('change',()=>{sel[i]=k;pinta();});
+      l.appendChild(r);const sp=document.createElement('span');sp.textContent=pt.o[k][0];l.appendChild(sp);f.appendChild(l);
+    });
+    op.appendChild(f);
+  });
+  const m=$('#pd14l2-mail');m.textContent='';
+  m.appendChild(p('Asunto: Aviso importante sobre sus datos personales','asu'));
+  m.appendChild(p('Estimado paciente:'));
+  P.forEach((pt,i)=>{m.appendChild(sel[i]<0?p('['+pt.n+': elige una redacción]','vac'):p(pt.o[sel[i]][0]));});
+  m.appendChild(p('Atentamente, Joaquín Ferrer, administrador de la clínica, responsable del tratamiento.'));
+  const l=$('#pd14l2-lis');l.textContent='';let ok=0,hechas=0;
+  P.forEach((pt,i)=>{
+    const li=document.createElement('li');const b=document.createElement('b');const s=document.createElement('span');
+    if(sel[i]<0){li.className='pe';b.textContent='·';s.textContent=pt.n+': pendiente.';}
+    else{hechas++;const o=pt.o[sel[i]];if(o[1]==='ok'){ok++;li.className='ok';b.textContent='✓';s.textContent=pt.n+': bien, '+o[2];}else{li.className='no';b.textContent='✗';s.textContent=pt.n+': '+o[2];}}
+    li.appendChild(b);li.appendChild(s);l.appendChild(li);
+  });
+  const out=$('#pd14l2-out');out.textContent='';const sp=document.createElement('span');
+  if(hechas===0)sp.textContent='Elige una redacción para cada una de las seis partes del aviso. Verás el correo armarse a la derecha y una lista de verificación.';
+  else if(hechas<6)sp.textContent='Llevas '+hechas+' de 6 partes y '+ok+' cumplen. Sigue con las que faltan.';
+  else if(ok===6)sp.textContent='Las seis partes cumplen: el aviso dice qué pasó, qué datos, qué consecuencias, qué se hizo, qué debe hacer la persona y a quién llamar, con palabras sencillas y sin enlaces. Es lo que pide el artículo 34 del RGPD. Mira ahora «Un aviso que confunde» y compara.';
+  else sp.textContent='Cumplen '+ok+' de 6 partes. Las que fallan, o confunden, o minimizan, o culpan a otro, o ponen a la persona en la misma situación que el ataque. Corrige las marcadas con ✗.';
+  out.appendChild(sp);
+}
+function confuso(){
+  const c=$('#pd14l2-conf');c.textContent='';
+  CONF.forEach(x=>{c.appendChild(p(x[0]));const t=document.createElement('span');t.className='pd14l2-tag';t.textContent='Problema: '+x[1];c.appendChild(t);});
+  const f=$('#pd14l2-falta');f.textContent='';
+  FALTA.forEach((x,i)=>{const li=document.createElement('li');li.className=(i===0||i===1||i===2||i===3||i===5||i===4)?'no':'';const b=document.createElement('b');b.textContent='✗';const s=document.createElement('span');s.textContent=x;li.appendChild(b);li.appendChild(s);f.appendChild(li);});
+}
+function ver(n){
+  $('#pd14l2-a').hidden=n!==1;$('#pd14l2-b').hidden=n!==2;
+  $('#pd14l2-v1').setAttribute('aria-pressed',String(n===1));$('#pd14l2-v2').setAttribute('aria-pressed',String(n===2));
+  $('#pd14l2-v1').className=n===1?'primary':'';$('#pd14l2-v2').className=n===2?'primary':'';
+  if(n===2){const out=$('#pd14l2-out');out.textContent='';const sp=document.createElement('span');sp.textContent='Este aviso incumple las seis partes: no dice qué pasó ni qué datos, minimiza, no da ninguna acción, trae un enlace y no da un contacto. Cada frase está pensada para que la persona no entienda o haga clic donde no debe. Compáralo con el que armaste.';out.appendChild(sp);}else pinta();
+}
+$('#pd14l2-v1').addEventListener('click',()=>ver(1));
+$('#pd14l2-v2').addEventListener('click',()=>ver(2));
+$('#pd14l2-rs').addEventListener('click',()=>{sel=[-1,-1,-1,-1,-1,-1];ver(1);});
+confuso();pinta();
+})();
+</script>
+</body>
+</html>

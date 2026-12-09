@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contraseñas · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="contrasenas">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 14</span><h1>Contraseñas que no se adivinan ni se repiten</h1><p class="lede">La mayoría de las filtraciones empiezan con una cuenta, y la mayoría de las cuentas se pierden por una contraseña débil o repetida. Este capítulo explica, con dibujos y sin fórmulas, cómo se pierde una contraseña (filtrada, adivinada o probada en muchos sitios), por qué la longitud vale más que los símbolos, qué es una frase de contraseña, cómo debe guardarla un sistema para que una filtración no entregue las claves, por qué repetirla es el error que lo abre todo y cómo un gestor de contraseñas resuelve el problema. En dos laboratorios mides cuánto tarda en adivinarse una contraseña y miras cuántas cuentas abre una sola clave filtrada de un foro de recetas.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Cómo se pierden las contraseñas: filtraciones, adivinanza y relleno de credenciales</h2><div class="prose"><p>Una <b>contraseña</b> (<i>password</i>) es un secreto que le demuestra a un sitio que eres tú. Su problema es el de cualquier secreto: solo sirve mientras nadie más lo sepa. Y se pierde de tres maneras que conviene separar, porque cada una pide una defensa distinta.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la llave de tu casa. La primera manera de perderla es que <b>otro la pierda por ti</b>: dejaste una copia al portero del edificio y alguien le roba el llavero (una filtración). La segunda es que alguien <b>pruebe llaves</b> en tu cerradura hasta que una gire (adivinanza). La tercera es que usaste la <b>misma llave para la casa, la bodega y el buzón</b>: si el ladrón se queda con la de la bodega, probará esa misma en tu puerta (relleno de credenciales).</p></div><div class="prose"><p>Con las palabras técnicas, las tres son:</p><ul><li><b>Filtración</b> (<i>data breach</i>): un sitio guardó mal sus datos y alguien se llevó la base de usuarios. Tu contraseña no la perdiste tú: la perdió el portero. Es la más frecuente y la que menos controlas.</li><li><b>Adivinanza</b> (<i>guessing</i>): probar contraseñas hasta acertar. Hay dos tipos y la diferencia es enorme. En el <b>ataque en línea</b> (<i>online attack</i>) se prueba en el formulario del sitio, que puede bloquear la cuenta tras unos pocos intentos. En el <b>ataque sin conexión</b> (<i>offline attack</i>), el atacante ya tiene un archivo robado con las contraseñas guardadas y las prueba en su propio computador, sin que nadie lo bloquee, a la velocidad de sus tarjetas gráficas.</li><li><b>Relleno de credenciales</b> (<i>credential stuffing</i>): tomar pares de correo y contraseña robados en un sitio y probarlos, con un programa, en muchos otros. No adivina nada: apuesta a que repetiste la clave.</li></ul></div><figure class="fig fig-esquema" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:760px" role="img" aria-label="Tres caminos para perder una contraseña. Arriba, tú con tu correo y tu contraseña. Camino 1, filtración: un sitio la guarda, se roban toda su base y quien la compra ve tu correo y tu clave; tú no hiciste nada. Camino 2, adivinanza: en línea se prueba en el formulario y el sitio puede bloquear, unos 100 intentos por hora; sin conexión se prueba contra un archivo robado, nadie lo frena, 10.000 millones por segundo con un hash rápido. Camino 3, relleno de credenciales: la clave filtrada de un foro se prueba en diez servicios y entra en los seis donde la repetiste." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f61-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f61-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f61-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f61-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="310" y="14" width="280" height="50" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="450" y="36" class="t t-s t-b" text-anchor="middle">Tú: tu correo y tu contraseña</text>
+<text x="450" y="52" class="t t-xs t-m" text-anchor="middle">la misma que usas en varios sitios</text>
+<line x1="450" y1="64" x2="155" y2="96" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f61-m)"/>
+<text x="155" y="112" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">1 · FILTRACIÓN</text>
+<line x1="450" y1="64" x2="450" y2="96" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f61-m)"/>
+<text x="450" y="112" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">2 · ADIVINANZA</text>
+<line x1="450" y1="64" x2="745" y2="96" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f61-m)"/>
+<text x="745" y="112" class="t t-xs t-b" text-anchor="middle" style="fill:var(--accent)">3 · RELLENO DE CREDENCIALES</text>
+<rect x="20" y="124" width="270" height="49" rx="6" class="caja"/>
+<text x="155" y="143" class="t t-s t-b" text-anchor="middle">Un sitio guarda tu contraseña</text>
+<text x="155" y="159" class="t t-xs t-m" text-anchor="middle">un foro, una tienda, una app</text>
+<line x1="155" y1="173" x2="155" y2="195" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f61-w)"/>
+<rect x="20" y="195" width="270" height="49" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="155" y="214" class="t t-s t-b" text-anchor="middle">Se roban toda su base de usuarios</text>
+<text x="155" y="230" class="t t-xs t-m" text-anchor="middle">sale a la venta o a un foro</text>
+<line x1="155" y1="244" x2="155" y2="266" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f61-w)"/>
+<rect x="20" y="266" width="270" height="63" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="155" y="285" class="t t-s t-b" text-anchor="middle">Quien la compra ve tu correo y tu</text>
+<text x="155" y="299" class="t t-s t-b" text-anchor="middle">clave</text>
+<text x="155" y="315" class="t t-xs t-m" text-anchor="middle">tú no hiciste nada raro</text>
+<rect x="315" y="124" width="270" height="62" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450" y="143" class="t t-s t-b" text-anchor="middle">En línea: probar en el formulario</text>
+<text x="450" y="159" class="t t-xs t-m" text-anchor="middle">el sitio puede bloquear · unos 100 intentos</text>
+<text x="450" y="172" class="t t-xs t-m" text-anchor="middle">por hora</text>
+<text x="450" y="206" class="t t-s t-b t-m" text-anchor="middle">o</text>
+<rect x="315" y="218" width="270" height="76" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="450" y="237" class="t t-s t-b" text-anchor="middle">Sin conexión: probar contra un</text>
+<text x="450" y="251" class="t t-s t-b" text-anchor="middle">archivo robado</text>
+<text x="450" y="267" class="t t-xs t-m" text-anchor="middle">nadie bloquea · con un hash rápido, 10.000</text>
+<text x="450" y="280" class="t t-xs t-m" text-anchor="middle">millones por segundo</text>
+<rect x="610" y="124" width="270" height="46" rx="6" class="caja"/>
+<text x="745" y="143" class="t t-s t-b" text-anchor="middle">La clave filtrada de un foro de</text>
+<text x="745" y="157" class="t t-s t-b" text-anchor="middle">recetas</text>
+<line x1="745" y1="170" x2="745" y2="192" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f61-w)"/>
+<rect x="610" y="192" width="270" height="63" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="745" y="211" class="t t-s t-b" text-anchor="middle">Un programa la prueba en 10</text>
+<text x="745" y="225" class="t t-s t-b" text-anchor="middle">servicios</text>
+<text x="745" y="241" class="t t-xs t-m" text-anchor="middle">correo, redes, tiendas, bancos…</text>
+<line x1="745" y1="255" x2="745" y2="277" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f61-w)"/>
+<rect x="610" y="277" width="270" height="63" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="745" y="296" class="t t-s t-b" text-anchor="middle">Entra en los 6 donde repetiste la</text>
+<text x="745" y="310" class="t t-s t-b" text-anchor="middle">clave</text>
+<text x="745" y="326" class="t t-xs t-m" text-anchor="middle">no adivinó nada: la clave ya era correcta</text>
+<rect x="20" y="372" width="860" height="58" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="34" y="392" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">Qué lo frena</text>
+<text x="34" y="410" class="t t-xs" text-anchor="start">1 · el sitio: sal y hash lento    2 · el largo y el sorteo, y el hash lento del sitio    3 · una contraseña distinta por cuenta</text>
+<text x="34" y="424" class="t t-xs t-m" text-anchor="start">Lo que más depende de ti es lo último: es lo que convierte la filtración de otro en un problema de una sola cuenta.</text>
+<line x1="155" y1="331" x2="155" y2="368" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f61-g)"/>
+<line x1="450" y1="296" x2="450" y2="368" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f61-g)"/>
+<line x1="745" y1="342" x2="745" y2="368" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f61-g)"/>
+</svg></div><figcaption><b>Tres caminos para perder una contraseña.</b> Arriba, tú con tu contraseña. Camino 1, la filtración: un sitio la guarda y se la roban junto con toda su base. Camino 2, la adivinanza: el atacante prueba claves, en línea contra el formulario (el sitio puede bloquear) o sin conexión contra un archivo robado (nadie lo frena). Camino 3, el relleno de credenciales: la clave filtrada del primer sitio se prueba en otros diez. Los tres terminan en lo mismo: alguien entra a tu cuenta sin que tú hayas hecho nada raro.</figcaption></figure><div class="prose"><p>Hay una cuarta manera que no es técnica: que <b>tú se la entregues</b> a un sitio falso o a una voz convincente por teléfono. Ese es el engaño (<i>phishing</i>) y es el tema del <a href="08-phishing-e-ingenieria-social.html">capítulo 8</a>. Aquí vemos lo que pasa cuando nadie te engañó.</p></div><div class="caso"><b>Un caso real</b><p>En 2012 le robaron a una red social profesional su base de usuarios. Las contraseñas estaban guardadas con una función antigua, sin ningún ingrediente extra por usuario (más abajo verás qué es). Los datos salieron a la venta en 2016: según el servicio Have I Been Pwned, unos 164 millones de correos con su contraseña, y buena parte de esas contraseñas se descifró con rapidez, porque el método de guardado era débil. Cuatro años después del robo, millones de personas seguían usando esa misma clave en otros sitios, y eso fue lo que la hizo valiosa para quien la compró.</p></div><div class="prose"><p>Cómo se rompen las contraseñas por dentro, con las herramientas de quien ataca, es tema de <a href="https://aaramirez.github.io/seguridad-informatica/08-autenticacion-y-sesiones.html" target="_blank" rel="noopener">Seguridad informática</a>. Este capítulo mira el otro lado: qué haces tú, y qué debe hacer un sitio, para que esa filtración no te cueste la cuenta.</p></div></section>
+<section><h2>Qué hace fuerte a una contraseña: longitud antes que símbolos</h2><div class="prose"><p>Una contraseña es fuerte si adivinarla <b>cuesta demasiado</b>. No si «parece» difícil: si de verdad exige probar una cantidad enorme de posibilidades. Imagina un candado de maleta con ruedas de dígitos. Con tres ruedas hay 1.000 combinaciones y lo abres en un rato. Cada rueda que agregas multiplica el trabajo por diez, y con diez ruedas ya son 10.000 millones. <b>Agregar una rueda pesa más que complicar una</b>: por eso el largo manda.</p><p>Con una contraseña es igual. Cada carácter nuevo multiplica el trabajo del atacante por el número de caracteres posibles en esa posición (unas 95 posibilidades si se permite todo lo que hay en el teclado). Poner un símbolo en una clave de ocho caracteres hace que cada posición tenga más opciones; poner <b>cuatro caracteres más</b> multiplica por 95 cuatro veces. El segundo cambio es mucho más fuerte que el primero.</p><p>Pero hay una trampa, y es la mitad del tema: eso solo vale si la contraseña <b>parece azar de verdad</b>. Las personas no escogemos al azar. Ponemos una palabra, la primera letra en mayúscula, un número al final (casi siempre el año o <code>123</code>) y un signo de cierre (casi siempre <code>!</code>). Los atacantes lo saben y lo prueban primero. Por eso <code>P@ssw0rd!</code>, que cumple todas las reglas viejas (mayúscula, número, símbolo, nueve caracteres), cae casi al instante: es la palabra <i>password</i> con las sustituciones que todo el mundo conoce (<code>@</code> por <code>a</code>, <code>0</code> por <code>o</code>) y un signo al final, y esa lista de trucos está en los <b>diccionarios</b> de contraseñas que usan los atacantes (un <b>ataque de diccionario</b>, <i>dictionary attack</i>, prueba primero las contraseñas más usadas y sus variantes, y después el resto).</p><p>Para medir de forma honesta, el laboratorio usa el modelo de tiempos del curso, que resume la tabla siguiente. Son tres escenarios, todos con velocidades redondeadas, como órdenes de magnitud de una tarjeta gráfica actual y no como medición exacta:</p><div class="tbl"><table><thead><tr><th>Escenario</th><th>Velocidad del atacante</th></tr></thead><tbody><tr><td>En línea, contra un sitio que bloquea tras varios intentos</td><td>100 intentos por hora</td></tr><tr><td>Sin conexión, contra contraseñas guardadas con un hash rápido (<b>MD5</b> o <b>SHA-1</b>, <i>Message Digest 5</i> y <i>Secure Hash Algorithm 1</i>, funciones antiguas y veloces, sin sal)</td><td>10.000 millones por segundo (10¹⁰)</td></tr><tr><td>Sin conexión, contra contraseñas guardadas con un hash lento y bien configurado (bcrypt o Argon2)</td><td>10.000 por segundo (10⁴)</td></tr></tbody></table></div><p>El <b>tiempo medio</b> para acertar es la mitad del tiempo que tomaría probar todas las posibilidades, porque en promedio se acierta a mitad de camino. En el laboratorio, escribe una contraseña y mira los tres tiempos a la vez. El medidor no se deja engañar por los símbolos: primero busca la contraseña en una lista de claves comunes y sus variantes, y solo después cuenta caracteres.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Medidor honesto: escribe una contraseña y mira cuánto tardaría en adivinarse con los tres tipos de ataque, y por qué <code>P@ssw0rd!</code> cae en segundos y <code>caballo-tostada-nube-lápiz</code> no</h3></div><p class="hint">Escribe una contraseña de prueba (nunca una real: el laboratorio no envía nada, pero no hay razón para arriesgarla) o pulsa un ejemplo. El medidor calcula tres estimaciones y se queda con la más baja, que es la que usaría un atacante inteligente: la contraseña en una lista corta de claves comunes con sus variantes, como frase de palabras, y por fuerza bruta carácter a carácter. Prueba primero <code>P@ssw0rd!</code>: cae al instante en los dos ataques sin conexión aunque tenga símbolos. Después prueba <code>caballo-tostada-nube-lápiz</code>: con palabras sorteadas, tarda unos 2 días contra un hash rápido y unos 5.800 años contra uno lento. Cambia el origen de las palabras a «elegidas por mí» y mira cuánto se debilita.</p><style>
+[id="06-lab-1"] .pd6l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="06-lab-1"] .pd6l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="06-lab-1"] .pd6l1-in{width:100%;font:600 1.05rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="06-lab-1"] .pd6l1-ej{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+[id="06-lab-1"] .pd6l1-ej button{font:600 .78rem var(--f-mono)}
+[id="06-lab-1"] svg.pd6l1-svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="06-lab-1"] .pd6l1-sv{overflow-x:auto;max-width:100%}
+[id="06-lab-1"] .pd6l1-lis{list-style:none;margin:0;padding:0;font:500 .8rem var(--f-display);display:grid;gap:4px}
+[id="06-lab-1"] .pd6l1-lis li{padding:3px 8px;border-radius:6px;background:var(--paper);color:var(--muted)}
+[id="06-lab-1"] .pd6l1-lis li.min{background:var(--warm-soft);color:var(--ink);font-weight:700}
+</style>
+<div class="pd6l1-caja">
+  <label class="pd6l1-rot" for="pd6l1-txt">Contraseña de prueba (no escribas una real)</label>
+  <input id="pd6l1-txt" class="pd6l1-in" type="text" value="P@ssw0rd!" autocomplete="off" spellcheck="false" maxlength="80">
+  <div class="pd6l1-ej" id="pd6l1-ej" role="group" aria-label="Ejemplos"></div>
+</div>
+<div class="opciones" style="margin-top:12px"><style>[id="06-lab-1"] .opciones select{width:100%;max-width:100%}</style>
+  <label>Si es una frase de palabras, ¿cómo se eligieron?
+    <select id="pd6l1-ori"><option value="azar" selected>Sorteadas (lista de 7.776)</option><option value="mias">Elegidas por mí (2.000 comunes)</option></select>
+  </label>
+</div>
+<div class="pd6l1-caja" style="margin-top:12px"><span class="pd6l1-rot">Tiempo medio para adivinarla (escala logarítmica)</span><div class="pd6l1-sv"><svg id="pd6l1-svg" class="pd6l1-svg" viewBox="0 0 760 220" style="min-width:560px" role="img" aria-label="Tres barras con el tiempo medio de adivinanza en línea, contra un hash rápido y contra un hash lento"></svg></div></div>
+<div class="pd6l1-caja" style="margin-top:12px"><span class="pd6l1-rot">Cómo se hizo la cuenta: el medidor se queda con la estimación más baja</span><ul class="pd6l1-lis" id="pd6l1-lis"></ul></div>
+<div class="readout texto" id="pd6l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Todo corre en tu navegador. Modelo del curso: en línea, 100 intentos por hora; sin conexión contra un hash rápido (MD5 o SHA-1 sin sal), 10.000 millones por segundo; contra un hash lento (bcrypt o Argon2), 10.000 por segundo. Son órdenes de magnitud de una tarjeta gráfica actual, no mediciones exactas. El tiempo medio es la mitad del espacio entre la velocidad. La lista de claves comunes del laboratorio es corta (unas 80 entradas); la de un atacante real tiene millones.</p></div><div class="prose"><p>Dos cosas que el laboratorio muestra y que vale la pena fijar. Primero: contra un hash lento, hasta una contraseña corta aguanta años, y contra un hash rápido hasta cuatro palabras sorteadas se pueden romper en un par de días. <b>Quien guarda la contraseña importa tanto como quien la elige.</b> Segundo: ocho caracteres sorteados de los 95 del teclado y cuatro palabras sorteadas de una lista de 7.776 dan casi lo mismo, unos 52 bits de «azar» (cada bit extra duplica el trabajo del atacante, como lanzar una moneda más). La diferencia es que <code>x#9Kp@2q</code> no se recuerda y cuatro palabras sí.</p></div><figure class="fig fig-comparacion" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 522" style="min-width:760px" role="img" aria-label="Cuánto tarda en adivinarse cada contraseña según cómo se guardó. Barras en escala logarítmica del tiempo medio contra un hash rápido (10.000 millones de intentos por segundo) y contra un hash lento (10.000 por segundo). 123456 y P@ssw0rd! caen al instante con los dos. Ocho caracteres al azar: 4 días contra el hash rápido y 10.500 años contra el lento. Cuatro palabras sorteadas: 2 días y 5.800 años. Cinco palabras: 45 años y 45 millones de años. Seis palabras: 350.000 años contra el hash rápido y más que la edad del universo contra el lento. Doce caracteres al azar: 860.000 años contra el hash rápido y más que la edad del universo contra el lento." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f62-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f62-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f62-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f62-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">TIEMPO MEDIO PARA ADIVINARLA (ESCALA LOGARÍTMICA: CADA MARCA ES 10 VECES MÁS)</text>
+<rect x="20" y="34" width="12" height="12" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="38" y="44" class="t t-xs" text-anchor="start">hash rápido (MD5 o SHA-1 sin sal): 10.000 millones por segundo</text>
+<rect x="430" y="34" width="12" height="12" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="448" y="44" class="t t-xs" text-anchor="start">hash lento (bcrypt o Argon2): 10.000 por segundo</text>
+<line x1="240" y1="64" x2="240" y2="438" class="vida"/>
+<text x="240" y="454" class="t t-xs t-m" text-anchor="middle">1 s</text>
+<line x1="299.272" y1="64" x2="299.272" y2="438" class="vida"/>
+<text x="299.272" y="454" class="t t-xs t-m" text-anchor="middle">1 min</text>
+<line x1="358.543" y1="64" x2="358.543" y2="438" class="vida"/>
+<text x="358.543" y="454" class="t t-xs t-m" text-anchor="middle">1 h</text>
+<line x1="404.55" y1="64" x2="404.55" y2="438" class="vida"/>
+<text x="404.55" y="454" class="t t-xs t-m" text-anchor="middle">1 día</text>
+<line x1="489.97" y1="64" x2="489.97" y2="438" class="vida"/>
+<text x="489.97" y="454" class="t t-xs t-m" text-anchor="middle">1 año</text>
+<line x1="589.97" y1="64" x2="589.97" y2="438" class="vida"/>
+<text x="589.97" y="454" class="t t-xs t-m" text-anchor="middle">1.000 años</text>
+<line x1="689.97" y1="64" x2="689.97" y2="438" class="vida"/>
+<text x="689.97" y="454" class="t t-xs t-m" text-anchor="middle">1 millón</text>
+<line x1="827.966" y1="64" x2="827.966" y2="438" class="ln ln-d" style="stroke:var(--warm);"/>
+<text x="827.966" y="454" class="t t-xs t-m" text-anchor="middle">universo</text>
+<text x="228" y="94" class="t t-s t-b" text-anchor="end">123456</text>
+<rect x="240" y="76" width="4.0" height="14" rx="3" style="fill:var(--warm)"/>
+<text x="250" y="87" class="t t-xs t-b" text-anchor="start">al instante</text>
+<rect x="240" y="95" width="4.0" height="14" rx="3" style="fill:var(--accent)"/>
+<text x="250" y="106" class="t t-xs t-b" text-anchor="start">al instante</text>
+<text x="228" y="146" class="t t-s t-b" text-anchor="end">P@ssw0rd!</text>
+<rect x="240" y="128" width="4.0" height="14" rx="3" style="fill:var(--warm)"/>
+<text x="250" y="139" class="t t-xs t-b" text-anchor="start">al instante</text>
+<rect x="240" y="147" width="4.0" height="14" rx="3" style="fill:var(--accent)"/>
+<text x="250" y="158" class="t t-xs t-b" text-anchor="start">al instante</text>
+<text x="228" y="198" class="t t-s t-b" text-anchor="end">8 caracteres al azar</text>
+<rect x="240" y="180" width="184.0" height="14" rx="3" style="fill:var(--warm)"/>
+<text x="430.025" y="191" class="t t-xs t-b" text-anchor="start">3,8 días</text>
+<rect x="240" y="199" width="384.0" height="14" rx="3" style="fill:var(--accent)"/>
+<text x="630.025" y="210" class="t t-xs t-b" text-anchor="start">11.000 años</text>
+<text x="228" y="250" class="t t-s t-b" text-anchor="end">4 palabras sorteadas</text>
+<rect x="240" y="232" width="175.4" height="14" rx="3" style="fill:var(--warm)"/>
+<text x="421.4" y="243" class="t t-xs t-b" text-anchor="start">2,1 días</text>
+<rect x="240" y="251" width="375.4" height="14" rx="3" style="fill:var(--accent)"/>
+<text x="621.4" y="262" class="t t-xs t-b" text-anchor="start">5.800 años</text>
+<text x="228" y="302" class="t t-s t-b" text-anchor="end">5 palabras sorteadas</text>
+<rect x="240" y="284" width="305.1" height="14" rx="3" style="fill:var(--warm)"/>
+<text x="551.092" y="295" class="t t-xs t-b" text-anchor="start">45 años</text>
+<rect x="240" y="303" width="505.1" height="14" rx="3" style="fill:var(--accent)"/>
+<text x="751.092" y="314" class="t t-xs t-b" text-anchor="start">45 millones de años</text>
+<text x="228" y="354" class="t t-s t-b" text-anchor="end">6 palabras sorteadas</text>
+<rect x="240" y="336" width="434.8" height="14" rx="3" style="fill:var(--warm)"/>
+<text x="680.784" y="347" class="t t-xs t-b" text-anchor="start">350.000 años</text>
+<rect x="240" y="355" width="600.0" height="14" rx="3" style="fill:var(--accent)"/>
+<text x="834" y="366" class="t t-xs t-b" text-anchor="end" style="fill:var(--card)">más que el universo</text>
+<text x="228" y="406" class="t t-s t-b" text-anchor="end">12 caracteres al azar</text>
+<rect x="240" y="388" width="447.7" height="14" rx="3" style="fill:var(--warm)"/>
+<text x="693.722" y="399" class="t t-xs t-b" text-anchor="start">860.000 años</text>
+<rect x="240" y="407" width="600.0" height="14" rx="3" style="fill:var(--accent)"/>
+<text x="834" y="418" class="t t-xs t-b" text-anchor="end" style="fill:var(--card)">más que el universo</text>
+<text x="450" y="504" class="t t-xs t-m" text-anchor="middle">Por eso importan las dos cosas: lo que eliges tú (largo y sorteo) y cómo lo guarda el sitio (sal y hash lento).</text>
+</svg></div><figcaption><b>Cuánto tarda en adivinarse, según cómo se guardó.</b> Barras en escala logarítmica (cada marca es diez veces más) del tiempo medio de adivinanza de siete contraseñas contra un hash rápido y contra uno lento. <code>P@ssw0rd!</code> queda al nivel del suelo con los dos. Ocho caracteres al azar sobreviven años contra el hash lento, pero solo unos 4 días contra el rápido. Cuatro palabras sorteadas dan 2 días y 5.800 años. Cinco palabras suben a 45 años y 45 millones de años. Seis palabras (350.000 años contra el hash rápido) y doce caracteres al azar (860.000 años) pasan de cualquier horizonte práctico.</figcaption></figure></section>
+<section><h2>Frases de contraseña: cuatro palabras al azar</h2><div class="prose"><p>Una <b>frase de contraseña</b> (<i>passphrase</i>) es una contraseña hecha de palabras: <code>ciruela-farol-marea-bisonte</code>. El truco no está en que sean palabras. Está en que <b>las palabras salgan de un sorteo</b> y no de tu cabeza. Si piensas «cuatro palabras que me gusten», escogerás cosas como <code>mi-perro-rex-2020</code>, y los atacantes ya prueban esas combinaciones. Si las sorteas con dados o con un programa de una lista de 7.776 palabras (la lista larga de la <b>EFF</b>, <i>Electronic Frontier Foundation</i>, una organización de defensa de los derechos digitales), cada palabra tiene 7.776 posibilidades, y con cuatro hay 7.776 × 7.776 × 7.776 × 7.776, unos 3.700 billones de frases posibles (3,7 × 10¹⁵, o unos 51,7 bits).</p><p>La frase tiene tres virtudes: es larga (la defensa que más pesa), se puede recordar (una imagen: una ciruela junto a un farol, en la marea, con un bisonte) y se puede escribir en un teléfono sin sufrir. Su defecto, que el modelo del laboratorio deja ver: cuatro palabras no alcanzan si el sitio guardó mal tu clave. Para la <b>clave maestra</b> de tu gestor de contraseñas (más adelante), que protege todo lo demás y que sí debe aguantar el peor caso, usa <b>cinco o seis</b>. Con cinco palabras el hash rápido ya tarda unos 45 años, y con seis, cientos de miles.</p><p>El sitio de la EFF lo explica con dados de verdad: se tiran cinco dados por palabra y se busca el número en la lista. Existen listas equivalentes en español. Lo importante es el sorteo, no la lista.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Sortea una frase de contraseña con el generador de tu propio computador</h3></div><p>Vas a usar un programa de una línea que elige cuatro palabras al azar de la lista larga de la EFF. Solo descarga una lista pública y no cambia nada de tu equipo (en macOS hay que instalar antes una herramienta). Si nunca abriste una terminal, mira primero <a href="https://aaramirez.github.io/linea-de-comandos/01-que-es-la-terminal.html" target="_blank" rel="noopener">Línea de comandos</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac">macOS</button><button type="button" role="tab" data-so="linux">Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>$p = (Invoke-WebRequest https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt).Content -split "`n" | Where-Object { $_ } | ForEach-Object { ($_ -split "`t")[1].Trim() }</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>(1..4 | ForEach-Object { $p[[System.Security.Cryptography.RandomNumberGenerator]::GetInt32($p.Count)] }) -join "-"</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac"><div class="cmd-l"><code>brew install coreutils</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -s https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt | cut -f2 | gshuf -n 4 | paste -sd- -</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="linux"><div class="cmd-l"><code>curl -s https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt | cut -f2 | shuf -n 4 | paste -sd- -</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En Windows, escribe las dos líneas una tras otra en la misma ventana de PowerShell (la primera guarda la lista y la segunda sortea). En macOS, <code>shuf</code> no viene incluido: <code>brew install coreutils</code> (Homebrew es un instalador de programas) lo trae con el nombre <code>gshuf</code>.</p><ol class="steps"><li><span>Ejecuta el comando dos o tres veces y mira que cada vez salen cuatro palabras distintas.</span></li><li><span>Pega una de las frases en el laboratorio de arriba (con el origen «sorteadas al azar») y compara su tiempo con el de <code>ciruela-farol-marea-bisonte</code>.</span></li></ol><p><b>Qué observar:</b> que la frase no tiene ninguna relación contigo ni entre sí, y que aun así la recordarías con una imagen. Que el laboratorio la califica igual que a las otras de cuatro palabras (unos 51,7 bits): lo que protege es el sorteo, no las palabras que salieron. Usa una frase generada aquí <b>solo para probar</b>: una contraseña que aparece en pantalla de un tutorial ya no es secreta.</p></div></section>
+<section><h2>Cómo debe guardarlas un sistema: hash con sal y lento, nunca en texto plano (la implementación está en Backend y APIs; romperlas, en Seguridad informática)</h2><div class="prose"><p>Hasta aquí hablamos de lo que haces tú. Ahora, del otro lado: qué hace el sitio con tu contraseña apenas la escribes. Hay tres maneras, de la peor a la mejor.</p><p>La peor es guardarla <b>en texto plano</b> (<i>plain text</i>): la base de datos dice <code>ciruela-farol-marea-bisonte</code> tal cual. Quien se lleve la base, se lleva todas las claves, y además las puede leer cualquier empleado con acceso. Nadie debería hacerlo hoy, y todavía ocurre.</p><p>La segunda es guardar su <b>hash</b> (<i>hash</i>, función de resumen): una huella digital de la contraseña, como la que viste en el <a href="03-que-es-cifrar.html">capítulo 3</a>. La función convierte <code>ciruela</code> en una cadena como <code>8f3a…</code>, y no hay forma de devolverla a la palabra. Para comprobar tu clave, el sitio calcula el hash de lo que escribiste y lo compara con el que guardó. Pero hay dos problemas. Si dos personas tienen la misma contraseña, tienen el mismo hash, y el atacante puede calcular el hash de las 10 millones de claves más usadas una sola vez y buscar coincidencias en toda la base. Y si la función es rápida (MD5 y SHA-1 son de las viejas, hechas para ser veloces), el atacante prueba miles de millones por segundo.</p><p>La tercera es la correcta, y lleva dos ingredientes:</p><ul><li>La <b>sal</b> (<i>salt</i>): un texto al azar, distinto para cada persona, que se mezcla con la contraseña antes de calcular el hash. No es secreta: se guarda junto al hash. Su trabajo es que dos personas con la misma clave tengan hashes distintos y que el atacante deba atacar <b>cada cuenta por separado</b>, sin poder reutilizar nada.</li><li>Un <b>hash lento</b> (<i>slow hash</i>, o función de derivación de claves, <i>key derivation function</i>): una función hecha a propósito para tardar, por ejemplo una décima de segundo. A ti, que inicias sesión una vez, no te molesta. A quien prueba miles de millones de claves, lo vuelve imposible: de 10.000 millones por segundo con un hash rápido se baja a unos 10.000 por segundo. Las funciones recomendadas hoy son <b>Argon2id</b> (que también obliga a usar memoria, lo que encarece los ataques con tarjetas gráficas), <b>bcrypt</b> y <b>scrypt</b>, y, para cumplir ciertas normas, <b>PBKDF2</b> (<i>Password-Based Key Derivation Function 2</i>). La hoja de recomendaciones de OWASP (<i>Open Worldwide Application Security Project</i>, una comunidad que publica guías de seguridad web) prefiere Argon2id.</li></ul></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:760px" role="img" aria-label="Tres maneras de guardar la misma contraseña. En texto plano: la base guarda la clave tal cual y quien la roba la lee. Con un hash rápido y sin sal: la base guarda una huella, dos personas con la misma clave tienen la misma huella y el atacante prueba 10.000 millones por segundo. Con sal y hash lento, por ejemplo Argon2id: el sistema mezcla una sal al azar distinta por persona con la clave, calcula un hash lento y guarda la sal y la huella; el atacante que roba la base debe atacar cada cuenta por separado a unos 10.000 intentos por segundo." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f63-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f63-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f63-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f63-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">A · EN TEXTO PLANO (nunca)</text>
+<rect x="20" y="36" width="190" height="92" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="115" y="58" class="t t-xs t-b t-m" text-anchor="middle">Tú escribes</text>
+<text x="115" y="82" class="t t-s t-b t-mono" text-anchor="middle">ciruela-farol-</text>
+<text x="115" y="98" class="t t-s t-b t-mono" text-anchor="middle">marea-bisonte</text>
+<line x1="212" y1="82" x2="262" y2="82" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f63-m)"/>
+<rect x="264" y="36" width="190" height="92" rx="6" class="caja" stroke-dasharray="5 4"/>
+<text x="359" y="86" class="t t-s t-m" text-anchor="middle">ningún proceso</text>
+<line x1="456" y1="82" x2="506" y2="82" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f63-m)"/>
+<rect x="508" y="36" width="190" height="92" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="603" y="56" class="t t-xs t-b t-m" text-anchor="middle">La base guarda</text>
+<text x="603" y="76" class="t t-xs t-b t-mono" text-anchor="middle"></text>
+<text x="603" y="89" class="t t-xs t-b t-mono" text-anchor="middle">ciruela-farol-marea-bisonte</text>
+<text x="603" y="106" class="t t-xs t-m" text-anchor="middle">la clave, tal cual</text>
+<line x1="700" y1="82" x2="726" y2="82" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f63-w)"/>
+<rect x="728" y="36" width="152" height="92" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="804" y="56" class="t t-xs t-b t-m" text-anchor="middle">El atacante</text>
+<text x="804" y="74" class="t t-xs t-b" text-anchor="middle">Lee todas las claves</text>
+<text x="804" y="86" class="t t-xs t-b" text-anchor="middle">directamente</text>
+<text x="804" y="102" class="t t-xs t-m" text-anchor="middle">también las ve</text>
+<text x="804" y="113" class="t t-xs t-m" text-anchor="middle">cualquiera con acceso</text>
+<text x="20" y="168" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">B · HASH RÁPIDO, SIN SAL (MD5, SHA-1: ya no)</text>
+<rect x="20" y="178" width="190" height="92" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="115" y="200" class="t t-xs t-b t-m" text-anchor="middle">Tú escribes</text>
+<text x="115" y="224" class="t t-s t-b t-mono" text-anchor="middle">ciruela-farol-</text>
+<text x="115" y="240" class="t t-s t-b t-mono" text-anchor="middle">marea-bisonte</text>
+<line x1="212" y1="224" x2="262" y2="224" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f63-m)"/>
+<rect x="264" y="178" width="190" height="92" rx="6" class="caja"/>
+<text x="359" y="202" class="t t-s t-b" text-anchor="middle">Hash rápido</text>
+<text x="359" y="220" class="t t-xs t-m" text-anchor="middle">una vuelta, en una</text>
+<text x="359" y="233" class="t t-xs t-m" text-anchor="middle">millonésima de segundo</text>
+<line x1="456" y1="224" x2="506" y2="224" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f63-m)"/>
+<rect x="508" y="178" width="190" height="92" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="603" y="198" class="t t-xs t-b t-m" text-anchor="middle">La base guarda</text>
+<text x="603" y="218" class="t t-xs t-b t-mono" text-anchor="middle">9c2e41ab…</text>
+<text x="603" y="248" class="t t-xs t-m" text-anchor="middle">misma clave, misma huella</text>
+<text x="603" y="260" class="t t-xs t-m" text-anchor="middle">en toda la base</text>
+<line x1="700" y1="224" x2="726" y2="224" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f63-w)"/>
+<rect x="728" y="178" width="152" height="92" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="804" y="198" class="t t-xs t-b t-m" text-anchor="middle">El atacante</text>
+<text x="804" y="216" class="t t-xs t-b" text-anchor="middle">Prueba 10.000</text>
+<text x="804" y="228" class="t t-xs t-b" text-anchor="middle">millones por segundo</text>
+<text x="804" y="244" class="t t-xs t-m" text-anchor="middle">y busca coincidencias</text>
+<text x="804" y="255" class="t t-xs t-m" text-anchor="middle">en toda la base</text>
+<text x="20" y="310" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">C · SAL AL AZAR Y HASH LENTO (Argon2id, bcrypt)</text>
+<rect x="20" y="320" width="190" height="92" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="115" y="342" class="t t-xs t-b t-m" text-anchor="middle">Tú escribes</text>
+<text x="115" y="366" class="t t-s t-b t-mono" text-anchor="middle">ciruela-farol-</text>
+<text x="115" y="382" class="t t-s t-b t-mono" text-anchor="middle">marea-bisonte</text>
+<line x1="212" y1="366" x2="262" y2="366" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f63-m)"/>
+<rect x="264" y="320" width="190" height="92" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="359" y="344" class="t t-s t-b" text-anchor="middle">Sal + hash lento</text>
+<text x="359" y="362" class="t t-xs t-m" text-anchor="middle">sal distinta por persona;</text>
+<text x="359" y="375" class="t t-xs t-m" text-anchor="middle">~0,1 s por intento</text>
+<line x1="456" y1="366" x2="506" y2="366" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f63-m)"/>
+<rect x="508" y="320" width="190" height="92" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="603" y="340" class="t t-xs t-b t-m" text-anchor="middle">La base guarda</text>
+<text x="603" y="360" class="t t-xs t-b t-mono" text-anchor="middle">sal: 7f1d… · huella:</text>
+<text x="603" y="373" class="t t-xs t-b t-mono" text-anchor="middle">b04a…</text>
+<text x="603" y="390" class="t t-xs t-m" text-anchor="middle">dos personas con la misma</text>
+<text x="603" y="402" class="t t-xs t-m" text-anchor="middle">clave, huellas distintas</text>
+<path d="M679.1 330.3 v-2.45 a3.5 3.5 0 0 1 7 0 v2.45" fill="none" style="stroke:var(--good);stroke-width:1.4"/>
+<rect x="677" y="330.3" width="11.2" height="7.7" rx="1.4" style="fill:var(--good)"/>
+<circle cx="682.6" cy="334.15" r="1.12" style="fill:var(--card)"/>
+<line x1="700" y1="366" x2="726" y2="366" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f63-g)"/>
+<rect x="728" y="320" width="152" height="92" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="804" y="340" class="t t-xs t-b t-m" text-anchor="middle">El atacante</text>
+<text x="804" y="358" class="t t-xs t-b" text-anchor="middle">Ataca cada cuenta</text>
+<text x="804" y="370" class="t t-xs t-b" text-anchor="middle">por separado</text>
+<text x="804" y="386" class="t t-xs t-m" text-anchor="middle">~10.000 por segundo,</text>
+<text x="804" y="397" class="t t-xs t-m" text-anchor="middle">no 10.000 millones</text>
+</svg></div><figcaption><b>Tres maneras de guardar la misma contraseña.</b> En texto plano, la base muestra la clave tal cual: quien la roba, la lee. Con un hash rápido y sin sal, la base muestra una huella; dos personas con la misma clave tienen la misma huella y el atacante prueba miles de millones por segundo. Con sal y hash lento (por ejemplo Argon2id), la base guarda la sal y la huella; el servidor, al iniciar sesión, mezcla la sal con lo que escribiste, calcula el hash lento y compara. El atacante que roba la base debe atacar cada cuenta por separado y a unos 10.000 intentos por segundo.</figcaption></figure><div class="prose"><p>Una consecuencia práctica: <b>tú no puedes comprobar cómo guarda tu clave un sitio</b>, y no deberías tener que hacerlo. Por eso las tres defensas que sí dependen de ti importan tanto: contraseña larga, contraseña única y segundo factor (el tema del <a href="07-segundo-factor-y-llaves-de-acceso.html">capítulo 7</a>). Una forma de saberlo, aunque sea a la mala: si un sitio te manda tu contraseña por correo cuando dices que la olvidaste, la tiene en texto plano o en algo reversible, y debes dejar de usarlo.</p><p>En la clínica de ejemplo hay un portal para pacientes (<code>portal.clinica.ejemplo.com</code>) con unas 3.200 cuentas. Quien lo mantiene, el técnico de sistemas externo, decide cómo se guardan esas contraseñas. La pregunta que debe hacerle la clínica no es «¿cifran las contraseñas?», sino «¿guardan sal y un hash lento como Argon2id o bcrypt, y revisan cada contraseña nueva contra las listas de claves filtradas?». Cómo se programa eso, con código, está en <a href="https://aaramirez.github.io/backend/11-autenticacion.html" target="_blank" rel="noopener">Backend y APIs</a>.</p></div></section>
+<section><h2>El problema real es repetir: una filtración abre todas tus cuentas</h2><div class="prose"><p>Una contraseña de 20 caracteres sorteados no sirve de nada si la usas en doce sitios. La razón es el relleno de credenciales. Cuando un sitio pequeño y descuidado (un foro de recetas, por ejemplo) pierde su base, el atacante no necesita adivinar nada: toma el par «tu correo y tu clave» y lo prueba en correo, redes, tiendas, bancos y aplicaciones de transporte, con un programa, a miles por minuto. Si repetiste la clave, entra. No importa qué tan buena era: fue robada.</p><p>Hay un detalle que lo agrava: <b>el correo es la llave de las demás cuentas</b>. Casi todos los sitios tienen un botón «olvidé mi contraseña» que manda un enlace al correo. Quien entra al correo puede reiniciar la clave de todo lo demás, aunque esas otras cuentas tuvieran una contraseña única.</p></div><figure class="fig fig-flujo" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 460" style="min-width:760px" role="img" aria-label="El efecto dominó del relleno de credenciales. Un foro de recetas se filtra con tu correo y tu contraseña. El atacante prueba ese par en diez servicios: en seis repetiste la contraseña y entra, entre ellos el correo; en cuatro la contraseña es distinta y no entra. Si el correo no tiene segundo factor, el atacante usa «olvidé mi contraseña» y reinicia también las otras cuatro. Con segundo factor en el correo se abren 5 en lugar de 6; con contraseñas únicas, ninguna." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f64-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f64-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f64-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f64-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20" y="40" width="190" height="62" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="115" y="59" class="t t-s t-b" text-anchor="middle">Foro de recetas</text>
+<text x="115" y="75" class="t t-xs t-m" text-anchor="middle">se filtra: salen tu correo y</text>
+<text x="115" y="88" class="t t-xs t-m" text-anchor="middle">tu contraseña</text>
+<line x1="115" y1="112" x2="115" y2="160" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f64-w)"/>
+<rect x="20" y="162" width="190" height="62" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="115" y="181" class="t t-s t-b" text-anchor="middle">El atacante</text>
+<text x="115" y="197" class="t t-xs t-m" text-anchor="middle">prueba ese par en 10</text>
+<text x="115" y="210" class="t t-xs t-m" text-anchor="middle">servicios</text>
+<line x1="212" y1="190" x2="246" y2="190" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f64-w)"/>
+<text x="250" y="28" class="t t-xs t-b" text-anchor="start" style="fill:var(--warm)">SEIS DONDE REPETISTE LA CONTRASEÑA</text>
+<rect x="246" y="34" width="360" height="150" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5" stroke-dasharray="5 4"/>
+<rect x="256" y="44" width="108" height="56" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="310" y="68" class="t t-s t-b" text-anchor="middle">Correo</text>
+<text x="310" y="86" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">ENTRA</text>
+<rect x="372" y="44" width="108" height="56" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="426" y="68" class="t t-s t-b" text-anchor="middle">Red social</text>
+<text x="426" y="86" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">ENTRA</text>
+<rect x="488" y="44" width="108" height="56" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="542" y="68" class="t t-s t-b" text-anchor="middle">Tienda en línea</text>
+<text x="542" y="86" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">ENTRA</text>
+<rect x="256" y="110" width="108" height="56" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="310" y="134" class="t t-s t-b" text-anchor="middle">Streaming</text>
+<text x="310" y="152" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">ENTRA</text>
+<rect x="372" y="110" width="108" height="56" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="426" y="134" class="t t-s t-b" text-anchor="middle">Nube de fotos</text>
+<text x="426" y="152" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">ENTRA</text>
+<rect x="488" y="110" width="108" height="56" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="542" y="134" class="t t-s t-b" text-anchor="middle">Gimnasio</text>
+<text x="542" y="152" class="t t-xs t-b" text-anchor="middle" style="fill:var(--warm)">ENTRA</text>
+<text x="640" y="28" class="t t-xs t-b" text-anchor="start" style="fill:var(--good)">CUATRO CON CONTRASEÑA DISTINTA</text>
+<rect x="636" y="34" width="244" height="150" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5" stroke-dasharray="5 4"/>
+<rect x="646" y="44" width="108" height="56" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="700" y="62" class="t t-s t-b" text-anchor="middle">Banco</text>
+<text x="700" y="94" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">no entra</text>
+<rect x="762" y="44" width="108" height="56" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="816" y="62" class="t t-s t-b" text-anchor="middle">Portal de</text>
+<text x="816" y="74" class="t t-s t-b" text-anchor="middle">pacientes</text>
+<text x="816" y="94" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">no entra</text>
+<rect x="646" y="110" width="108" height="56" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="700" y="128" class="t t-s t-b" text-anchor="middle">App de</text>
+<text x="700" y="140" class="t t-s t-b" text-anchor="middle">transporte</text>
+<text x="700" y="160" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">no entra</text>
+<rect x="762" y="110" width="108" height="56" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="816" y="128" class="t t-s t-b" text-anchor="middle">Aerolínea</text>
+<text x="816" y="160" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">no entra</text>
+<path d="M 310 188 C 310 232, 700 232, 760 190" fill="none" style="stroke:var(--warm);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f64-w)"/>
+<text x="530" y="252" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">«Olvidé mi contraseña»: el enlace llega al correo, ya abierto</text>
+<text x="530" y="268" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">y el atacante reinicia también las otras cuatro</text>
+<rect x="20" y="288" width="276" height="104" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="158" y="312" class="t t-s t-b" text-anchor="middle">Sin segundo factor en el correo</text>
+<text x="158" y="344" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">6 con la clave filtrada</text>
+<text x="158" y="366" class="t t-xs t-m" text-anchor="middle">+ 4 por «olvidé mi contraseña» = 10 de</text>
+<text x="158" y="378" class="t t-xs t-m" text-anchor="middle">10</text>
+<rect x="312" y="288" width="276" height="104" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="450" y="312" class="t t-s t-b" text-anchor="middle">Con segundo factor en el correo</text>
+<text x="450" y="344" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">5 con la clave filtrada</text>
+<text x="450" y="366" class="t t-xs t-m" text-anchor="middle">el correo no cae y la cadena se corta</text>
+<rect x="604" y="288" width="276" height="104" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="742" y="312" class="t t-s t-b" text-anchor="middle">Una contraseña distinta por cuenta</text>
+<text x="742" y="344" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">0 cuentas abiertas</text>
+<text x="742" y="366" class="t t-xs t-m" text-anchor="middle">el foro se pierde, solo el foro</text>
+<text x="450" y="424" class="t t-xs t-m" text-anchor="middle">Las cifras son las del laboratorio: un lector simulado que repite la clave en 6 de 10 servicios.</text>
+<text x="450" y="444" class="t t-s t-b" text-anchor="middle">El correo es la cuenta que más hay que proteger: con él se reinician todas las demás.</text>
+</svg></div><figcaption><b>El efecto dominó del relleno de credenciales.</b> Un foro de recetas se filtra y su base trae tu correo y tu contraseña. El atacante prueba ese par en diez servicios: en seis repetiste la contraseña y entra; en cuatro la tenías distinta y no entra. Si el correo está entre los seis y no tiene segundo factor, el atacante usa «olvidé mi contraseña» y reinicia también las otras cuatro cuentas. Un segundo factor en el correo corta la cadena en el primer eslabón.</figcaption></figure><div class="prose"><p>El siguiente laboratorio lo simula con diez servicios y un lector que repite la misma contraseña en seis de ellos. Mira lo que pasa con y sin contraseñas únicas, y con y sin segundo factor en el correo.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Relleno de credenciales: una contraseña filtrada de un foro de recetas probada contra diez servicios simulados; mira cuántas cuentas abre con y sin contraseñas únicas</h3></div><p class="hint">Cada servicio tiene dos casillas: «repite la contraseña del foro» y «segundo factor». Por defecto el lector repite la clave en seis de los diez y no usa segundo factor en ninguno. Pulsa «Paso» para que el atacante pruebe un servicio a la vez, o «Probar todos». Con la configuración por defecto abre 6 de 10 con la clave filtrada. Activa el segundo factor en el correo: baja a 5. Pulsa «Todas únicas (con gestor)»: quedan 0. Fíjate también en la línea del efecto dominó: si el correo cae, el atacante reinicia las contraseñas de los servicios que no tienen segundo factor.</p><style>
+[id="06-lab-2"] .pd6l2-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="06-lab-2"] .pd6l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="06-lab-2"] .pd6l2-sv{overflow-x:auto;max-width:100%}
+[id="06-lab-2"] svg.pd6l2-svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="06-lab-2"] .pd6l2-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start;margin-top:12px}
+[id="06-lab-2"] table.pd6l2-t{width:100%;border-collapse:collapse;font:500 .82rem var(--f-display)}
+[id="06-lab-2"] .pd6l2-t th,[id="06-lab-2"] .pd6l2-t td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left}
+[id="06-lab-2"] .pd6l2-t td.c{text-align:center}
+[id="06-lab-2"] .pd6l2-t input{width:18px;height:18px;accent-color:var(--accent)}
+[id="06-lab-2"] .pd6l2-n{font:700 1.5rem var(--f-mono);color:var(--warm)}
+</style>
+<div class="btns" role="group" aria-label="Escenarios y pasos">
+  <button type="button" class="primary" id="pd6l2-paso">Paso</button>
+  <button type="button" id="pd6l2-todo">Probar todos</button>
+  <button type="button" id="pd6l2-rs">Reiniciar</button>
+  <button type="button" id="pd6l2-hoy">Como hoy: repite en 6</button>
+  <button type="button" id="pd6l2-2fa">Segundo factor en el correo</button>
+  <button type="button" id="pd6l2-uni">Todas únicas (con gestor)</button>
+</div>
+<div class="pd6l2-caja" style="margin-top:12px"><span class="pd6l2-rot">El atacante prueba la clave filtrada del foro de recetas, un servicio tras otro</span><div class="pd6l2-sv"><svg id="pd6l2-svg" class="pd6l2-svg" viewBox="0 0 760 330" style="min-width:600px" role="img" aria-label="El atacante con la clave filtrada del foro y diez servicios con su resultado"></svg></div></div>
+<div class="pd6l2-pan">
+  <div class="pd6l2-caja"><span class="pd6l2-rot">Tus diez servicios</span>
+    <table class="pd6l2-t"><thead><tr><th>Servicio</th><th class="c">Repite la clave del foro</th><th class="c">Segundo factor</th></tr></thead><tbody id="pd6l2-tb"></tbody></table></div>
+  <div class="pd6l2-caja"><span class="pd6l2-rot">Cuentas abiertas con la clave filtrada</span><div class="pd6l2-n" id="pd6l2-n">0 de 10</div><div id="pd6l2-dom" style="font:500 .85rem var(--f-display);color:var(--muted);margin-top:6px"></div></div>
+</div>
+<div class="readout texto" id="pd6l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Simulación sin azar y sin red: el atacante prueba los servicios siempre en el mismo orden. La contraseña del foro es la misma que el lector usa en los servicios marcados; si una cuenta tiene segundo factor, la clave correcta no basta para entrar. El «efecto dominó» supone que el atacante, con el correo abierto, usa «olvidé mi contraseña» en los servicios que no tienen segundo factor.</p></div><div class="prose"><p>Las dos cifras que quedan del laboratorio resumen el capítulo: <b>con contraseñas repetidas se abren 6 cuentas de 10; con una distinta por cuenta, ninguna</b> (fuera del foro mismo, que ya estaba perdido). Esa diferencia, y no el largo ni los símbolos, es lo que separa una filtración ajena de un problema tuyo.</p></div><div class="ml"><b>En la práctica</b><p>Las dos recepcionistas de la clínica entraban al sistema de agenda con una sola cuenta compartida, <code>recepcion</code>, y la contraseña pegada en un papel en el monitor. Parece cómodo, pero tiene tres problemas: cualquiera que pase por la sala de espera la ve; si una recepcionista se va, la clínica cambia la clave de todos; y, sobre todo, el registro de accesos (quién abrió cada historia clínica y cuándo, uno de los metadatos del <a href="01-que-son-los-datos-personales.html">capítulo 1</a>) deja de servir, porque todas las entradas dicen «recepcion». La solución es una cuenta por persona, cada una con su contraseña única guardada en un gestor, no en un papel.</p></div></section>
+<section><h2>Gestores de contraseñas: cómo funcionan y qué pasa si pierdes la clave maestra</h2><div class="prose"><p>Si debes tener una contraseña única y larga por cada cuenta (hoy casi todas las personas tienen decenas), la memoria no alcanza. Para eso existe el <b>gestor de contraseñas</b> (<i>password manager</i>): una caja fuerte digital que genera, guarda y rellena contraseñas por ti. Tú recuerdas <b>una sola</b>, la <b>clave maestra</b> (<i>master password</i>).</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una caja fuerte de hotel con una sola combinación: la tuya. Adentro hay un llavero con una llave distinta para cada puerta. No memorizas las cien llaves; memorizas la combinación de la caja. Y si alguien se roba la caja entera del hotel, no puede abrirla sin tu combinación.</p></div><div class="prose"><p>Por dentro: tus contraseñas se guardan en una <b>bóveda</b> (<i>vault</i>) que se cifra en tu propio dispositivo (idea del <a href="03-que-es-cifrar.html">capítulo 3</a>) con una llave derivada de tu clave maestra mediante un hash lento (el mismo ingrediente de la sección anterior, aquí en tu favor). Lo que se sincroniza entre tus dispositivos es la bóveda ya cifrada: el servicio guarda un bulto ilegible. El gestor rellena solo cuando el sitio coincide con la dirección guardada. Eso tiene una ventaja que se repite en el capítulo de engaños: si el gestor <b>no ofrece rellenar</b>, puede que estés en un sitio falso.</p></div><figure class="fig fig-esquema" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="Cómo funciona un gestor de contraseñas. La clave maestra, una frase de cinco o seis palabras, pasa por un hash lento y produce la llave de la bóveda. La bóveda se cifra en tu dispositivo y guarda una contraseña única por sitio. A la nube y a tus otros dispositivos viaja solo la bóveda cifrada, que el servicio no puede leer. Al entrar a un sitio, el gestor compara la dirección con la guardada: si coincide, rellena; si no, no ofrece nada y puede ser un sitio falso. Si pierdes la clave maestra y no guardaste la clave de recuperación, nadie puede abrir la bóveda." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f65-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f65-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f65-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f65-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">EN TU DISPOSITIVO</text>
+<rect x="20" y="34" width="170" height="96" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="105" y="53" class="t t-s t-b" text-anchor="middle">Tu clave maestra</text>
+<text x="105" y="69" class="t t-xs t-m" text-anchor="middle">5 o 6 palabras sorteadas;</text>
+<text x="105" y="82" class="t t-xs t-m" text-anchor="middle">la única que memorizas</text>
+<line x1="192" y1="82" x2="232" y2="82" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f65-m)"/>
+<rect x="234" y="34" width="150" height="96" rx="6" class="caja"/>
+<text x="309" y="53" class="t t-s t-b" text-anchor="middle">Hash lento</text>
+<text x="309" y="69" class="t t-xs t-m" text-anchor="middle">la convierte en una</text>
+<text x="309" y="82" class="t t-xs t-m" text-anchor="middle">llave de la bóveda</text>
+<line x1="386" y1="82" x2="426" y2="82" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f65-m)"/>
+<rect x="428" y="34" width="280" height="200" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<path d="M444.4 49.2 v-2.8 a4 4 0 0 1 8 0 v2.8" fill="none" style="stroke:var(--good);stroke-width:1.6"/>
+<rect x="442" y="49.2" width="12.8" height="8.8" rx="1.6" style="fill:var(--good)"/>
+<circle cx="448.4" cy="53.6" r="1.28" style="fill:var(--card)"/>
+<text x="572" y="56" class="t t-s t-b" text-anchor="middle">Bóveda cifrada</text>
+<rect x="442" y="72" width="252" height="32" rx="6" class="caja"/>
+<text x="452" y="92" class="t t-s t-b" text-anchor="start">correo</text>
+<text x="684" y="92" class="t t-xs t-m" text-anchor="end">una contraseña única</text>
+<rect x="442" y="110" width="252" height="32" rx="6" class="caja"/>
+<text x="452" y="130" class="t t-s t-b" text-anchor="start">banco</text>
+<text x="684" y="130" class="t t-xs t-m" text-anchor="end">otra distinta</text>
+<rect x="442" y="148" width="252" height="32" rx="6" class="caja"/>
+<text x="452" y="168" class="t t-s t-b" text-anchor="start">portal de pacientes</text>
+<text x="684" y="168" class="t t-xs t-m" text-anchor="end">otra distinta</text>
+<rect x="442" y="186" width="252" height="32" rx="6" class="caja"/>
+<text x="452" y="206" class="t t-s t-b" text-anchor="start">…</text>
+<text x="684" y="206" class="t t-xs t-m" text-anchor="end">una por sitio</text>
+<text x="740" y="22" class="t t-xs t-b t-m" text-anchor="start">FUERA DE TU DISPOSITIVO</text>
+<line x1="710" y1="130" x2="736" y2="130" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f65-g)"/>
+<rect x="738" y="60" width="142" height="140" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<path d="M797.4 75.2 v-2.8 a4 4 0 0 1 8 0 v2.8" fill="none" style="stroke:var(--good);stroke-width:1.6"/>
+<rect x="795" y="75.2" width="12.8" height="8.8" rx="1.6" style="fill:var(--good)"/>
+<circle cx="801.4" cy="79.6" r="1.28" style="fill:var(--card)"/>
+<text x="809" y="112" class="t t-s t-b" text-anchor="middle">Copia en la nube</text>
+<text x="809" y="128" class="t t-xs t-m" text-anchor="middle">solo la bóveda ya</text>
+<text x="809" y="140" class="t t-xs t-m" text-anchor="middle">cifrada: el</text>
+<text x="809" y="152" class="t t-xs t-m" text-anchor="middle">servicio no la</text>
+<text x="809" y="164" class="t t-xs t-m" text-anchor="middle">puede leer</text>
+<text x="20" y="268" class="t t-xs t-b t-m" text-anchor="start">AL ENTRAR A UN SITIO</text>
+<rect x="20" y="280" width="200" height="63" rx="6" class="caja"/>
+<text x="120" y="299" class="t t-s t-b" text-anchor="middle">Abres una página de inicio</text>
+<text x="120" y="313" class="t t-s t-b" text-anchor="middle">de sesión</text>
+<text x="120" y="329" class="t t-xs t-m" text-anchor="middle">el gestor lee su dirección</text>
+<line x1="222" y1="312" x2="262" y2="312" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f65-m)"/>
+<rect x="264" y="284" width="150" height="56" rx="6" class="caja"/>
+<text x="339" y="308" class="t t-s t-b" text-anchor="middle">¿La dirección</text>
+<text x="339" y="324" class="t t-s t-b" text-anchor="middle">está guardada?</text>
+<line x1="416" y1="300" x2="470" y2="300" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f65-g)"/>
+<text x="442" y="292" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="472" y="280" width="190" height="63" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="567" y="299" class="t t-s t-b" text-anchor="middle">Rellena usuario y</text>
+<text x="567" y="313" class="t t-s t-b" text-anchor="middle">contraseña</text>
+<text x="567" y="329" class="t t-xs t-m" text-anchor="middle">es el sitio verdadero</text>
+<line x1="339" y1="342" x2="339" y2="372" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#f65-w)"/>
+<text x="350" y="362" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="214" y="374" width="250" height="62" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="339" y="393" class="t t-s t-b" text-anchor="middle">No ofrece rellenar</text>
+<text x="339" y="409" class="t t-xs t-m" text-anchor="middle">tal vez el sitio es falso: no escribas</text>
+<text x="339" y="422" class="t t-xs t-m" text-anchor="middle">nada a mano</text>
+<rect x="690" y="270" width="190" height="120" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5" stroke-dasharray="5 4"/>
+<text x="785" y="292" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">Si pierdes la clave maestra</text>
+<text x="785" y="310" class="t t-xs" text-anchor="middle">sin clave de recuperación,</text>
+<text x="785" y="322" class="t t-xs" text-anchor="middle">nadie abre la bóveda: ni tú</text>
+<text x="785" y="334" class="t t-xs" text-anchor="middle">ni el servicio</text>
+<text x="785" y="358" class="t t-xs t-b" text-anchor="middle">Guárdala impresa, fuera</text>
+<text x="785" y="370" class="t t-xs t-b" text-anchor="middle">del teléfono.</text>
+</svg></div><figcaption><b>Cómo funciona un gestor de contraseñas.</b> Tu clave maestra pasa por un hash lento y produce la llave de la bóveda. La bóveda, cifrada en tu dispositivo, contiene una contraseña única por sitio. Lo que viaja a la nube y a tus otros dispositivos es la bóveda cifrada, nunca tu clave maestra ni las contraseñas legibles. Al entrar a un sitio, el gestor compara la dirección con la guardada y solo entonces rellena. Si pierdes la clave maestra y no hay recuperación, nadie, ni el servicio, puede abrir la bóveda.</figcaption></figure><div class="prose"><p>Hay tres clases de gestor, y vale la pena conocerlas como ejemplos del mercado:</p><ul><li><b>Los del navegador y del sistema</b>: el administrador de contraseñas de Google (en Chrome y Android), las Contraseñas de Apple (en iPhone, iPad y Mac), el de Microsoft Edge y el de Firefox. Ya vienen instalados, rellenan solos y avisan de las repetidas y filtradas. Su límite es que atan tus contraseñas a un ecosistema.</li><li><b>Los independientes</b>: Bitwarden (de código abierto), 1Password, Proton Pass y otros. Funcionan en cualquier sistema y tienen funciones para compartir con una familia o un equipo.</li><li><b>Los locales</b>: KeePassXC guarda la bóveda en un archivo en tu computador, sin servidor. Máximo control, y la sincronización y la copia de seguridad quedan en tus manos.</li></ul><p><b>¿Qué pasa si pierdes la clave maestra?</b> Depende. En los gestores donde el servicio <b>no puede leer</b> tu bóveda (la mayoría de los independientes), no hay botón de «olvidé mi contraseña» que sirva: es la contrapartida de que nadie más pueda abrirla. Por eso, al crearla, se guarda un <b>kit de emergencia</b> o una <b>clave de recuperación</b>, impreso o escrito a mano, en un lugar seguro y fuera del teléfono (en un cajón con llave, no en la misma carpeta de documentos). En los del navegador y del sistema, la recuperación pasa por tu cuenta de Google o de Apple, y por eso esa cuenta merece el mejor segundo factor que tengas.</p><p>¿Y si los atacan a ellos? Es el riesgo de poner todos los huevos en una sola canasta. La bóveda cifrada, con una clave maestra larga y un hash lento, es el escenario más resistente que existe para guardar secretos; un gestor sin clave larga o sin segundo factor sí es un riesgo. Por eso la clave maestra es la única que debe ser una frase de cinco o seis palabras sorteadas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Comprueba si tu correo apareció en filtraciones conocidas, con Have I Been Pwned</h3></div><p>Have I Been Pwned (haveibeenpwned.com) es un servicio gratuito que reúne bases filtradas y te dice si tu correo está en alguna. Escribe <b>solo tu correo</b>, nunca tu contraseña en este paso. Es seguro: el servicio no te pide registro para consultar un correo.</p><ol class="steps"><li><span>Abre haveibeenpwned.com, escribe tu dirección de correo en el campo de arriba y pulsa «Check».</span></li><li><span>Si aparece «Good news», prueba con otros correos que hayas usado (el de la universidad, uno viejo).</span></li><li><span>Si aparecen filtraciones, anota de cada una el nombre del sitio, el año y los <b>datos expuestos</b> (contraseñas, teléfonos, direcciones).</span></li><li><span>Entra a esos sitios, si todavía tienes cuenta, y cambia la contraseña por una única, de un gestor.</span></li></ol><p><b>Qué observar:</b> en cuántas filtraciones apareces, de qué años son y si entre los datos expuestos están contraseñas. Una filtración de hace diez años cuenta: la gente repite claves por años. Si tu correo no aparece, no significa que no te hayan filtrado: significa que ese servicio no lo ha visto.</p></div><div class="practica"><div class="practica-title"><span class="tag">Práctica</span><h3>Busca en el gestor de contraseñas de tu navegador o teléfono la revisión de seguridad</h3></div><p>Casi todos los gestores incluidos en el sistema tienen una pantalla que compara tus contraseñas con listas de filtraciones y cuenta cuántas repites. Es de solo lectura, sobre tus propias contraseñas. Los nombres de los menús cambian entre versiones; esta es la ruta general en cada sistema.</p><ol class="steps"><li><span>En Android, abre Ajustes y busca «Administrador de contraseñas» (suele estar en Google). En Chrome del computador, abre <code>passwords.google.com</code> e inicia sesión. Busca «Comprobación de contraseñas» o «Password Checkup».</span></li><li><span>En iPhone y iPad, abre la app <b>Contraseñas</b> (en versiones anteriores, Ajustes › Contraseñas) y entra en «Seguridad».</span></li><li><span>En Edge, abre Configuración › Perfiles › Contraseñas y busca el monitor de contraseñas; en Firefox, el panel de «Contraseñas» muestra las cuentas con filtraciones.</span></li><li><span>Anota cuántas contraseñas aparecen como <b>repetidas</b>, <b>débiles</b> y <b>filtradas</b>.</span></li></ol><p><b>Qué observar:</b> cuántas de tus contraseñas repites y cuántas aparecen en filtraciones conocidas. El orden para arreglarlas: primero el correo, después el banco y las cuentas de dinero, y luego el resto. Cambia cada una por una que genere el gestor.</p></div></section>
+<section><h2>Las reglas que ya no se recomiendan: cambios cada 90 días y la letra mayúscula obligatoria (NIST SP 800-63B)</h2><div class="prose"><p>Durante años, las normas dijeron lo contrario de lo que sabemos hoy: cambia la clave cada 90 días, usa mayúscula, número y símbolo. Es lo que verás todavía en muchos sitios y en muchas empresas. La guía del <b>NIST</b> (<i>National Institute of Standards and Technology</i>, instituto de estándares de Estados Unidos) sobre identidad digital, la <b>SP</b> (<i>Special Publication</i>, publicación especial) 800-63B, <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">revisión 4, de julio de 2025</a>, cambió el consejo con lo que la experiencia enseñó. Dice, entre otras cosas:</p><ul><li><b>Una longitud mínima</b>, no de símbolos: 15 caracteres para una contraseña que sea el único factor, y 8 si va con otro factor. Y permitir al menos 64, para que quepan las frases.</li><li><b>Nada de reglas de composición</b>: no exigir mezclar mayúsculas, números y símbolos. Las personas responden de forma predecible (<code>Password1!</code>), y el resultado no es más difícil de adivinar.</li><li><b>Nada de cambios periódicos</b>: solo cambiarla si hay evidencia de que se filtró. Cambiarla cada 90 días lleva a <code>Verano2025!</code>, <code>Otoño2025!</code>, <code>Invierno2025!</code>.</li><li><b>Comparar cada contraseña nueva con una lista</b> de las más usadas y de las que ya se filtraron, y rechazarla si aparece.</li><li><b>Aceptar pegar</b> contraseñas, para que los gestores funcionen, y prohibir las «pistas» de recuperación («¿cómo se llamaba tu mascota?»).</li></ul><p>El NIST es una guía del gobierno de Estados Unidos: no obliga a nadie fuera de las agencias federales, pero es la referencia que muchos países y empresas copian. Si en tu empresa todavía exigen cambiar la contraseña cada 90 días, puedes citarla para pedir que lo revisen. Quien la lleva a un sistema ya no pide «una mayúscula»; pide largo, lista de claves filtradas, hash lento y segundo factor.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Una contraseña única y larga por cada cuenta, guardada en un gestor, vale más que cualquier regla de símbolos.</b> Que una sola filtración no te cueste más que esa cuenta.</p><ul><li>La contraseña se pierde por filtración, adivinanza o relleno de credenciales. Contra la primera defiende el sitio; contra las otras dos, tú.</li><li>El largo pesa más que los símbolos, siempre que lo que escribas parezca azar. Cuatro palabras sorteadas para una cuenta; cinco o seis para la clave maestra.</li><li>Un buen sistema guarda sal y un hash lento. Si el sitio lo hace mal, lo único que te queda es que tu clave sea única.</li><li>Repetir es el error que abre todas las cuentas, y el correo es la que más importa.</li></ul></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué <code>P@ssw0rd!</code> cae en segundos aunque tenga mayúscula, número y símbolo?</summary><p>Porque no es azar: es una palabra común (<i>password</i>) con las sustituciones que todos conocen y un signo al final. Esa lista de variantes está en los diccionarios de los atacantes, que la prueban primero.</p></details><details><summary>Cuatro palabras sorteadas y ocho caracteres al azar dan unos 52 bits. ¿Por qué se recomiendan las palabras?</summary><p>Porque dan la misma fuerza pero se pueden recordar y escribir. La fuerza viene del largo y del sorteo, no de los símbolos.</p></details><details><summary>¿Qué cambia, para el atacante, que la contraseña esté guardada con sal y un hash lento?</summary><p>Con la sal debe atacar cada cuenta por separado y no puede usar tablas calculadas de antemano; con el hash lento, cada intento cuesta mucho más. Pasa de unos 10.000 millones de intentos por segundo a unos 10.000.</p></details><details><summary>En el laboratorio de relleno de credenciales, ¿cuántas cuentas abre una clave filtrada de un foro si la repetiste en 6 de 10 servicios, y cuántas si el correo tiene segundo factor?</summary><p>Abre 6 sin segundo factor; si el correo tiene segundo factor, abre 5. Con contraseñas únicas, ninguna.</p></details><details><summary>¿Por qué el NIST ya no recomienda cambiar la contraseña cada 90 días?</summary><p>Porque lleva a variaciones predecibles de la anterior (<code>Verano2025!</code>, <code>Otoño2025!</code>) y no mejora la seguridad. Solo se cambia si hay evidencia de que se filtró.</p></details><details><summary>Pierdes la clave maestra de un gestor donde el servicio no puede leer tu bóveda. ¿Qué pasa y cómo se prepara uno?</summary><p>Nadie puede abrirla, ni el servicio. Se prepara guardando al crearla un kit de emergencia o una clave de recuperación impresa o escrita, fuera del teléfono y en un lugar seguro.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la <b>entropía</b> de una contraseña y por qué se mide en bits?<small>Pista: busca «entropía de una contraseña bits».</small></li><li>¿Qué es una <b>pimienta</b> (<i>pepper</i>) en el almacenamiento de contraseñas y en qué se diferencia de la sal?<small>Pista: busca «OWASP password storage pepper».</small></li><li>¿Por qué Argon2id exige <b>memoria</b> y no solo tiempo, y qué ventaja le da eso frente a las tarjetas gráficas?<small>Pista: busca «Argon2 memory-hard function».</small></li><li>¿Cómo comprueba Have I Been Pwned si una contraseña está filtrada sin recibirla completa?<small>Pista: busca «Pwned Passwords k-anonymity».</small></li><li>¿Qué es el <b>rociado de contraseñas</b> (<i>password spraying</i>): probar una sola clave común contra miles de cuentas? ¿Por qué esquiva el bloqueo tras varios intentos?<small>Pista: busca «password spraying vs credential stuffing».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management (julio de 2025) <small>la guía vigente sobre contraseñas y su longitud, en inglés</small></a><a class="vid" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned <small>busca tu correo en filtraciones conocidas, en inglés</small></a><a class="vid" href="https://www.eff.org/dice" target="_blank" rel="noopener">Dados y listas de palabras de la EFF <small>cómo sortear una frase de contraseña con dados, en inglés</small></a><a class="vid" href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener">Hoja de la OWASP sobre almacenamiento de contraseñas <small>qué función de hash usar y con qué parámetros, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/seguridad-informatica/08-autenticacion-y-sesiones.html" target="_blank" rel="noopener">Seguridad informática, capítulo 8 <small>cómo se rompen las contraseñas desde el lado del atacante</small></a><a class="vid" href="https://aaramirez.github.io/backend/11-autenticacion.html" target="_blank" rel="noopener">Backend y APIs, capítulo 11 <small>cómo programar el guardado de contraseñas</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="06-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const COMUNES=('123456 123456789 password qwerty 12345678 111111 123123 abc123 iloveyou admin welcome monkey dragon letmein football sunshine master princess login 654321 superman 1234567 12345 1q2w3e qazwsx contrasena contraseña hola holamundo amor teamo tequiero futbol barcelona realmadrid colombia mexico chile argentina peru venezuela carlos maria juan jose luis pedro ana sofia miguel daniel clinica paciente doctor salud medico verano invierno otono otoño primavera enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre lunes martes familia princesa angel dios jesus pelota gatito perro gato mariposa chocolate estrella corazon cielo tigre leon azul rojo negro blanco ninguna secreto clave acceso soporte tienda').split(' ');
+const LEET={'@':'a','4':'a','0':'o','1':'i','3':'e','$':'s','5':'s','7':'t','!':'i','€':'e'};
+const VEL={linea:100/3600,rapido:1e10,lento:1e4};
+function esLetra(c){return /[a-záéíóúüñ]/i.test(c);}
+function pot(base,n){return Math.pow(base,n);}
+function porLista(p){
+  const l=p.toLowerCase();
+  let i=COMUNES.indexOf(l);
+  if(i>=0)return {g:i+1,det:'«'+p+'» está en la lista, puesto '+(i+1)+': se prueba casi de inmediato'};
+  let b=l.replace(/[0-9!@#$%^&*._\-+=?]{1,6}$/,'');
+  let b2=b.split('').map(c=>LEET[c]||c).join('');
+  const cand=[b,b2,b2.replace(/[^a-záéíóúüñ]/g,'')];
+  for(const c of cand){
+    i=COMUNES.indexOf(c);
+    if(i>=0&&c.length>=3)return {g:(i+1)*1000,det:'es la palabra «'+c+'» (puesto '+(i+1)+' de la lista) con variantes habituales: mayúscula, sustituciones, dígitos o signo al final (unas 1.000 variantes por palabra)'};
+  }
+  if(/^(.)\1+$/.test(l)||'abcdefghijklmnopqrstuvwxyz'.indexOf(l)>=0||'0123456789'.indexOf(l)>=0)return {g:1000,det:'es una repetición o una secuencia: se prueba entre las primeras'};
+  return null;
+}
+function porFrase(p,ori){
+  const t=p.split(/[\s\-_.,]+/).filter(Boolean);
+  if(t.length<3||!t.every(w=>w.length>=2&&[...w].every(esLetra)))return null;
+  const pool=ori==='azar'?7776:2000;
+  return {g:pot(pool,t.length),det:t.length+' palabras de una lista de '+f(pool)+': '+f(pool)+' elevado a '+t.length+' ('+bits(pot(pool,t.length))+')'};
+}
+function porBruta(p){
+  let a=0;
+  if(/[a-z]/.test(p))a+=26;if(/[A-Z]/.test(p))a+=26;if(/[0-9]/.test(p))a+=10;
+  if(/[áéíóúüñÁÉÍÓÚÜÑ]/.test(p))a+=12;
+  if(/[^A-Za-z0-9áéíóúüñÁÉÍÓÚÜÑ]/.test(p))a+=33;
+  const n=[...p].length;
+  return {g:pot(a,n),det:'cada posición tiene '+a+' posibilidades, '+n+' posiciones ('+bits(pot(a,n))+')',a:a,n:n};
+}
+function f(n){
+  if(n<1000)return String(Math.round(n));
+  if(n<1e15&&Number.isInteger(n))return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const e=Math.floor(Math.log10(n));const m=(n/Math.pow(10,e)).toFixed(1).replace('.',',');
+  return m+' × 10'+sup(e);
+}
+function sup(e){return String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');}
+function bits(g){return (Math.log2(g)).toFixed(1).replace('.',',')+' bits';}
+function miles(x){return Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function dos(x){return miles(Number(x.toPrecision(2)));}
+function tiempo(s){
+  if(s<1)return 'al instante';
+  if(s<60)return Math.round(s)+' segundos';
+  if(s<3600)return Math.round(s/60)+' minutos';
+  if(s<86400)return Math.round(s/3600)+' horas';
+  const d=s/86400;
+  if(d<365.25)return (d<10?d.toFixed(1).replace('.',','):Math.round(d))+' días';
+  const a=d/365.25;
+  if(a<1000)return Math.round(a)+' años';
+  if(a<1e6)return dos(a)+' años';
+  if(a<1e9)return miles(a/1e6)+' millones de años';
+  return 'más que la edad del universo';
+}
+const ES=[['123456','123456'],['P@ssw0rd!','P@ssw0rd!'],['Verano2025!','Verano2025!'],['caballo-tostada-nube-lápiz','caballo-tostada-nube-lápiz'],['ciruela-farol-marea-bisonte','ciruela-farol-marea-bisonte'],['k7#Qp2v!xZ9m','k7#Qp2v!xZ9m']];
+ES.forEach(e=>{const b=document.createElement('button');b.type='button';b.textContent=e[0];b.addEventListener('click',()=>{$('#pd6l1-txt').value=e[1];calc();});$('#pd6l1-ej').appendChild(b);});
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;return e;}
+const MAXL=18,X0=190,W=540;
+function dibuja(r){
+  const svg=$('#pd6l1-svg');svg.textContent='';
+  const marcas=[[0,'1 s'],[Math.log10(60),'1 min'],[Math.log10(86400),'1 día'],[Math.log10(365.25*86400),'1 año'],[Math.log10(365.25*86400*1000),'1.000 años'],[Math.log10(365.25*86400*1e6),'1 millón'],[Math.log10(13.8e9*365.25*86400),'universo']];
+  marcas.forEach(m=>{const x=X0+m[0]/MAXL*W;svg.appendChild(el('line',{x1:x,y1:10,x2:x,y2:170,stroke:'var(--line)','stroke-width':1.2,'stroke-dasharray':'3 5'}));
+    const t=el('text',{x:x,y:190,'text-anchor':'middle',fill:'var(--muted)','font-size':11},m[1]);svg.appendChild(t);});
+  r.forEach((fila,i)=>{
+    const y=20+i*50;
+    svg.appendChild(el('text',{x:X0-10,y:y+14,'text-anchor':'end',fill:'var(--ink)','font-size':12,'font-weight':700},fila.n));
+    svg.appendChild(el('text',{x:X0-10,y:y+28,'text-anchor':'end',fill:'var(--muted)','font-size':10.5},fila.v));
+    const lg=fila.s>1?Math.log10(fila.s):0;const w=Math.max(4,Math.min(lg,MAXL)/MAXL*W);
+    const col=fila.s<365.25*86400?'var(--warm)':fila.s<365.25*86400*1000?'var(--accent)':'var(--good)';
+    svg.appendChild(el('rect',{x:X0,y:y,width:w,height:26,rx:4,fill:col}));
+    const et=tiempo(fila.s);const dentro=w>W*0.7;
+    svg.appendChild(el('text',{x:dentro?X0+w-8:X0+w+8,y:y+17,'text-anchor':dentro?'end':'start',fill:dentro?'var(--card)':'var(--ink)','font-size':12,'font-weight':700},et));
+  });
+}
+function calc(){
+  const p=$('#pd6l1-txt').value;const ori=$('#pd6l1-ori').value;
+  const lis=$('#pd6l1-lis');lis.textContent='';
+  const out=$('#pd6l1-out');out.textContent='';const sp=document.createElement('span');
+  if(!p){dibuja([]);sp.textContent='Escribe una contraseña de prueba o pulsa un ejemplo.';out.appendChild(sp);return;}
+  const e1=porLista(p),e2=porFrase(p,ori),e3=porBruta(p);
+  const cand=[['Lista de claves comunes y sus variantes',e1],['Frase de palabras',e2],['Fuerza bruta, carácter a carácter',e3]];
+  let min=null;cand.forEach(c=>{if(c[1]&&(!min||c[1].g<min[1].g))min=c;});
+  cand.forEach(c=>{const li=document.createElement('li');
+    li.textContent=c[0]+': '+(c[1]?(f(c[1].g)+' intentos. '+c[1].det):'no se aplica');
+    if(c===min){li.className='min';li.textContent='★ '+li.textContent;}
+    lis.appendChild(li);});
+  const g=min[1].g;
+  const r=[{n:'En línea',v:'100 intentos por hora',s:g/2/VEL.linea*1},{n:'Sin conexión, hash rápido',v:'10.000 millones por segundo',s:g/2/VEL.rapido},{n:'Sin conexión, hash lento',v:'10.000 por segundo',s:g/2/VEL.lento}];
+  r[0].s=g/2/(100/3600);
+  dibuja(r);
+  const m=min[0];
+  let txt='Se queda con «'+m+'»: '+f(g)+' intentos ('+bits(g)+'). Contra un hash rápido: '+tiempo(r[1].s)+'. Contra un hash lento: '+tiempo(r[2].s)+'. En línea, con bloqueo: '+tiempo(r[0].s)+'. ';
+  if(min===cand[0])txt+='La contraseña cae porque es una palabra común con trucos conocidos, no por su largo: los símbolos que agregó no la salvan.';
+  else if(min===cand[1])txt+=(ori==='azar'?'Esto vale solo si las palabras salieron de un sorteo; si las elegiste tú, cámbialo arriba y mira cuánto baja. ':'Elegidas por una persona, las palabras se parecen entre sí y la frase pierde mucha fuerza. ')+'Contra un hash rápido, hasta cuatro palabras duran apenas días: por eso quien guarda la clave importa.';
+  else txt+='La fuerza viene del largo y de que parezca azar. Prueba una frase de cuatro palabras.';
+  sp.textContent=txt;out.appendChild(sp);
+}
+$('#pd6l1-txt').addEventListener('input',calc);
+$('#pd6l1-ori').addEventListener('change',calc);
+calc();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="06-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const S=['Correo personal','Red social','Tienda en línea','Streaming','Nube de fotos','Gimnasio','Banco','Portal de pacientes','App de transporte','Aerolínea'];
+let rep,fa,k;
+function hoy(){rep=S.map((_,i)=>i<6);fa=S.map(()=>false);k=0;}
+function estado(i){
+  if(i>=k)return 'pend';
+  if(!rep[i])return 'no';
+  return fa[i]?'bloq':'abre';
+}
+function resultado(){
+  const e=S.map((_,i)=>estado(i));
+  const abiertas=e.filter(x=>x==='abre').length;
+  let dom=0;
+  if(k>=S.length&&e[0]==='abre'){S.forEach((_,i)=>{if(e[i]==='no'&&!fa[i]){e[i]='dom';dom++;}});}
+  return {e:e,abiertas:abiertas,dom:dom};
+}
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function tabla(){
+  const tb=$('#pd6l2-tb');tb.textContent='';
+  S.forEach((n,i)=>{
+    const tr=document.createElement('tr');
+    const td=document.createElement('td');td.textContent=n;tr.appendChild(td);
+    [['rep',rep],['fa',fa]].forEach(par=>{
+      const c=document.createElement('td');c.className='c';
+      const cb=document.createElement('input');cb.type='checkbox';cb.checked=par[1][i];
+      cb.setAttribute('aria-label',(par[0]==='rep'?'Repite la clave del foro: ':'Segundo factor: ')+n);
+      cb.addEventListener('change',()=>{par[1][i]=cb.checked;k=0;pinta();});
+      c.appendChild(cb);tr.appendChild(c);});
+    tb.appendChild(tr);});
+}
+function pinta(){
+  const r=resultado();
+  const svg=$('#pd6l2-svg');svg.textContent='';
+  svg.appendChild(el('rect',{x:10,y:110,width:170,height:110,rx:8,fill:'var(--warm-soft)',stroke:'var(--warm)','stroke-width':1.5}));
+  [['El atacante',140,13,700],['tiene tu correo',160,11,500],['y la clave del foro',176,11,500],['de recetas (filtrada)',192,11,500]].forEach(t=>svg.appendChild(el('text',{x:95,y:t[1]-10+10,'text-anchor':'middle',fill:'var(--ink)','font-size':t[2],'font-weight':t[3]},t[0])));
+  svg.appendChild(el('line',{x1:182,y1:165,x2:224,y2:165,stroke:'var(--warm)','stroke-width':2}));svg.appendChild(el('polygon',{points:'226,165 217,160 217,170',fill:'var(--warm)'}));
+  const col={pend:['var(--card)','var(--line)'],no:['var(--good-soft)','var(--good)'],abre:['var(--warm-soft)','var(--warm)'],bloq:['var(--accent-soft)','var(--accent)'],dom:['var(--warm-soft)','var(--warm)']};
+  const msg={pend:'por probar',no:'no entra',abre:'ENTRA',bloq:'clave bien, bloquea el 2.º factor',dom:'entra por «olvidé mi contraseña»'};
+  S.forEach((n,i)=>{
+    const cx=230+(i%2)*270,cy=10+Math.floor(i/2)*62;
+    const st=r.e[i];
+    svg.appendChild(el('rect',{x:cx,y:cy,width:250,height:52,rx:7,fill:col[st][0],stroke:col[st][1],'stroke-width':1.6,'stroke-dasharray':st==='dom'?'5 4':'0'}));
+    svg.appendChild(el('text',{x:cx+10,y:cy+21,fill:'var(--ink)','font-size':12.5,'font-weight':700},(i+1)+'. '+n));
+    svg.appendChild(el('text',{x:cx+10,y:cy+40,fill:st==='abre'||st==='dom'?'var(--warm)':st==='no'?'var(--good)':st==='bloq'?'var(--accent)':'var(--muted)','font-size':11,'font-weight':st==='pend'?500:700},msg[st]));
+  });
+  $('#pd6l2-n').textContent=r.abiertas+' de '+S.length;
+  $('#pd6l2-dom').textContent=k>=S.length&&r.e[0]==='abre'?'Efecto dominó: el correo cayó y se reinician '+r.dom+' más. Total en el peor caso: '+(r.abiertas+r.dom)+' de '+S.length+'.':(k>=S.length?'El correo no cayó: no hay efecto dominó.':'');
+  const out=$('#pd6l2-out');out.textContent='';const sp=document.createElement('span');
+  const nrep=rep.filter(Boolean).length;
+  if(k<S.length)sp.textContent='Paso '+k+' de '+S.length+'. Contraseña repetida en '+nrep+' servicios. Pulsa «Paso» o «Probar todos».';
+  else if(nrep===0)sp.textContent='Con una contraseña distinta por cuenta, la clave del foro no abre ninguna: el foro se perdió, pero solo el foro.';
+  else sp.textContent='La clave filtrada abre '+r.abiertas+' de '+S.length+' cuentas'+(r.dom?' y, por el correo, '+r.dom+' más':'')+'. '+(fa[0]&&rep[0]?'El segundo factor en el correo cortó la cadena: el atacante sabe la clave, pero no entra.':rep[0]&&!fa[0]?'El correo es la llave de las demás cuentas: activa su segundo factor y mira cuánto baja.':'');
+  out.appendChild(sp);
+  $('#pd6l2-paso').disabled=k>=S.length;
+}
+$('#pd6l2-paso').addEventListener('click',()=>{if(k<S.length){k++;pinta();}});
+$('#pd6l2-todo').addEventListener('click',()=>{k=S.length;pinta();});
+$('#pd6l2-rs').addEventListener('click',()=>{k=0;pinta();});
+$('#pd6l2-hoy').addEventListener('click',()=>{hoy();tabla();pinta();});
+$('#pd6l2-2fa').addEventListener('click',()=>{fa[0]=true;k=0;tabla();pinta();});
+$('#pd6l2-uni').addEventListener('click',()=>{rep=S.map(()=>false);k=0;tabla();pinta();});
+hoy();tabla();pinta();
+})();
+</script>
+</body>
+</html>

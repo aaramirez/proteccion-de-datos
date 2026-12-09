@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Segundo factor y llaves de acceso · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="segundo-factor-y-llaves-de-acceso">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 14</span><h1>Segundo factor y llaves de acceso</h1><p class="lede">Una contraseña larga y única protege tu cuenta mientras nadie la sepa. El segundo factor protege el día en que alguien la sabe. Este capítulo explica las tres familias de factores, por qué el código por SMS es el más débil, cómo una aplicación autenticadora calcula el mismo código que el servidor sin hablarle, qué son las llaves de acceso (passkeys) y por qué no hay nada que robar en ellas, cómo la huella desbloquea la llave sin viajar al servidor y qué hacer si pierdes el teléfono. Dos laboratorios: uno calcula de verdad el código TOTP con el algoritmo del RFC 6238, y el otro enfrenta el SMS, la aplicación y la llave de acceso a un sitio falso.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Algo que sabes, algo que tienes, algo que eres</h2><div class="prose"><p>Un <b>factor de autenticación</b> (<i>authentication factor</i>) es una forma de demostrar que eres tú. Hay solo tres familias, y conviene conocerlas porque un segundo factor útil siempre es de <b>otra familia</b> que la contraseña.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un cajero automático. Para sacar dinero necesitas la <b>tarjeta</b> (algo que tienes) y el <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal; algo que sabes). Quien te roba solo la tarjeta no puede retirar nada, y quien te espía el PIN, tampoco, si no tiene la tarjeta. El segundo factor funciona igual: una contraseña filtrada ya no basta, porque falta lo que está en tu mano.</p></div><div class="prose"><ul><li><b>Algo que sabes</b>: una contraseña, un PIN, una frase de contraseña. Se puede adivinar, filtrar o entregar a un sitio falso (el <a href="06-contrasenas.html">capítulo 6</a> trata de esto).</li><li><b>Algo que tienes</b>: tu teléfono, una llave física, una tarjeta. Se puede perder, robar o, en el caso de un número de teléfono, clonar (con un cambio de <b>SIM</b>, <i>Subscriber Identity Module</i>, el chip que guarda tu número).</li><li><b>Algo que eres</b>: tu huella, tu rostro, tu iris. No se pueden cambiar si se filtran, y por eso se usan solo para desbloquear un dispositivo.</li></ul><p>La <b>autenticación de dos factores</b> (<i>two-factor authentication</i>, 2FA; en lo cotidiano, «verificación en dos pasos») usa dos factores; la <b>autenticación multifactor</b> (<i>multi-factor authentication</i>, MFA) usa dos o más. Lo que cuenta es la <b>familia</b>, no el número de pasos: una contraseña y una pregunta secreta («¿cómo se llamaba tu mascota?») son las dos «algo que sabes», y lo que roba una suele robar la otra.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:760px" role="img" aria-label="Los tres tipos de factor. Algo que sabes: una contraseña, un PIN, una frase; se puede adivinar, filtrar o entregar a un sitio falso. Algo que tienes: el teléfono, una llave física, una tarjeta; se puede perder, robar o clonar, como el número en un cambio de SIM. Algo que eres: la huella, el rostro, el iris; no se puede cambiar si se filtra, y por eso se usa solo para desbloquear un dispositivo. Dos factores valen cuando son de familias distintas: una contraseña y un PIN son los dos algo que sabes y no cuentan como dos." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f71-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f71-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f71-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f71-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20" y="14" width="276" height="216" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="158" y="42" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">ALGO QUE SABES</text>
+<text x="158" y="72" class="t t-s t-b" text-anchor="middle">contraseña · PIN · frase de</text>
+<text x="158" y="87" class="t t-s t-b" text-anchor="middle">contraseña</text>
+<line x1="44" y1="118" x2="272" y2="118" class="ln"/>
+<text x="158" y="142" class="t t-xs t-b t-m" text-anchor="middle">Su punto débil</text>
+<text x="158" y="162" class="t t-s" text-anchor="middle">Se puede adivinar, filtrar o entregar</text>
+<text x="158" y="177" class="t t-s" text-anchor="middle">a un sitio falso.</text>
+<rect x="312" y="14" width="276" height="216" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450" y="42" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">ALGO QUE TIENES</text>
+<text x="450" y="72" class="t t-s t-b" text-anchor="middle">teléfono · llave física · tarjeta</text>
+<line x1="336" y1="118" x2="564" y2="118" class="ln"/>
+<text x="450" y="142" class="t t-xs t-b t-m" text-anchor="middle">Su punto débil</text>
+<text x="450" y="162" class="t t-s" text-anchor="middle">Se puede perder, robar o clonar (el</text>
+<text x="450" y="177" class="t t-s" text-anchor="middle">número, en un cambio de SIM).</text>
+<rect x="604" y="14" width="276" height="216" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="742" y="42" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">ALGO QUE ERES</text>
+<text x="742" y="72" class="t t-s t-b" text-anchor="middle">huella · rostro · iris</text>
+<line x1="628" y1="118" x2="856" y2="118" class="ln"/>
+<text x="742" y="142" class="t t-xs t-b t-m" text-anchor="middle">Su punto débil</text>
+<text x="742" y="162" class="t t-s" text-anchor="middle">No se puede cambiar si se filtra: se</text>
+<text x="742" y="177" class="t t-s" text-anchor="middle">usa para desbloquear un dispositivo,</text>
+<text x="742" y="192" class="t t-s" text-anchor="middle">no se envía.</text>
+<rect x="20" y="246" width="860" height="100" rx="6" class="caja"/>
+<text x="34" y="270" class="t t-s t-b" text-anchor="start">Dos factores valen si son de familias distintas</text>
+<text x="34" y="292" class="t t-s" text-anchor="start" style="fill:var(--good)">Contraseña + código del teléfono: saber + tener. Cuenta como segundo factor.</text>
+<text x="34" y="312" class="t t-s" text-anchor="start" style="fill:var(--warm)">Contraseña + PIN, o contraseña + pregunta secreta: saber + saber. No cuenta: lo que roba una, roba la otra.</text>
+<text x="34" y="334" class="t t-xs t-m" text-anchor="start">El segundo factor no es todo o nada: SMS, aplicación y llave de acceso protegen distinto (siguientes secciones).</text>
+</svg></div><figcaption><b>Las tres familias de factores.</b> Algo que sabes (contraseña, PIN, frase), algo que tienes (teléfono, llave física, tarjeta) y algo que eres (huella, rostro, iris), cada una con su punto débil. Debajo, la regla: dos factores valen solo si son de familias distintas. Contraseña más código del teléfono sí cuenta; contraseña más pregunta secreta no.</figcaption></figure><div class="prose"><p>¿Cuánto ayuda? Un estudio de Google de 2019, con datos de sus propias cuentas, midió qué proporción de ataques frena cada método cuando el atacante ya tiene la contraseña. Un código por <b>SMS</b> (<i>Short Message Service</i>, servicio de mensajes cortos, el mensaje de texto) bloqueó el 100 % de los ataques automatizados, el 96 % de los de <i>phishing</i> masivo y el 76 % de los dirigidos a una persona. Las confirmaciones en el teléfono llegaron al 100 %, 99 % y 90 %. Y entre quienes usaban solo llaves de seguridad físicas, ninguna persona cayó en un <i>phishing</i> dirigido durante el estudio. Conclusión práctica: <b>cualquier segundo factor es mucho mejor que ninguno</b>, y los más fuertes son los que no se pueden teclear en un sitio falso.</p><p>En la clínica de ejemplo, la cuenta de la nube donde viven la agenda y la facturación (Nube Ejemplo) y el correo del administrador, Joaquín Ferrer, son las dos puertas que más valen. Si se abren, se abren los datos de 3.200 pacientes. Por eso son las primeras donde se activa un segundo factor, antes que cualquier otra cosa.</p></div></section>
+<section><h2>El código por SMS y por qué es el más débil</h2><div class="prose"><p>El método más extendido es que el sitio te mande un SMS con un código de seis dígitos, que escribes en pantalla. Es fácil de entender y no pide instalar nada, y por eso millones de personas lo usan. Pero es el más débil de los comunes, por una razón de fondo: <b>el SMS no está atado a tu teléfono, sino a tu número</b>, y los números se pueden mover.</p></div><figure class="fig fig-flujo" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 345" style="min-width:760px" role="img" aria-label="Por dónde se puede robar un código por SMS. El código viaja del servidor de la clínica a la red del operador, a la tarjeta SIM y a la pantalla del teléfono. Punto 1: un cambio de SIM, en que el atacante convence al operador de pasar tu número a otra tarjeta. Punto 2: la red de señalización del operador, donde un atacante con acceso puede desviar mensajes. Punto 3: una aplicación maliciosa o una notificación visible en la pantalla bloqueada. Punto 4: el engaño, en que tú mismo escribes el código en un sitio falso." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f72-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f72-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f72-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f72-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20" y="40" width="176" height="70" rx="6" class="caja"/>
+<text x="108" y="70" class="t t-s t-b" text-anchor="middle">Servidor</text>
+<text x="108" y="90" class="t t-xs t-m" text-anchor="middle">genera el código</text>
+<line x1="198" y1="75" x2="238" y2="75" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f72-m)"/>
+<rect x="242" y="40" width="176" height="70" rx="6" class="caja"/>
+<text x="330" y="70" class="t t-s t-b" text-anchor="middle">Red del operador</text>
+<text x="330" y="90" class="t t-xs t-m" text-anchor="middle">entrega el SMS</text>
+<line x1="420" y1="75" x2="460" y2="75" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f72-m)"/>
+<rect x="464" y="40" width="176" height="70" rx="6" class="caja"/>
+<text x="552" y="70" class="t t-s t-b" text-anchor="middle">Tu SIM</text>
+<text x="552" y="90" class="t t-xs t-m" text-anchor="middle">tu número de teléfono</text>
+<line x1="642" y1="75" x2="682" y2="75" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f72-m)"/>
+<rect x="686" y="40" width="176" height="70" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="774" y="70" class="t t-s t-b" text-anchor="middle">Tu teléfono</text>
+<text x="774" y="90" class="t t-xs t-m" text-anchor="middle">muestra el mensaje</text>
+<text x="20" y="28" class="t t-xs t-b t-m" text-anchor="start">EL CÓDIGO VIAJA POR AQUÍ…</text>
+<rect x="20" y="150" width="206" height="150" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="42" cy="174" r="12" style="fill:var(--warm);stroke:none"/>
+<text x="42" y="178" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="64" y="179" class="t t-s t-b" text-anchor="start">Cambio de SIM</text>
+<text x="32" y="204" class="t t-xs" text-anchor="start">El atacante convence al</text>
+<text x="32" y="218" class="t t-xs" text-anchor="start">operador, con datos tuyos</text>
+<text x="32" y="232" class="t t-xs" text-anchor="start">robados, de pasar tu número a</text>
+<text x="32" y="246" class="t t-xs" text-anchor="start">su tarjeta. Desde ahí recibe</text>
+<text x="32" y="260" class="t t-xs" text-anchor="start">tus SMS.</text>
+<rect x="242" y="150" width="206" height="150" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="264" cy="174" r="12" style="fill:var(--warm);stroke:none"/>
+<text x="264" y="178" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="286" y="179" class="t t-s t-b" text-anchor="start">Red de señalización</text>
+<text x="254" y="204" class="t t-xs" text-anchor="start">Un atacante con acceso a ella</text>
+<text x="254" y="218" class="t t-xs" text-anchor="start">(como SS7) puede desviar</text>
+<text x="254" y="232" class="t t-xs" text-anchor="start">mensajes sin tocar tu teléfono.</text>
+<text x="254" y="246" class="t t-xs" text-anchor="start">Es raro y costoso.</text>
+<rect x="464" y="150" width="206" height="150" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="486" cy="174" r="12" style="fill:var(--warm);stroke:none"/>
+<text x="486" y="178" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="508" y="179" class="t t-s t-b" text-anchor="start">Pantalla o aplicación</text>
+<text x="476" y="204" class="t t-xs" text-anchor="start">Una aplicación con permiso de</text>
+<text x="476" y="218" class="t t-xs" text-anchor="start">leer SMS, o la vista previa en</text>
+<text x="476" y="232" class="t t-xs" text-anchor="start">la pantalla bloqueada, muestra</text>
+<text x="476" y="246" class="t t-xs" text-anchor="start">el código a quien tenga el</text>
+<text x="476" y="260" class="t t-xs" text-anchor="start">teléfono.</text>
+<rect x="686" y="150" width="206" height="150" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<circle cx="708" cy="174" r="12" style="fill:var(--warm);stroke:none"/>
+<text x="708" y="178" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="730" y="179" class="t t-s t-b" text-anchor="start">Tú mismo</text>
+<text x="698" y="204" class="t t-xs" text-anchor="start">Un sitio falso te pide el</text>
+<text x="698" y="218" class="t t-xs" text-anchor="start">código y lo reenvía al real. El</text>
+<text x="698" y="232" class="t t-xs" text-anchor="start">SMS llega bien: lo entregas tú.</text>
+<circle cx="614" cy="40" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="614" y="44" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<circle cx="392" cy="40" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="392" y="44" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<circle cx="820" cy="40" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="820" y="44" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<circle cx="852" cy="40" r="11" style="fill:var(--warm);stroke:none"/>
+<text x="852" y="44" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="450" y="328" class="t t-xs t-m" text-anchor="middle">Aun así, un SMS es mucho mejor que nada: la protección real depende de quién te ataque (ver el texto).</text>
+</svg></div><figcaption><b>Por dónde se puede robar un código por SMS.</b> El código viaja del servidor a la red del operador, a la tarjeta SIM y a la pantalla del teléfono. En el punto 1, un cambio de SIM; en el 2, la red de señalización del operador; en el 3, una aplicación con permiso de leer mensajes o la vista previa en la pantalla bloqueada; en el 4, tú mismo, que escribes el código en un sitio falso. Los cuatro puntos son anteriores o posteriores al servidor: el sitio no puede saber que el código se desvió.</figcaption></figure><div class="prose"><ul><li><b>Cambio de SIM</b> (<i>SIM swapping</i>): el atacante llama al operador, o va a una tienda, haciéndose pasar por ti con datos que ya consiguió, y pide pasar tu número a una tarjeta SIM que él controla. Desde ese momento los SMS le llegan a él. Es el ataque de mayor daño y no necesita tocar tu teléfono.</li><li><b>La red de señalización</b>: los operadores intercambian mensajes entre sí con un protocolo antiguo, el <b>SS7</b> (<i>Signaling System No. 7</i>). Un atacante con acceso a esa red puede desviar mensajes. Es raro y costoso, y se ha documentado sobre todo contra objetivos de alto valor.</li><li><b>Tu propio teléfono</b>: una aplicación maliciosa con permiso de leer mensajes, o la vista previa del mensaje en la pantalla bloqueada, bastan para exponer el código.</li><li><b>El engaño</b>: un sitio falso te pide el código, tú lo escribes y él lo reenvía al sitio real. El SMS llegó bien; lo entregaste tú. Este caso, el más común, lo ve en detalle el laboratorio más adelante y el <a href="08-phishing-e-ingenieria-social.html">capítulo 8</a>.</li></ul><p>Que el SMS sea débil no quiere decir que sea inútil. Según el estudio de Google, frena la gran mayoría de los ataques masivos y automáticos, que son los más frecuentes. El <b>NIST</b> (<i>National Institute of Standards and Technology</i>, instituto de estándares de Estados Unidos) lo clasifica como método <b>restringido</b>: se permite, pero con conocimiento de sus riesgos, y recomienda ofrecer otras opciones. La regla práctica: <b>si el servicio solo te deja SMS, actívalo; si te deja algo mejor, usa algo mejor.</b> Y para proteger el número, pide a tu operador que ponga una contraseña o un PIN a los trámites de tu línea (cambio de SIM y portabilidad).</p></div></section>
+<section><h2>La aplicación autenticadora: un código que cambia cada 30 segundos sin conexión</h2><div class="prose"><p>Una <b>aplicación autenticadora</b> (<i>authenticator app</i>) es un programa en tu teléfono que muestra un código de seis dígitos que cambia cada 30 segundos. Ejemplos del mercado: Google Authenticator, Microsoft Authenticator, Aegis (de código abierto, para Android), 2FAS, y los propios gestores de contraseñas (Bitwarden, 1Password y otros), que también las incluyen.</p><p>Lo curioso es que <b>el teléfono y el servidor no se hablan</b>. Funciona así, y el laboratorio lo calcula de verdad:</p><ol class="steps"><li><span><b>Una sola vez</b>, al activar el segundo factor, el servidor te muestra un código <b>QR</b> (<i>Quick Response</i>, respuesta rápida: un cuadrado de puntos que guarda un texto). Ese QR contiene un <b>secreto compartido</b>: un texto al azar que solo conocen tú y el servidor. Tu aplicación lo guarda.</span></li><li><span><b>Cada 30 segundos</b>, los dos toman la hora actual, la dividen en pasos de 30 segundos (eso da un <b>contador</b> que cambia cada medio minuto) y mezclan el secreto con ese contador mediante una función llamada <b>HMAC</b> (<i>Hash-based Message Authentication Code</i>, código de autenticación basado en un hash, parecido a la huella del capítulo 3 pero con una llave secreta). Del resultado se quedan con seis dígitos.</span></li><li><span>Como el secreto y la hora son los mismos, <b>el código es el mismo</b>. Tú lo lees y lo escribes; el servidor compara con el suyo.</span></li></ol><p>A esto se le llama <b>TOTP</b> (<i>Time-based One-Time Password</i>, contraseña de un solo uso basada en el tiempo), y está descrito en el <b>RFC</b> (<i>Request for Comments</i>, solicitud de comentarios, los documentos que definen los estándares de Internet) <a href="https://www.rfc-editor.org/rfc/rfc6238" target="_blank" rel="noopener">6238</a>, que se apoya en el <a href="https://www.rfc-editor.org/rfc/rfc4226" target="_blank" rel="noopener">RFC 4226</a> (<b>HOTP</b>, <i>HMAC-based One-Time Password</i>, la versión por contador). Sirve sin conexión y sin señal: el teléfono solo necesita la hora.</p></div><figure class="fig fig-flujo" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:760px" role="img" aria-label="Cómo se calcula un código TOTP. Una sola vez, al escanear el código QR, el servidor y tu teléfono guardan el mismo secreto. Después, cada uno calcula solo y sin conexión: toma la hora y la divide en pasos de 30 segundos para obtener un contador, mezcla el secreto con el contador mediante HMAC-SHA1 y se queda con 6 dígitos. Como el secreto y la hora son los mismos, el código es el mismo: 287082 en el ejemplo del RFC 6238. Tú escribes el código y el servidor lo compara, aceptando el paso actual y uno antes y uno después." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f73-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f73-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f73-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f73-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="250" y="10" width="400" height="54" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="450" y="32" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">UNA SOLA VEZ: se comparte el secreto (al escanear el QR)</text>
+<text x="450" y="50" class="t t-xs t-m" text-anchor="middle">el servidor y tu teléfono guardan el mismo secreto</text>
+<rect x="40" y="88" width="300" height="300" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="190" y="110" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">Tu teléfono (sin conexión)</text>
+<line x1="450" y1="64" x2="190" y2="88" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f73-g)"/>
+<rect x="60" y="122" width="260" height="48" rx="6" class="caja"/>
+<text x="190" y="143" class="t t-s t-b" text-anchor="middle">Hora actual</text>
+<text x="190" y="160" class="t t-xs t-m" text-anchor="middle">en segundos</text>
+<line x1="190" y1="172" x2="190" y2="186" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f73-m)"/>
+<rect x="60" y="188" width="260" height="48" rx="6" class="caja"/>
+<text x="190" y="209" class="t t-s t-b" text-anchor="middle">÷ 30 = contador</text>
+<text x="190" y="226" class="t t-xs t-m" text-anchor="middle">cambia cada 30 segundos</text>
+<line x1="190" y1="238" x2="190" y2="252" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f73-m)"/>
+<rect x="60" y="254" width="260" height="48" rx="6" class="caja"/>
+<text x="190" y="275" class="t t-s t-b" text-anchor="middle">HMAC-SHA1(secreto, contador)</text>
+<text x="190" y="292" class="t t-xs t-m" text-anchor="middle">una huella de 20 bytes</text>
+<line x1="190" y1="304" x2="190" y2="318" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f73-m)"/>
+<rect x="60" y="320" width="260" height="48" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="190" y="341" class="t t-s t-b" text-anchor="middle">Se queda con 6 dígitos</text>
+<text x="190" y="358" class="t t-xs t-m" text-anchor="middle">el código: 287 082</text>
+<rect x="560" y="88" width="300" height="300" rx="6" class="caja"/>
+<text x="710" y="110" class="t t-s t-b" text-anchor="middle">El servidor</text>
+<line x1="450" y1="64" x2="710" y2="88" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f73-g)"/>
+<rect x="580" y="122" width="260" height="48" rx="6" class="caja"/>
+<text x="710" y="143" class="t t-s t-b" text-anchor="middle">Hora actual</text>
+<text x="710" y="160" class="t t-xs t-m" text-anchor="middle">en segundos</text>
+<line x1="710" y1="172" x2="710" y2="186" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f73-m)"/>
+<rect x="580" y="188" width="260" height="48" rx="6" class="caja"/>
+<text x="710" y="209" class="t t-s t-b" text-anchor="middle">÷ 30 = contador</text>
+<text x="710" y="226" class="t t-xs t-m" text-anchor="middle">cambia cada 30 segundos</text>
+<line x1="710" y1="238" x2="710" y2="252" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f73-m)"/>
+<rect x="580" y="254" width="260" height="48" rx="6" class="caja"/>
+<text x="710" y="275" class="t t-s t-b" text-anchor="middle">HMAC-SHA1(secreto, contador)</text>
+<text x="710" y="292" class="t t-xs t-m" text-anchor="middle">una huella de 20 bytes</text>
+<line x1="710" y1="304" x2="710" y2="318" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f73-m)"/>
+<rect x="580" y="320" width="260" height="48" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="710" y="341" class="t t-s t-b" text-anchor="middle">Se queda con 6 dígitos</text>
+<text x="710" y="358" class="t t-xs t-m" text-anchor="middle">el código: 287 082</text>
+<rect x="358" y="200" width="184" height="120" rx="6" class="caja"/>
+<text x="450" y="222" class="t t-s t-b" text-anchor="middle">No se envían nada</text>
+<text x="450" y="242" class="t t-xs t-m" text-anchor="middle">cada uno calcula solo con</text>
+<text x="450" y="255" class="t t-xs t-m" text-anchor="middle">el mismo secreto y la</text>
+<text x="450" y="268" class="t t-xs t-m" text-anchor="middle">misma hora</text>
+<line x1="372" y1="290" x2="528" y2="290" class="ln ln-d" style="stroke:var(--warm);"/>
+<text x="450" y="308" class="t t-xs" text-anchor="middle" style="fill:var(--warm)">ningún mensaje</text>
+<text x="450" y="418" class="t t-xs t-m" text-anchor="middle">Tú lees el código y lo escribes; el servidor lo compara con el suyo (acepta el paso anterior y el siguiente por si los relojes difieren).</text>
+</svg></div><figcaption><b>Cómo se calcula un código TOTP.</b> Una sola vez, al escanear el QR, el servidor y el teléfono guardan el mismo secreto. Después, cada uno por su lado: toma la hora, la divide en pasos de 30 segundos para obtener un contador, calcula HMAC-SHA1 del contador con el secreto y se queda con seis dígitos. No viaja ningún mensaje entre ellos. En el ejemplo del RFC, el código es 287082.</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reloj del código: mira cómo el teléfono y el servidor calculan el mismo código de seis dígitos sin hablarse</h3></div><p class="hint">Mueve la hora del teléfono (o pulsa «+1 segundo» y «+30 segundos») y mira cómo el código cambia solo al cruzar cada paso de 30. El laboratorio calcula TOTP de verdad con HMAC-SHA1 en tu navegador y reproduce el vector de prueba del <a href="https://www.rfc-editor.org/rfc/rfc6238" target="_blank" rel="noopener">RFC 6238</a>: con el secreto <code>12345678901234567890</code> y 59 segundos, el código de 8 dígitos es <code>94287082</code> y el de 6 dígitos, <code>287082</code>. Después desajusta el reloj del servidor unos segundos: mientras quede dentro del paso vecino, el código del teléfono sigue valiendo; con un desfase de uno o dos minutos, el servidor lo rechaza. Abre «Ver el cálculo» para ver cada etapa. Cambia una letra del secreto y mira que los códigos ya no coinciden con el vector.</p><style>
+[id="07-lab-1"] .pd7l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="07-lab-1"] .pd7l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="07-lab-1"] .pd7l1-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+[id="07-lab-1"] .pd7l1-cod{font:700 2.1rem var(--f-mono);letter-spacing:.08em;color:var(--accent);line-height:1.1}
+[id="07-lab-1"] .pd7l1-cod.s{color:var(--good)}
+[id="07-lab-1"] .pd7l1-sub{font:500 .8rem var(--f-display);color:var(--muted);margin-top:4px}
+[id="07-lab-1"] .pd7l1-bar{height:10px;border-radius:5px;background:var(--paper);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+[id="07-lab-1"] .pd7l1-bar i{display:block;height:100%;background:var(--accent)}
+[id="07-lab-1"] .pd7l1-sv{overflow-x:auto;max-width:100%}
+[id="07-lab-1"] svg.pd7l1-svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="07-lab-1"] .pd7l1-in{width:100%;font:600 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="07-lab-1"] details.pd7l1-det{margin-top:12px}
+[id="07-lab-1"] details.pd7l1-det pre{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:500 .78rem var(--f-mono);color:var(--ink)}
+</style>
+<div class="opciones"><style>[id="07-lab-1"] .opciones select{width:100%;max-width:100%}</style>
+  <label>Secreto compartido (se intercambió una sola vez, al escanear el QR)
+    <input id="pd7l1-sec" class="pd7l1-in" type="text" value="12345678901234567890" autocomplete="off" spellcheck="false" maxlength="40">
+  </label>
+  <label>Dígitos del código
+    <select id="pd7l1-dig"><option value="6" selected>6 (lo habitual)</option><option value="8">8 (como en el vector de prueba del RFC)</option></select>
+  </label>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="pd7l1-t">Hora del teléfono: segundos desde el inicio (0 a 180)</label><output id="pd7l1-tv">59</output>
+    <input type="range" id="pd7l1-t" min="0" max="180" step="1" value="59"></div>
+  <div class="ctl"><label for="pd7l1-d">Reloj del servidor: adelantado (+) o atrasado (−), en segundos</label><output id="pd7l1-dv">0</output>
+    <input type="range" id="pd7l1-d" min="-120" max="120" step="1" value="0"></div>
+</div>
+<div class="btns" role="group" aria-label="Avance del tiempo">
+  <button type="button" class="primary" id="pd7l1-m1">+1 segundo</button>
+  <button type="button" id="pd7l1-m30">+30 segundos</button>
+  <button type="button" id="pd7l1-rs">Reiniciar</button>
+</div>
+<div class="pd7l1-pan">
+  <div class="pd7l1-caja"><span class="pd7l1-rot">Tu teléfono (sin conexión)</span><div class="pd7l1-cod" id="pd7l1-ct">------</div><div class="pd7l1-sub" id="pd7l1-st"></div><div class="pd7l1-bar"><i id="pd7l1-bt"></i></div></div>
+  <div class="pd7l1-caja"><span class="pd7l1-rot">El servidor</span><div class="pd7l1-cod s" id="pd7l1-cs">------</div><div class="pd7l1-sub" id="pd7l1-ss"></div><div class="pd7l1-bar"><i id="pd7l1-bs" style="background:var(--good)"></i></div></div>
+</div>
+<div class="pd7l1-caja" style="margin-top:12px"><span class="pd7l1-rot">Los dos relojes sobre la línea del tiempo (cada bloque es un paso de 30 segundos)</span><div class="pd7l1-sv"><svg id="pd7l1-svg" class="pd7l1-svg" viewBox="0 0 760 150" style="min-width:560px" role="img" aria-label="Línea del tiempo de 0 a 180 segundos con bloques de 30 segundos y las posiciones del reloj del teléfono y del reloj del servidor"></svg></div></div>
+<details class="pd7l1-det"><summary>Ver el cálculo del teléfono, paso a paso</summary><pre id="pd7l1-calc"></pre></details>
+<div class="readout texto" id="pd7l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Es el algoritmo TOTP del RFC 6238 de verdad: HMAC-SHA1 con la API de cifrado de tu navegador, pasos de 30 segundos y truncamiento dinámico. Con el secreto <code>12345678901234567890</code> y el reloj en 59 segundos, el código de 8 dígitos es <code>94287082</code> (el vector de prueba del RFC) y el de 6 dígitos, <code>287082</code>. No viaja nada entre el teléfono y el servidor: cada uno calcula solo. El servidor acepta el paso actual y uno antes y uno después, para tolerar relojes que no coinciden.</p></div><div class="prose"><p>Dos detalles prácticos. El servidor suele aceptar el código del paso anterior y del siguiente, además del actual, para tolerar relojes que no coinciden por unos segundos (el laboratorio lo muestra); por eso importa dejar la hora del teléfono en automático. Y el secreto es <b>todo</b>: quien lo copie (una foto del QR, una copia de seguridad sin cifrar) puede generar tus códigos desde cualquier lugar. Por eso no se comparte el QR por chat y se guarda con el mismo cuidado que una contraseña.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula tú mismo un código TOTP y compáralo con el de una aplicación autenticadora</h3></div><p>Vas a calcular, con un programa corto de Python (suele venir en macOS y Linux; si no, se instala desde python.org, también en Windows), el mismo código de seis dígitos que mostraría una aplicación para un secreto de práctica. Es un secreto inventado que <b>no corresponde a ninguna cuenta</b>: úsalo solo para este ejercicio. Si nunca abriste una terminal, mira primero <a href="https://aaramirez.github.io/linea-de-comandos/01-que-es-la-terminal.html" target="_blank" rel="noopener">Línea de comandos</a>.</p><p>Guarda este programa como <code>totp.py</code>. Usa solo la biblioteca estándar:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import base64</span>
+<span class="ln">import hashlib</span>
+<span class="ln">import hmac</span>
+<span class="ln">import struct</span>
+<span class="ln">import time</span>
+<span class="ln"></span>
+<span class="ln">secreto = base64.b32decode("JBSWY3DPEHPK3PXP")</span>
+<span class="ln">paso = int(time.time()) // 30</span>
+<span class="ln">mac = hmac.new(secreto, struct.pack("&gt;Q", paso), hashlib.sha1).digest()</span>
+<span class="ln">i = mac[-1] &amp; 15</span>
+<span class="ln">numero = struct.unpack("&gt;I", mac[i:i + 4])[0] &amp; 0x7FFFFFFF</span>
+<span class="ln">print(f"{numero % 10**6:06d}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python totp.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 totp.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ejecuta el programa y anota el código de seis dígitos.</span></li><li><span>Abre tu aplicación autenticadora, elige «agregar cuenta» y luego «ingresar clave de configuración» (o «manualmente»). Escribe <code>JBSWY3DPEHPK3PXP</code> como clave, con cualquier nombre de cuenta, y deja el tipo «basado en tiempo».</span></li><li><span>Ejecuta el programa de nuevo y compara su código con el de la aplicación. Cuando termines, borra esa cuenta de práctica de la aplicación.</span></li></ol><p><b>Qué observar:</b> que el programa y la aplicación muestran el mismo código en el mismo momento, y que cambia a la vez en ambos al cruzar un múltiplo de 30 segundos, sin que ninguno hable con el otro. Que el secreto <code>JBSWY3DPEHPK3PXP</code> está en Base32 (letras y números 2 a 7), el formato en que lo muestran los servicios al lado del QR.</p></div></section>
+<section><h2>Llaves físicas y llaves de acceso (<i>passkeys</i>): nada que escribir, nada que robar</h2><div class="prose"><p>Los códigos, de SMS o de aplicación, tienen un defecto común: <b>son secretos que tú puedes leer y teclear</b>, y por eso mismo un sitio falso puede pedírtelos. Las llaves de acceso resuelven eso con una idea distinta: <b>no hay nada que escribir</b>.</p><p>La idea viene de la clave pública que viste en el <a href="03-que-es-cifrar.html">capítulo 3</a>. Recuerda el candado abierto de Beto: cualquiera puede cerrarlo, solo Beto lo abre. En una <b>llave de acceso</b> (<i>passkey</i>) el candado abierto es del sitio: cuando la creas, tu dispositivo fabrica un <b>par de llaves</b> para ese sitio, entrega al sitio la <b>llave pública</b> (el candado abierto) y guarda la <b>llave privada</b> (la que firma) sin que salga nunca. Al iniciar sesión, el sitio te manda un <b>desafío</b> al azar, tu dispositivo lo <b>firma</b> con la llave privada y el sitio comprueba la firma con la pública. Nunca viaja un secreto.</p></div><figure class="fig fig-flujo" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 560" style="min-width:760px" role="img" aria-label="Cómo funcionan las llaves de acceso. Registro: el portal pide crear una llave de acceso para su dirección; el autenticador, que puede ser el teléfono o una llave física, crea un par de llaves para ese sitio tras tu huella o tu PIN y envía al portal solo la llave pública, el candado abierto; la llave privada no sale. Inicio de sesión: el portal envía un desafío al azar; el navegador agrega la dirección real del sitio y se lo pasa al autenticador; tú desbloqueas con tu huella o PIN, que no salen del dispositivo; el autenticador firma el desafío con la llave privada de ese sitio; el portal verifica la firma con la llave pública y te deja entrar." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f74-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f74-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f74-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f74-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="10" y="8" width="160" height="46" rx="6" class="caja"/>
+<text x="90" y="28" class="t t-s t-b" text-anchor="middle">Tú</text>
+<text x="90" y="44" class="t t-xs t-m" text-anchor="middle">huella, rostro o PIN</text>
+<line x1="90" y1="56" x2="90" y2="548" class="vida"/>
+<rect x="220" y="8" width="160" height="46" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="300" y="28" class="t t-s t-b" text-anchor="middle">Autenticador</text>
+<text x="300" y="44" class="t t-xs t-m" text-anchor="middle">teléfono o llave física</text>
+<line x1="300" y1="56" x2="300" y2="548" class="vida"/>
+<rect x="440" y="8" width="160" height="46" rx="6" class="caja"/>
+<text x="520" y="28" class="t t-s t-b" text-anchor="middle">Navegador</text>
+<text x="520" y="44" class="t t-xs t-m" text-anchor="middle">pone la dirección real</text>
+<line x1="520" y1="56" x2="520" y2="548" class="vida"/>
+<rect x="700" y="8" width="160" height="46" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="780" y="28" class="t t-s t-b" text-anchor="middle">Portal</text>
+<text x="780" y="44" class="t t-xs t-m" text-anchor="middle">guarda la llave pública</text>
+<line x1="780" y1="56" x2="780" y2="548" class="vida"/>
+<text x="14" y="84" class="t t-xs t-b" text-anchor="start" style="fill:var(--accent)">REGISTRO (UNA VEZ)</text>
+<line x1="776" y1="106" x2="524" y2="106" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f74-m)"/>
+<text x="650" y="98" class="t t-s" text-anchor="middle">1  pide crear una llave de acceso</text>
+<line x1="516" y1="132" x2="304" y2="132" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f74-m)"/>
+<text x="410" y="124" class="t t-s" text-anchor="middle">2  «crea un par de llaves para este sitio»</text>
+<rect x="240" y="146" width="120" height="40" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="300" y="163" class="t t-xs t-b" text-anchor="middle">par de llaves</text>
+<text x="300" y="177" class="t t-xs t-m" text-anchor="middle">(pública y privada)</text>
+<line x1="94" y1="210" x2="296" y2="210" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f74-m)"/>
+<text x="195" y="202" class="t t-s" text-anchor="middle">3  huella, rostro o PIN</text>
+<text x="90" y="230" class="t t-xs t-m" text-anchor="middle">se queda en el dispositivo</text>
+<line x1="304" y1="248" x2="776" y2="248" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f74-g)"/>
+<text x="540" y="240" class="t t-s" text-anchor="middle" style="fill:var(--good)">4  llave pública (el candado abierto)</text>
+<text x="370" y="268" class="t t-xs t-b" text-anchor="middle" style="fill:var(--good)">la privada nunca sale</text>
+<path d="M377.8 277.4 v-2.1 a3 3 0 0 1 6 0 v2.1" fill="none" style="stroke:var(--good);stroke-width:1.2"/>
+<rect x="376" y="277.4" width="9.6" height="6.6" rx="1.2" style="fill:var(--good)"/>
+<circle cx="380.8" cy="280.7" r="0.96" style="fill:var(--card)"/>
+<line x1="14" y1="296" x2="886" y2="296" class="vida"/>
+<text x="14" y="318" class="t t-xs t-b" text-anchor="start" style="fill:var(--accent)">INICIO DE SESIÓN (CADA VEZ)</text>
+<line x1="776" y1="346" x2="524" y2="346" style="stroke:var(--good);stroke-width:1.8" marker-end="url(#f74-g)"/>
+<text x="650" y="338" class="t t-s" text-anchor="middle" style="fill:var(--good)">5  desafío al azar</text>
+<line x1="516" y1="372" x2="304" y2="372" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f74-m)"/>
+<text x="410" y="364" class="t t-s" text-anchor="middle">6  desafío + dirección real del sitio</text>
+<line x1="94" y1="398" x2="296" y2="398" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#f74-m)"/>
+<text x="195" y="390" class="t t-s" text-anchor="middle">7  huella o PIN: desbloquea la llave local</text>
+<line x1="304" y1="430" x2="776" y2="430" style="stroke:var(--good);stroke-width:1.8" stroke-dasharray="5 4" marker-end="url(#f74-g)"/>
+<text x="540" y="422" class="t t-s" text-anchor="middle" style="fill:var(--good)">8  firma del desafío con la llave privada de ese sitio</text>
+<rect x="680" y="448" width="200" height="70" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="780" y="468" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">9  verifica con la llave pública</text>
+<text x="780" y="486" class="t t-xs" text-anchor="middle">firma, desafío y dirección: te</text>
+<text x="780" y="498" class="t t-xs" text-anchor="middle">deja entrar</text>
+<text x="100" y="470" class="t t-xs t-m" text-anchor="start">Lo que viaja no se puede reutilizar: el desafío cambia cada</text>
+<text x="100" y="482" class="t t-xs t-m" text-anchor="start">vez y la firma está atada a la dirección del sitio.</text>
+</svg></div><figcaption><b>Cómo funcionan las llaves de acceso.</b> En el registro, el portal pide crear una llave; el autenticador (el teléfono o una llave física) crea un par de llaves para ese sitio tras tu huella o PIN y entrega solo la llave pública. En cada inicio de sesión, el portal manda un desafío al azar, el navegador agrega la dirección real del sitio, tú desbloqueas con tu huella o PIN, el autenticador firma con la llave privada de ese sitio y el portal verifica la firma y te deja entrar.</figcaption></figure><div class="prose"><p>De ahí salen tres propiedades. La primera: <b>el servidor no guarda nada que sirva</b>. Si el portal de pacientes de la clínica sufriera una filtración, solo se robarían llaves públicas, que no permiten entrar a nadie. La segunda: <b>la firma está atada al sitio</b>. El navegador, no tú, agrega la dirección real al desafío antes de pedir la firma, y el autenticador solo tiene una llave para <code>portal.clinica.ejemplo.com</code>. Si caes en un sitio falso, el navegador ve otra dirección, no hay llave para ella y no firma. No depende de que tú notes que la dirección es falsa. La tercera: <b>no se repite ni se adivina</b>. El desafío cambia cada vez, y la llave privada es larga y al azar: ningún humano la elige.</p><p>Las llaves de acceso se apoyan en estándares abiertos: <b>WebAuthn</b> (<i>Web Authentication</i>, autenticación web, del W3C, la organización que define los estándares de la web) y <b>CTAP</b> (<i>Client to Authenticator Protocol</i>, protocolo entre el navegador y el autenticador), que juntos forman <b>FIDO2</b>, de la <b>FIDO Alliance</b> (<i>Fast IDentity Online</i>, un consorcio de la industria). WebAuthn es una recomendación del W3C desde 2019, y desde 2022 Apple, Google y Microsoft impulsan juntos las llaves de acceso bajo el nombre de <i>passkeys</i>.</p><p>Hay dos formas de tener una llave de acceso:</p><ul><li><b>Llave física</b> (<i>security key</i>): un aparato con conexión <b>USB</b> (<i>Universal Serial Bus</i>), <b>NFC</b> (<i>Near Field Communication</i>, comunicación de campo cercano) o Bluetooth, como las YubiKey o las Google Titan. La llave privada vive dentro y no se puede copiar. Se usa para cuentas muy valiosas (el administrador de la nube de la clínica) y como respaldo.</li><li><b>Llave de acceso sincronizada</b>: la llave privada vive en el gestor de tu teléfono o computador y se <b>sincroniza</b> cifrada entre tus dispositivos: el llavero de iCloud en Apple, el administrador de contraseñas de Google en Android y Chrome, o gestores como 1Password y Bitwarden (la de Windows Hello, en cambio, es del equipo y no se sincroniza). Si pierdes un aparato, la llave sigue en los demás. Para usarla en un computador ajeno, el teléfono muestra un código QR y se acerca por Bluetooth.</li></ul><p>Las limitaciones son reales. No todos los servicios las aceptan todavía. Si todas tus llaves viven en la cuenta de un solo fabricante, esa cuenta pasa a ser tu punto más importante: protégela con el mejor segundo factor que tengas. Y una llave de acceso resiste el <i>phishing</i> solo si <b>no hay un respaldo débil junto a ella</b>: si el sitio ofrece «¿no tienes tu llave? recibe un SMS», el atacante pide el SMS.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tres inicios de sesión contra un sitio falso: con SMS, con aplicación y con llave de acceso; mira cuál le entrega la cuenta al atacante</h3></div><p class="hint">Un SMS falso te lleva a un portal que imita al de la clínica y reenvía todo al portal real. Avanza con «Paso» y mira los tres inicios de sesión a la vez: con el código por SMS y con el de la aplicación, el sitio falso te pide el código, tú lo escribes y él lo reenvía antes de que venza: el atacante entra. Con la llave de acceso, el navegador ve otra dirección, no hay llave para ella y no firma: el atacante no recibe nada. Después activa el respaldo por SMS en el portal y repite: el atacante elige el eslabón más débil.</p><style>
+[id="07-lab-2"] .pd7l2-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="07-lab-2"] .pd7l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="07-lab-2"] .pd7l2-pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}
+[id="07-lab-2"] svg.pd7l2-svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="07-lab-2"] .pd7l2-res{font:700 .9rem var(--f-display);margin-top:6px;min-height:1.3em}
+[id="07-lab-2"] .pd7l2-res.w{color:var(--warm)}
+[id="07-lab-2"] .pd7l2-res.g{color:var(--good)}
+[id="07-lab-2"] .pd7l2-tit{font:700 .95rem var(--f-display);margin:0 0 4px}
+</style>
+<div class="opciones"><style>[id="07-lab-2"] .opciones select{width:100%;max-width:100%}</style>
+  <label>El portal también ofrece un respaldo por SMS a quien no tenga su llave
+    <select id="pd7l2-resp"><option value="no" selected>No: solo la llave</option><option value="si">Sí: respaldo por SMS</option></select>
+  </label>
+</div>
+<div class="btns" role="group" aria-label="Control de los pasos">
+  <button type="button" class="primary" id="pd7l2-paso">Paso</button>
+  <button type="button" id="pd7l2-todo">Todos los pasos</button>
+  <button type="button" id="pd7l2-rs">Reiniciar</button>
+</div>
+<div class="pd7l2-pan" id="pd7l2-pan"></div>
+<div class="readout texto" id="pd7l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Simulación guionada: no hay red ni se pide ninguna clave real. Un SMS de «confirma tu cita» te lleva a un portal falso (<code>portal.clinica-ejemplo.example</code>, un dominio reservado para ejemplos) que reenvía todo al portal real. Los tres inicios de sesión avanzan a la vez, con el mismo ataque.</p></div><figure class="fig fig-comparacion" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:760px" role="img" aria-label="Qué pasa con cada segundo factor frente a un sitio falso que reenvía todo al portal real. Con un código por SMS y con un código de la aplicación, tú compruebas el sitio a simple vista y escribes el código, el sitio falso lo reenvía y el atacante entra. Con una llave de acceso, quien comprueba la dirección es el navegador, que ve otra dirección, no firma y el atacante no recibe nada utilizable." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f75-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f75-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f75-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f75-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="115" y="30" class="t t-s" text-anchor="middle"></text>
+<rect x="220" y="12" width="220" height="40" rx="6" class="caja"/>
+<text x="330" y="37" class="t t-s t-b" text-anchor="middle">Código por SMS</text>
+<rect x="450" y="12" width="220" height="40" rx="6" class="caja"/>
+<text x="560" y="37" class="t t-s t-b" text-anchor="middle">Aplicación autenticadora</text>
+<rect x="680" y="12" width="220" height="40" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="790" y="37" class="t t-s t-b" text-anchor="middle">Llave de acceso</text>
+<rect x="20" y="64" width="190" height="68" rx="6" class="caja"/>
+<text x="115" y="92" class="t t-s t-b" text-anchor="middle">Qué haces tú</text>
+<rect x="220" y="64" width="220" height="68" rx="6" class="caja"/>
+<text x="330" y="92" class="t t-s" text-anchor="middle">Lees el SMS y escribes el</text>
+<text x="330" y="106" class="t t-s" text-anchor="middle">código</text>
+<rect x="450" y="64" width="220" height="68" rx="6" class="caja"/>
+<text x="560" y="92" class="t t-s" text-anchor="middle">Lees el código de la app y lo</text>
+<text x="560" y="106" class="t t-s" text-anchor="middle">escribes</text>
+<rect x="680" y="64" width="220" height="68" rx="6" class="caja"/>
+<text x="790" y="92" class="t t-s" text-anchor="middle">Aprobar con tu huella o PIN</text>
+<rect x="20" y="142" width="190" height="68" rx="6" class="caja"/>
+<text x="115" y="170" class="t t-s t-b" text-anchor="middle">Quién comprueba el sitio</text>
+<rect x="220" y="142" width="220" height="68" rx="6" class="caja"/>
+<text x="330" y="170" class="t t-s" text-anchor="middle">Tú, a simple vista</text>
+<rect x="450" y="142" width="220" height="68" rx="6" class="caja"/>
+<text x="560" y="170" class="t t-s" text-anchor="middle">Tú, a simple vista</text>
+<rect x="680" y="142" width="220" height="68" rx="6" class="caja"/>
+<text x="790" y="170" class="t t-s" text-anchor="middle">El navegador, por la dirección</text>
+<rect x="20" y="220" width="190" height="68" rx="6" class="caja"/>
+<text x="115" y="248" class="t t-s t-b" text-anchor="middle">Qué recibe el sitio falso</text>
+<rect x="220" y="220" width="220" height="68" rx="6" class="caja"/>
+<text x="330" y="248" class="t t-s" text-anchor="middle">El código, válido por unos</text>
+<text x="330" y="262" class="t t-s" text-anchor="middle">minutos</text>
+<rect x="450" y="220" width="220" height="68" rx="6" class="caja"/>
+<text x="560" y="248" class="t t-s" text-anchor="middle">El código, válido unos 30</text>
+<text x="560" y="262" class="t t-s" text-anchor="middle">segundos</text>
+<rect x="680" y="220" width="220" height="68" rx="6" class="caja"/>
+<text x="790" y="248" class="t t-s" text-anchor="middle">Nada que sirva: no hay firma</text>
+<rect x="20" y="298" width="190" height="68" rx="6" class="caja"/>
+<text x="115" y="326" class="t t-s t-b" text-anchor="middle">¿Entra el atacante?</text>
+<rect x="220" y="298" width="220" height="68" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="330" y="340" class="t t-b" text-anchor="middle" style="fill:var(--warm)">Sí</text>
+<rect x="450" y="298" width="220" height="68" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="560" y="340" class="t t-b" text-anchor="middle" style="fill:var(--warm)">Sí</text>
+<rect x="680" y="298" width="220" height="68" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="790" y="340" class="t t-b" text-anchor="middle" style="fill:var(--good)">No</text>
+<rect x="20" y="380" width="860" height="48" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="450" y="402" class="t t-s t-b" text-anchor="middle">La resistencia al engaño es la del método más débil que el portal deje usar: un respaldo por SMS le devuelve la puerta</text>
+<text x="450" y="417" class="t t-s t-b" text-anchor="middle">al atacante.</text>
+</svg></div><figcaption><b>Los tres métodos frente a un sitio falso.</b> Con un código por SMS o de la aplicación, tú compruebas el sitio a simple vista, escribes el código y el sitio falso se lo reenvía al real: el atacante entra. Con una llave de acceso, quien compara la dirección es el navegador: no firma para un sitio que no es el registrado, y no hay nada que tú puedas escribir. La resistencia es la del método más débil que el portal deje usar.</figcaption></figure></section>
+<section><h2>Biometría: la huella desbloquea la llave, no viaja al servidor</h2><div class="prose"><p>Cuando una llave de acceso te pide «tu huella», parece que el servidor la verifica. No es así. La <b>biometría</b> (<i>biometrics</i>) se usa <b>solo para desbloquear la llave dentro de tu dispositivo</b>. Tu teléfono guarda una representación matemática de tu huella o de tu rostro en un chip protegido (el <i>Secure Enclave</i> de Apple, el chip de seguridad de los Android recientes y el de los computadores con Windows), compara en el dispositivo y, si coincide, libera la llave privada para firmar. <b>Ni la huella ni su representación salen del dispositivo, y el servidor jamás las recibe.</b> Lo único que el servidor recibe es la firma.</p><p>Eso resuelve el problema de la familia «algo que eres»: una huella no se puede cambiar si se filtra, y por eso no debe guardarse en un servidor ni enviarse. Usada así, es solo una cerradura local. Dos precisiones. La primera: si no hay huella o rostro disponible, el dispositivo pide un <b>PIN</b> local, que no es la contraseña de ningún sitio (si alguien lo ve, necesita además el dispositivo). La segunda: un PIN corto es mejor que ninguno, pero uno largo es mejor, y conviene saber que una persona puede ser obligada a poner el dedo con más facilidad que a decir un PIN. En el <a href="01-que-son-los-datos-personales.html">capítulo 1</a> viste que los datos biométricos son sensibles y por eso tienen más protección legal; el diseño de las llaves de acceso es una manera técnica de respetarla: el dato más delicado nunca sale de tu mano.</p></div></section>
+<section><h2>Códigos de recuperación y qué hacer si pierdes el teléfono</h2><div class="prose"><p>Un segundo factor que no puedes usar es un candado sin llave. Si pierdes el teléfono, o te lo roban, o lo cambias, necesitas una forma de volver a entrar sin que esa forma sea una puerta trasera para el atacante. Tres defensas, por orden:</p><ol class="steps"><li><span><b>Códigos de recuperación</b> (<i>recovery codes</i>): al activar el segundo factor, muchos servicios te dan una lista de entre 8 y 10 códigos de un solo uso. Cada uno sirve una vez en lugar del segundo factor. Imprímelos o escríbelos a mano y guárdalos <b>fuera del teléfono</b>: en un cajón con llave, no en una foto del mismo aparato que podrías perder. Si los guardas dentro de un gestor, que no sea el de la cuenta que protegen. El NIST recomienda que tengan una entropía alta (al menos 64 bits).</span></li><li><span><b>Un segundo dispositivo o método registrado</b>: dos llaves físicas (una en uso, otra guardada), o una aplicación autenticadora en dos teléfonos, o una llave de acceso sincronizada. Que haya al menos dos maneras de entrar.</span></li><li><span><b>El proceso de recuperación del propio servicio</b>: casi siempre pasa por un correo o un teléfono de respaldo y por una espera. Es la parte más débil de cualquier sistema (el atacante puede intentar recuperar la cuenta en vez de atacarla), por eso conviene mantener al día el correo y el número de recuperación.</span></li></ol><p>Si pierdes el teléfono: bloquéalo y pide al operador que suspenda la línea o cambie la SIM; entra a tus cuentas más importantes desde otro aparato con un código de recuperación o una llave de repuesto; revoca el dispositivo perdido en la página de seguridad de la cuenta; y registra el segundo factor en el teléfono nuevo. Si usas una aplicación autenticadora, comprueba antes de cambiar de teléfono si permite <b>transferir</b> las cuentas a uno nuevo: algunas lo hacen de forma cifrada y otras, no.</p></div><div class="ml"><b>En la práctica</b><p>Joaquín Ferrer es el único administrador de la cuenta de Nube Ejemplo de la clínica, y el segundo factor llega por SMS a su celular personal. Si cambia de número, pierde el teléfono o deja de trabajar en la clínica, nadie puede entrar a la agenda ni a la facturación. La solución tiene tres partes: un <b>segundo administrador</b> con su propio segundo factor, <b>dos llaves físicas</b> (una en uso y otra en la caja fuerte de la clínica) y los <b>códigos de recuperación</b> impresos en esa misma caja, con una nota de quién puede abrirla. Y un papel con un procedimiento escrito: «si Joaquín no está, esto se hace así».</p></div><div class="practica"><div class="practica-title"><span class="tag">Práctica</span><h3>Activa un segundo factor, de preferencia una llave de acceso o una aplicación autenticadora, en tu correo personal</h3></div><p>El correo es la cuenta que más importa, porque con él se reinician todas las demás contraseñas. Hazlo en el correo que más usas. Los menús cambian un poco con el tiempo; la ruta general es la misma en cada servicio: la configuración de seguridad de la cuenta.</p><ol class="steps"><li><span>Entra a la página de seguridad de tu cuenta: en Google, <code>myaccount.google.com</code> y la sección «Seguridad»; en Microsoft, <code>account.microsoft.com</code> y «Seguridad»; en una cuenta de Apple, Ajustes › tu nombre › «Inicio de sesión y seguridad».</span></li><li><span>Busca «Verificación en dos pasos» (o «autenticación de dos factores») y actívala.</span></li><li><span>Si el servicio ofrece <b>llaves de acceso</b> (en Google, <code>g.co/passkeys</code>), crea una en tu teléfono. Si no, elige una <b>aplicación autenticadora</b> antes que SMS.</span></li><li><span>Cuando te dé <b>códigos de recuperación</b>, imprímelos o cópialos a mano. No los dejes en una captura de pantalla.</span></li><li><span>Registra un segundo método (otro teléfono, o una segunda llave) si el servicio lo permite.</span></li></ol><p><b>Qué observar:</b> qué opciones ofrece el servicio y en qué orden las presenta (si pone el SMS primero, es el más cómodo, no el más seguro); si, después de activar la llave de acceso, el servicio dejó de pedirte la contraseña o la sigue pidiendo; y cuántos métodos de respaldo quedaron activos (el más débil es el que decide).</p></div></section>
+<section><h2>Los ataques al segundo factor están en Seguridad informática</h2><div class="prose"><p>Este capítulo muestra qué protege cada método. Cómo se ataca cada uno en detalle (el cambio de SIM con ingeniería social, la <b>fatiga de notificaciones</b>, en que el atacante dispara aprobaciones hasta que te cansas, y el <i>phishing</i> en tiempo real con servidores intermedios) lo explica <a href="https://aaramirez.github.io/seguridad-informatica/08-autenticacion-y-sesiones.html" target="_blank" rel="noopener">Seguridad informática</a>, desde el lado del atacante y con laboratorios propios. Para ti, como persona o como empleado de una clínica, el mensaje cabe en una línea: <b>mientras más cerca de una llave de acceso, menos hay que desconfiar de ti mismo.</b></p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>El segundo factor más fuerte es el que no se puede escribir en un sitio falso.</b></p><ul><li>Un segundo factor vale si es de otra familia que la contraseña. Cualquiera es mucho mejor que ninguno.</li><li>El SMS depende del número de teléfono, que se puede mover; la aplicación autenticadora calcula el código sin conexión con un secreto que no debe copiarse; la llave de acceso firma con una llave privada atada al sitio, y por eso resiste el engaño.</li><li>La huella o el rostro solo desbloquean la llave en tu dispositivo: nunca viajan.</li><li>Antes de que lo necesites, guarda los códigos de recuperación fuera del teléfono y registra un segundo método.</li></ul></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué una contraseña y una pregunta secreta no cuentan como dos factores?</summary><p>Porque las dos son «algo que sabes»: lo que roba o adivina una suele robar la otra. Un segundo factor debe ser de otra familia: algo que tienes o algo que eres.</p></details><details><summary>¿Por qué el código por SMS se considera el segundo factor más débil, si es difícil de adivinar?</summary><p>Porque no depende de tu teléfono sino de tu número: se puede desviar con un cambio de SIM o por la red del operador, un programa con permisos puede leerlo, y tú mismo puedes entregarlo en un sitio falso.</p></details><details><summary>Con el mismo secreto y la misma hora, ¿por qué el teléfono y el servidor calculan el mismo código sin comunicarse?</summary><p>Porque el código sale de aplicar HMAC al secreto compartido y a un contador que es la hora dividida en pasos de 30 segundos: mismas entradas, misma salida.</p></details><details><summary>¿Qué se roba si hacen una filtración del portal que usa llaves de acceso?</summary><p>Solo las llaves públicas, que no permiten entrar a nadie: sirven para comprobar firmas, no para producirlas. La llave privada nunca sale del dispositivo.</p></details><details><summary>¿Por qué una llave de acceso resiste el <i>phishing</i> aunque no notes que el sitio es falso?</summary><p>Porque el navegador agrega la dirección real del sitio al desafío y el autenticador solo tiene una llave para el sitio verdadero: en el falso no firma. La comprobación no depende de ti.</p></details><details><summary>Pierdes el teléfono que tenía tu aplicación autenticadora. ¿Qué te habría evitado quedarte fuera?</summary><p>Códigos de recuperación guardados fuera del teléfono, un segundo método registrado (otra llave u otro dispositivo) o una transferencia previa de las cuentas.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la <b>fatiga de MFA</b>: bombardear con avisos de «¿eres tú?» hasta que alguien acepta? ¿Cómo la frena la coincidencia de números?<small>Pista: busca «MFA fatigue number matching».</small></li><li>¿Qué es <b>SS7</b> y por qué se podía usar para desviar mensajes de texto?<small>Pista: busca «SS7 vulnerabilidades SMS».</small></li><li>¿Cómo se usa un teléfono como llave de acceso en un computador ajeno, con un código QR y Bluetooth?<small>Pista: busca «passkeys hybrid transport QR».</small></li><li>¿Qué es la <b>atestación</b> (<i>attestation</i>) de una llave FIDO y por qué una empresa podría exigir un modelo de llave concreto a sus empleados?<small>Pista: busca «FIDO attestation enterprise».</small></li><li>¿Qué es una llave <b>no extraíble</b> y por qué el NIST no admite las sincronizables en el nivel más alto de garantía (AAL3, <i>Authenticator Assurance Level 3</i>, nivel 3 de garantía del autenticador)?<small>Pista: busca «NIST SP 800-63B syncable authenticators».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management (julio de 2025) <small>qué métodos admite cada nivel de garantía, en inglés</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc6238" target="_blank" rel="noopener">RFC 6238: TOTP, Time-Based One-Time Password Algorithm <small>el algoritmo que calcula el laboratorio, con su vector de prueba, en inglés</small></a><a class="vid" href="https://www.w3.org/TR/webauthn-3/" target="_blank" rel="noopener">Web Authentication (WebAuthn), W3C <small>la especificación del protocolo de las llaves de acceso, en inglés</small></a><a class="vid" href="https://passkeys.dev/" target="_blank" rel="noopener">passkeys.dev <small>una guía clara sobre llaves de acceso, en inglés</small></a><a class="vid" href="https://webauthn.guide/" target="_blank" rel="noopener">webauthn.guide <small>una introducción interactiva a WebAuthn, en inglés</small></a><a class="vid" href="https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html" target="_blank" rel="noopener">Google: qué tan eficaz es la higiene básica de la cuenta contra el secuestro (2019) <small>el estudio de donde salen las cifras del capítulo, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/seguridad-informatica/08-autenticacion-y-sesiones.html" target="_blank" rel="noopener">Seguridad informática, capítulo 8 <small>los ataques al segundo factor</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="07-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const enc=new TextEncoder();
+let tok=0;
+async function hmac(secBytes,paso){
+  const clave=await crypto.subtle.importKey('raw',secBytes,{name:'HMAC',hash:'SHA-1'},false,['sign']);
+  const b=new ArrayBuffer(8);const dv=new DataView(b);
+  dv.setUint32(0,Math.floor(paso/4294967296));dv.setUint32(4,paso>>>0);
+  return new Uint8Array(await crypto.subtle.sign('HMAC',clave,b));
+}
+function trunc(mac,dig){
+  const o=mac[19]&15;
+  const n=((mac[o]&0x7f)<<24|mac[o+1]<<16|mac[o+2]<<8|mac[o+3])>>>0;
+  return {o:o,n:n,cod:String(n%Math.pow(10,dig)).padStart(dig,'0')};
+}
+async function codigo(sec,paso,dig){return trunc(await hmac(sec,paso),dig).cod;}
+const hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
+function agrupa(c){return c.length===6?c.slice(0,3)+' '+c.slice(3):c.slice(0,4)+' '+c.slice(4);}
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+function linea(tp,ts,ok){
+  const svg=$('#pd7l1-svg');svg.textContent='';
+  const X0=30,W=700,MAX=210;const px=t=>X0+Math.max(0,Math.min(t,MAX))/MAX*W;
+  for(let i=0;i<7;i++){
+    const par=i%2===0;
+    svg.appendChild(el('rect',{x:px(i*30),y:50,width:W*30/MAX,height:36,fill:par?'var(--accent-soft)':'var(--card)',stroke:'var(--line)'}));
+    svg.appendChild(el('text',{x:px(i*30)+W*15/MAX,y:73,'text-anchor':'middle',fill:'var(--muted)','font-size':11},'paso '+i));
+    svg.appendChild(el('text',{x:px(i*30),y:100,'text-anchor':'middle',fill:'var(--muted)','font-size':10.5},String(i*30)+' s'));
+  }
+  const mk=(t,col,y,txt,anc)=>{
+    svg.appendChild(el('line',{x1:px(t),y1:y===24?30:86,x2:px(t),y2:y===24?50:116,stroke:col,'stroke-width':2.5}));
+    svg.appendChild(el('circle',{cx:px(t),cy:y===24?30:116,r:5,fill:col}));
+    svg.appendChild(el('text',{x:px(t),y:y===24?20:138,'text-anchor':anc||'middle',fill:col,'font-size':11.5,'font-weight':700},txt));
+  };
+  mk(tp,'var(--accent)',24,'teléfono: '+tp+' s');
+  mk(ts,ok?'var(--good)':'var(--warm)',130,'servidor: '+ts+' s');
+}
+async function pinta(){
+  const mi=++tok;
+  const secTxt=$('#pd7l1-sec').value;const dig=+$('#pd7l1-dig').value;
+  const t=+$('#pd7l1-t').value,d=+$('#pd7l1-d').value;
+  $('#pd7l1-tv').textContent=t;$('#pd7l1-dv').textContent=(d>0?'+':'')+d;
+  const out=$('#pd7l1-out');
+  if(!secTxt){out.textContent='';const s=document.createElement('span');s.textContent='Escribe un secreto compartido (cualquier texto).';out.appendChild(s);return;}
+  const sec=enc.encode(secTxt);
+  const tsv=t+d;
+  const pt=Math.floor(t/30),ps=Math.floor(Math.max(0,tsv)/30);
+  const mac=await hmac(sec,pt);const r=trunc(mac,dig);
+  const cs=await codigo(sec,ps,dig);
+  const acept=[];for(const q of [ps-1,ps,ps+1]){if(q>=0)acept.push([q,await codigo(sec,q,dig)]);}
+  if(mi!==tok)return;
+  const ok=acept.some(a=>a[1]===r.cod);
+  $('#pd7l1-ct').textContent=agrupa(r.cod);$('#pd7l1-cs').textContent=agrupa(cs);
+  $('#pd7l1-st').textContent='paso '+pt+' · le quedan '+(30-t%30)+' s a este código';
+  $('#pd7l1-ss').textContent='paso '+ps+' · acepta los pasos '+acept.map(a=>a[0]).join(', ')+' ('+acept.map(a=>a[1]).join(', ')+')';
+  $('#pd7l1-bt').style.width=((t%30)/30*100)+'%';$('#pd7l1-bs').style.width=((Math.max(0,tsv)%30)/30*100)+'%';
+  linea(t,tsv,ok);
+  $('#pd7l1-calc').textContent=
+    'contador = piso('+t+' / 30) = '+pt+'  (en 8 bytes: '+pt.toString(16).padStart(16,'0')+')\n'+
+    'HMAC-SHA1(secreto, contador) =\n'+hex(mac)+'\n'+
+    'desplazamiento = último medio byte = '+r.o+'\n'+
+    '4 bytes desde ahí, sin el primer bit = '+r.n+'\n'+
+    'código = '+r.n+' mod 10^'+dig+' = '+r.cod;
+  out.textContent='';const sp=document.createElement('span');
+  if(ok&&ps===pt)sp.textContent='Los dos calcularon '+agrupa(r.cod)+' sin hablarse: el mismo secreto y la misma hora dan el mismo código. Cada 30 segundos, un código nuevo.';
+  else if(ok)sp.textContent='Los relojes difieren '+Math.abs(d)+' s y el servidor está en otro paso, pero acepta el paso vecino: el código del teléfono todavía vale. Es la tolerancia que se deja a relojes imperfectos.';
+  else sp.textContent='El teléfono dice '+agrupa(r.cod)+' y el servidor espera uno de '+acept.map(a=>agrupa(a[1])).join(', ')+'. Con '+Math.abs(d)+' s de diferencia el código del teléfono cayó fuera de la ventana: el servidor lo rechaza. Por eso hay que mantener la hora del teléfono en automático.';
+  out.appendChild(sp);
+}
+$('#pd7l1-t').addEventListener('input',pinta);$('#pd7l1-d').addEventListener('input',pinta);
+$('#pd7l1-sec').addEventListener('input',pinta);$('#pd7l1-dig').addEventListener('change',pinta);
+$('#pd7l1-m1').addEventListener('click',()=>{const e=$('#pd7l1-t');e.value=Math.min(180,+e.value+1);pinta();});
+$('#pd7l1-m30').addEventListener('click',()=>{const e=$('#pd7l1-t');e.value=Math.min(180,+e.value+30);pinta();});
+$('#pd7l1-rs').addEventListener('click',()=>{$('#pd7l1-t').value=59;$('#pd7l1-d').value=0;$('#pd7l1-sec').value='12345678901234567890';$('#pd7l1-dig').value='6';pinta();});
+pinta();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="07-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const X={T:50,F:170,R:290};
+const NOM={T:'Tú',F:'Sitio falso',R:'Portal real'};
+function guion(m,resp){
+  const P=[];const a=(de,a2,t,k)=>P.push({de:de,a:a2,t:t,k:k||''});
+  a('T','F','abres el enlace del SMS','');
+  a('T','F','escribes usuario y clave','');
+  a('F','R','reenvía usuario y clave','w');
+  if(m==='sms'){
+    a('R','T','SMS con el código 482913','d');
+    a('F','T','«escribe el código que te llegó»','w');
+    a('T','F','escribes 482913','');
+    a('F','R','reenvía 482913 a tiempo','w');
+    a('R','F','sesión: el atacante entra','w2');
+    return {P:P,fin:'entra'};
+  }
+  if(m==='app'){
+    a('R','F','pide el código de la app','d');
+    a('F','T','«escribe tu código de la app»','w');
+    a('T','F','escribes 593 417','');
+    a('F','R','reenvía 593 417 a tiempo','w');
+    a('R','F','sesión: el atacante entra','w2');
+    return {P:P,fin:'entra'};
+  }
+  a('R','F','desafío al azar','d');
+  a('F','T','«aprueba con tu llave»','w');
+  a('T','T','el navegador ve otro origen: no hay llave, no firma','g');
+  if(resp==='si'){
+    a('F','T','«¿no tienes la llave? código por SMS»','w');
+    a('T','F','escribes el código del SMS','');
+    a('F','R','reenvía el código','w');
+    a('R','F','sesión: el atacante entra','w2');
+    return {P:P,fin:'entra'};
+  }
+  a('F','R','no hay firma que reenviar','g');
+  a('R','F','sin firma: no hay sesión','g2');
+  return {P:P,fin:'frena'};
+}
+const METS=[['sms','Código por SMS'],['app','Aplicación autenticadora'],['llave','Llave de acceso']];
+let G,k;
+function el(n,at,t){const e=document.createElementNS(NS,n);for(const x in at)e.setAttribute(x,at[x]);if(t!==undefined)e.textContent=t;return e;}
+function nuevo(){const r=$('#pd7l2-resp').value;G={};METS.forEach(m=>{G[m[0]]=guion(m[0],r);});k=0;pinta();}
+function largo(){return Math.max.apply(null,METS.map(m=>G[m[0]].P.length));}
+function dibuja(svg,g,n){
+  svg.textContent='';
+  const H=76+g.P.length*46;svg.setAttribute('viewBox','0 0 340 '+H);
+  ['T','F','R'].forEach(c=>{
+    svg.appendChild(el('rect',{x:X[c]-40,y:4,width:80,height:30,rx:6,fill:c==='F'?'var(--warm-soft)':'var(--card)',stroke:c==='F'?'var(--warm)':'var(--line)','stroke-width':1.3}));
+    svg.appendChild(el('text',{x:X[c],y:23,'text-anchor':'middle',fill:'var(--ink)','font-size':11.5,'font-weight':700},NOM[c]));
+    svg.appendChild(el('line',{x1:X[c],y1:34,x2:X[c],y2:H-4,stroke:'var(--line)','stroke-width':1.2,'stroke-dasharray':'3 5'}));
+  });
+  for(let i=0;i<Math.min(n,g.P.length);i++){
+    const p=g.P[i];const y=62+i*46;
+    const w=p.k.indexOf('w')>=0,gd=p.k.indexOf('g')>=0;
+    const col=w?'var(--warm)':gd?'var(--good)':'var(--muted)';
+    if(p.de===p.a){
+      svg.appendChild(el('path',{d:'M'+(X[p.de]+3)+' '+(y-4)+' h22 v18 h-22',fill:'none',stroke:col,'stroke-width':2}));
+    }else{
+      const dir=X[p.a]>X[p.de]?1:-1;
+      svg.appendChild(el('line',{x1:X[p.de]+3*dir,y1:y+8,x2:X[p.a]-7*dir,y2:y+8,stroke:col,'stroke-width':1.9,'stroke-dasharray':p.k.indexOf('d')>=0?'5 4':'0'}));
+      svg.appendChild(el('polygon',{points:(X[p.a]-dir)+','+(y+8)+' '+(X[p.a]-dir*9)+','+(y+3)+' '+(X[p.a]-dir*9)+','+(y+13),fill:col}));
+    }
+    const tx=p.de===p.a?X[p.de]+32:(X[p.de]+X[p.a])/2;
+    const anc=p.de===p.a?'start':'middle';
+    const words=p.t.split(' ');const L=[];let cur='';
+    words.forEach(w2=>{if((cur+' '+w2).trim().length>(p.de===p.a?34:21)){L.push(cur);cur=w2;}else cur=(cur+' '+w2).trim();});L.push(cur);
+    L.slice(0,3).forEach((l,j)=>svg.appendChild(el('text',{x:tx,y:y-(L.length>1?(L.length>2?20:9):3)+j*11.5+(p.de===p.a?8:0),'text-anchor':anc,fill:w||gd?col:'var(--ink)','font-size':10.5,'font-weight':w||gd?700:500},l)));
+    svg.appendChild(el('circle',{cx:Math.min(X[p.de],X[p.a])-(p.de===p.a?0:0)+(p.de===p.a?-16:12),cy:y+8,r:8,fill:'var(--card)',stroke:'var(--ink)'}));
+    svg.appendChild(el('text',{x:Math.min(X[p.de],X[p.a])+(p.de===p.a?-16:12),y:y+11.5,'text-anchor':'middle',fill:'var(--ink)','font-size':10,'font-weight':700},String(i+1)));
+  }
+}
+function pinta(){
+  const pan=$('#pd7l2-pan');
+  if(!pan.children.length){METS.forEach(m=>{
+    const c=document.createElement('div');c.className='pd7l2-caja';
+    c.innerHTML='<h4 class="pd7l2-tit"></h4><svg class="pd7l2-svg" role="img"></svg><div class="pd7l2-res"></div>';
+    c.querySelector('h4').textContent=m[1];c.querySelector('svg').setAttribute('aria-label','Pasos del inicio de sesión con '+m[1]);
+    c.dataset.m=m[0];pan.appendChild(c);});}
+  [...pan.children].forEach(c=>{
+    const g=G[c.dataset.m];dibuja(c.querySelector('svg'),g,k);
+    const r=c.querySelector('.pd7l2-res');
+    if(k>=g.P.length){r.className='pd7l2-res '+(g.fin==='entra'?'w':'g');r.textContent=g.fin==='entra'?'Resultado: el atacante entra a la cuenta':'Resultado: el atacante se queda sin la cuenta';}
+    else{r.className='pd7l2-res';r.textContent='Paso '+Math.min(k,g.P.length)+' de '+g.P.length;}
+  });
+  const L=largo();
+  const out=$('#pd7l2-out');out.textContent='';const sp=document.createElement('span');
+  if(k<L)sp.textContent='Paso '+k+' de '+L+'. Avanza y mira qué recibe el sitio falso en cada inicio de sesión.';
+  else{
+    const resp=$('#pd7l2-resp').value==='si';
+    sp.textContent='Con el SMS y con la aplicación, el atacante entra: el código era correcto y lo que tú puedes escribir en un sitio falso, él lo puede reenviar al real. '+(resp?'La llave de acceso resistió el sitio falso, pero el respaldo por SMS le abrió otra puerta: el atacante pide el método más débil.':'Con la llave de acceso no entra: el navegador no tiene ninguna llave para el sitio falso y no firma, y no hay nada que tú puedas escribir.');
+  }
+  out.appendChild(sp);
+  $('#pd7l2-paso').disabled=k>=L;
+}
+$('#pd7l2-paso').addEventListener('click',()=>{if(k<largo()){k++;pinta();}});
+$('#pd7l2-todo').addEventListener('click',()=>{k=largo();pinta();});
+$('#pd7l2-rs').addEventListener('click',nuevo);
+$('#pd7l2-resp').addEventListener('change',nuevo);
+nuevo();
+})();
+</script>
+</body>
+</html>

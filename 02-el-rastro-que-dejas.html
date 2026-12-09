@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El rastro que dejas · Protección de datos · Protección de datos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="el-rastro-que-dejas">
+<header class="topbar"><a class="brand" href="index.html">Protección de <b>datos</b></a><span class="eyebrow">Curso visual e interactivo · Computación</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 14</span><h1>El rastro que dejas: cookies, permisos y corredores de datos</h1><p class="lede">Cada vez que abres una página, instalas una aplicación o aceptas un aviso sin leerlo, dejas un rastro. Este capítulo sigue ese rastro: las cookies que un sitio guarda en tu navegador y las que guardan otros que ni conoces, los píxeles invisibles y la huella digital que te reconoce sin cookies, los permisos de tu teléfono, las empresas que compran y venden perfiles, la subasta de un anuncio que dura una décima de segundo y los avisos diseñados para que digas que sí. Al final sabes qué ajustar, y qué no resuelve ni el modo privado.</p></header>
+<p class="aviso-curado" role="note">El material de Computación está en proceso de curado: puede tener errores.</p>
+<section><h2>Cookies propias y de terceros, y el aviso que todos aceptamos sin leer</h2><div class="prose"><p>Imagina que entras a una tienda y la dependienta te entrega un número de ficha: «el 7F3A». Cuando vuelves mañana, le dices «soy el 7F3A» y te atiende sin preguntarte todo de nuevo: recuerda lo que mirabas, tu talla, lo que dejaste en el carrito. Esa ficha es una <b>cookie</b> (<i>cookie</i>, «galleta»): un pequeño archivo de texto que un sitio web guarda en tu navegador para reconocerte la próxima vez. La web no tiene memoria por sí sola; las cookies son la memoria.</p><p>La mayoría de las cookies son útiles y honestas. Mantienen abierta tu sesión, recuerdan el idioma y guardan lo que pusiste en el carrito. Hasta ahí, es la ficha de la tienda.</p><p>El problema empieza cuando la ficha la reparte <b>otra empresa</b>. Distingue dos tipos:</p><ul><li><b>Cookie propia</b> (<i>first-party cookie</i>): la pone el sitio que visitas, el dominio que ves en la barra de direcciones. Es la ficha de la tienda en la que estás.</li><li><b>Cookie de terceros</b> (<i>third-party cookie</i>): la pone otro dominio cuyo contenido el sitio incluye en su página: un anuncio, un botón de «Compartir», un medidor de audiencia, un mapa. Tú nunca fuiste a ese dominio, pero tu navegador le habla de todas formas y puede dejarte su propia ficha.</li></ul></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un centro comercial. Cada tienda te da su ficha: sabe lo que haces <b>dentro de ella</b>. Ahora imagina que una empresa de encuestas ha puesto un vendedor en la puerta de cada tienda y te entrega siempre <b>la misma ficha</b>, la 7F3A. Al final del día esa empresa sabe a qué tiendas fuiste, en qué orden y qué mirabas en cada una, aunque ninguna tienda sepa lo que hiciste en las otras. Eso es una cookie de terceros.</p></div><div class="prose"><p>La clave del seguimiento está en que el <b>mismo tercero aparezca en muchos sitios</b>. Mira el flujo:</p></div><figure class="fig fig-flujo" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 920 470" style="min-width:800px" role="img" aria-label="Cómo una cookie de terceros une dos visitas. Participantes: tu navegador, un sitio de noticias, una tienda y una red publicitaria que aparece en los dos sitios. Paso 1: pides la página del diario. Paso 2: el diario te la envía con un espacio para un anuncio de la red. Paso 3: tu navegador pide el anuncio a la red, que aún no te conoce. Paso 4: la red responde con el anuncio y te deja una cookie con el identificador 7F3A. Paso 5: más tarde abres la tienda. Paso 6: la tienda también incluye anuncios de la red y tu navegador le pide uno enviando la cookie 7F3A. Paso 7: la red ve el mismo identificador en los dos sitios y concluye que quien leyó el diario es quien miró las zapatillas." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f2d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f2d1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f2d1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f2d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f2d1-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">UNA COOKIE DE TERCEROS UNE DOS VISITAS</text>
+<rect x="15" y="40" width="170" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="100" y="62" class="t t-s t-b" text-anchor="middle">Tu navegador</text>
+<line x1="100" y1="78" x2="100" y2="440" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<rect x="255" y="40" width="170" height="34" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="340" y="62" class="t t-s t-b" text-anchor="middle">Diario</text>
+<line x1="340" y1="78" x2="340" y2="440" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<rect x="495" y="40" width="170" height="34" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="580" y="62" class="t t-s t-b" text-anchor="middle">Tienda</text>
+<line x1="580" y1="78" x2="580" y2="440" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<rect x="735" y="40" width="170" height="34" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="820" y="62" class="t t-s t-b" text-anchor="middle">Red publicitaria</text>
+<line x1="820" y1="78" x2="820" y2="440" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<line x1="104" y1="110" x2="336" y2="110" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#f2d1-m)"/>
+<rect x="169.2" y="85" width="101.60000000000001" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="220.0" y="98" class="t t-s" text-anchor="middle">pide la página</text>
+<line x1="336" y1="158" x2="104" y2="158" style="stroke:var(--muted);stroke-width:1.6" stroke-dasharray="5 4" marker-end="url(#f2d1-m)"/>
+<rect x="95.6" y="133" width="248.8" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="220.0" y="146" class="t t-s" text-anchor="middle">página con un espacio para un anuncio</text>
+<line x1="104" y1="206" x2="816" y2="206" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#f2d1-m)"/>
+<rect x="322.79999999999995" y="181" width="274.40000000000003" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="460.0" y="194" class="t t-s" text-anchor="middle">pide el anuncio (la red aún no te conoce)</text>
+<line x1="816" y1="254" x2="104" y2="254" style="stroke:var(--warm);stroke-width:1.6" stroke-dasharray="5 4" marker-end="url(#f2d1-w)"/>
+<rect x="351.6" y="229" width="216.8" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="460.0" y="242" class="t t-s" text-anchor="middle">anuncio + deja la cookie id=7F3A</text>
+<line x1="104" y1="302" x2="576" y2="302" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#f2d1-m)"/>
+<rect x="212.39999999999998" y="277" width="255.20000000000002" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="340.0" y="290" class="t t-s" text-anchor="middle">más tarde: pide la página de la tienda</text>
+<line x1="104" y1="350" x2="816" y2="350" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f2d1-w)"/>
+<rect x="322.79999999999995" y="325" width="274.40000000000003" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="460.0" y="338" class="t t-s" text-anchor="middle">pide el anuncio + envía la cookie id=7F3A</text>
+<circle cx="20" cy="110" r="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="20" y="114" class="t t-s t-b" text-anchor="middle">1</text>
+<circle cx="20" cy="158" r="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="20" y="162" class="t t-s t-b" text-anchor="middle">2</text>
+<circle cx="20" cy="206" r="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="20" y="210" class="t t-s t-b" text-anchor="middle">3</text>
+<circle cx="20" cy="254" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="20" y="258" class="t t-s t-b" text-anchor="middle">4</text>
+<circle cx="20" cy="302" r="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="20" y="306" class="t t-s t-b" text-anchor="middle">5</text>
+<circle cx="20" cy="350" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="20" y="354" class="t t-s t-b" text-anchor="middle">6</text>
+<rect x="500" y="392" width="380" height="44" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="690" y="410" class="t t-s t-b" text-anchor="middle">ve el mismo id en dos sitios y concluye: leyó el</text>
+<text x="690" y="424" class="t t-s t-b" text-anchor="middle">diario y miró zapatillas</text>
+<circle cx="20" cy="410" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="20" y="414" class="t t-s t-b" text-anchor="middle">7</text>
+</svg></div><figcaption><b>Cómo una cookie de terceros une dos visitas.</b> Participantes: tu navegador, un sitio de noticias, una tienda y una red publicitaria que aparece en los dos. (1) Pides la página del diario. (2) El diario te la envía con un espacio para un anuncio de la red. (3) Tu navegador pide el anuncio a la red, que aún no te conoce. (4) La red responde con el anuncio y te deja una cookie con el identificador 7F3A. (5) Más tarde abres la tienda. (6) La página de la tienda también incluye anuncios de la red y tu navegador le pide uno, enviando la cookie 7F3A. (7) La red ve el mismo identificador en los dos sitios y concluye que quien leyó el diario es quien miró las zapatillas.</figcaption></figure><div class="prose"><p>En Europa, el aviso que ves al entrar a casi cualquier sitio existe por una regla antigua: la Directiva sobre privacidad y comunicaciones electrónicas (2002/58/CE, art. 5.3) exige consentimiento para guardar o leer información en tu aparato, salvo que sea estrictamente necesaria para dar el servicio que pediste. En 2019, el Tribunal de Justicia de la Unión Europea aclaró en el caso Planet49 (C-673/17) que una casilla ya marcada de antemano <b>no es consentimiento</b>: debe ser un acto activo. De ahí vienen los avisos de cookies, y de ahí vienen también sus problemas: casi todos los aceptamos sin leer, porque el aviso nos estorba entre nosotros y lo que queríamos ver.</p><p>Los navegadores han cambiado de postura con los años. Safari y Firefox limitan las cookies de terceros por defecto (Firefox lo hizo con su «Protección total contra cookies» para todos desde 2022, dando a cada sitio su propio «frasco» de cookies separado). Google Chrome anunció durante años que las eliminaría, pero en julio de 2024 cambió de plan, y en abril de 2025 confirmó que no pondría un aviso aparte para elegir; en octubre de 2025 retiró varias de sus propuestas de reemplazo (el proyecto llamado «Privacy Sandbox»). Dicho sencillo: en Chrome las cookies de terceros siguen existiendo salvo que tú las bloquees.</p></div></section>
+<section><h2>Píxeles de seguimiento y la huella digital del navegador</h2><div class="prose"><p>Una cookie se puede borrar. Por eso los rastreadores tienen otros métodos, que no dejan nada guardado en tu aparato.</p><p>El primero es el <b>píxel de seguimiento</b> (<i>tracking pixel</i>): una imagen de un solo punto, transparente, que se incrusta en una página o en un correo. Tú no ves nada, pero para mostrarla tu navegador <b>hace una petición</b> a un servidor y le dice, sin que lo notes, quién eres (tu dirección IP (<i>Internet Protocol</i>, el número de tu conexión) y, a veces, tu cookie), qué página abriste y a qué hora. Los correos de promociones los usan para saber si abriste el mensaje, cuándo y desde dónde.</p><p>El segundo método es la <b>huella digital del navegador</b> (<i>browser fingerprinting</i>). No necesita guardar nada: se apoya en que tu navegador, al abrir una página, cuenta <b>cómo está configurado</b>. El idioma, la zona horaria, el tamaño de la pantalla, las fuentes instaladas, el modelo de tarjeta gráfica, el sistema operativo. Cada dato, solo, se parece al de muchas personas. Todos juntos son casi únicos. Es el mismo principio del <a href="01-que-son-los-datos-personales.html">capítulo 1</a>: juntar datos inofensivos identifica.</p></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 920 440" style="min-width:780px" role="img" aria-label="Dos rastros sin nada guardado en tu aparato. A la izquierda, el píxel de seguimiento: una imagen invisible de un punto pide un servidor la dirección de la página y la hora, y el servidor anota la visita. A la derecha, la huella digital: el navegador entrega siete datos de configuración (idioma, zona horaria, pantalla, fuentes, sistema, navegador y dibujo del lienzo) que, mezclados, forman un código casi único. Ninguno de los dos necesita cookies. Según el experimento de Eckersley de 2010, el 83,6 % de 470.161 navegadores tenía una huella única." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f2d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f2d2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f2d2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f2d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f2d2-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">DOS RASTROS SIN NADA GUARDADO</text>
+<rect x="20" y="44" width="400" height="380" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="220" y="72" class="t t-b" text-anchor="middle">Píxel de seguimiento</text>
+<rect x="40" y="96" width="160" height="70" rx="6" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:1.5"/>
+<text x="120" y="120" class="t t-s t-b" text-anchor="middle">Página o correo</text>
+<rect x="100" y="134" width="14" height="14" rx="2" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="120" y="158" class="t t-xs t-m" text-anchor="middle">↑ imagen de 1×1, invisible</text>
+<rect x="250" y="96" width="150" height="70" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="325" y="120" class="t t-s t-b" text-anchor="middle">Servidor del tercero</text>
+<text x="325" y="140" class="t t-s" text-anchor="middle">anota la visita</text>
+<line x1="200" y1="131" x2="248" y2="131" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f2d2-w)"/>
+<text x="224" y="120" class="t t-xs t-m" text-anchor="middle">pide</text>
+<text x="220" y="205" class="t t-s t-b" text-anchor="middle">Lo que el servidor se entera sin que veas nada:</text>
+<text x="60" y="232" class="t t-s" text-anchor="start">• la página o el correo que abriste</text>
+<text x="60" y="256" class="t t-s" text-anchor="start">• la hora y tu dirección IP</text>
+<text x="60" y="280" class="t t-s" text-anchor="start">• tu navegador y tu idioma</text>
+<text x="60" y="304" class="t t-s" text-anchor="start">• una cookie, si ya tenías una</text>
+<line x1="40" y1="340" x2="400" y2="340" style="stroke:var(--muted);stroke-width:1.6" stroke-dasharray="5 4"/>
+<text x="220" y="366" class="t t-s t-m" text-anchor="middle">Los correos de promociones lo usan para saber</text>
+<text x="220" y="381" class="t t-s t-m" text-anchor="middle">si lo abriste, cuándo y desde dónde.</text>
+<rect x="500" y="44" width="400" height="380" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="700" y="72" class="t t-b" text-anchor="middle">Huella digital del navegador</text>
+<rect x="520" y="92" width="220" height="28" rx="5" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="630" y="111" class="t t-s" text-anchor="middle">Idioma: es-419</text>
+<line x1="740" y1="106" x2="790" y2="240" style="stroke:var(--muted);stroke-width:1"/>
+<rect x="520" y="126" width="220" height="28" rx="5" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="630" y="145" class="t t-s" text-anchor="middle">Zona horaria: UTC-5</text>
+<line x1="740" y1="140" x2="790" y2="240" style="stroke:var(--muted);stroke-width:1"/>
+<rect x="520" y="160" width="220" height="28" rx="5" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="630" y="179" class="t t-s" text-anchor="middle">Pantalla: 1920×1080</text>
+<line x1="740" y1="174" x2="790" y2="240" style="stroke:var(--muted);stroke-width:1"/>
+<rect x="520" y="194" width="220" height="28" rx="5" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="630" y="213" class="t t-s" text-anchor="middle">Fuentes instaladas: 212</text>
+<line x1="740" y1="208" x2="790" y2="240" style="stroke:var(--muted);stroke-width:1"/>
+<rect x="520" y="228" width="220" height="28" rx="5" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="630" y="247" class="t t-s" text-anchor="middle">Sistema operativo y versión</text>
+<line x1="740" y1="242" x2="790" y2="240" style="stroke:var(--muted);stroke-width:1"/>
+<rect x="520" y="262" width="220" height="28" rx="5" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="630" y="281" class="t t-s" text-anchor="middle">Navegador y versión</text>
+<line x1="740" y1="276" x2="790" y2="240" style="stroke:var(--muted);stroke-width:1"/>
+<rect x="520" y="296" width="220" height="28" rx="5" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:1"/>
+<text x="630" y="315" class="t t-s" text-anchor="middle">Dibujo del lienzo (canvas)</text>
+<line x1="740" y1="310" x2="790" y2="240" style="stroke:var(--muted);stroke-width:1"/>
+<rect x="790" y="200" width="100" height="80" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="840" y="228" class="t t-s t-b" text-anchor="middle">Huella</text>
+<text x="840" y="248" class="t t-s t-mono" text-anchor="middle">9c41…e07</text>
+<text x="840" y="268" class="t t-xs t-m" text-anchor="middle">casi única</text>
+<text x="700" y="350" class="t t-s t-m" text-anchor="middle">Cada dato se parece al de muchos; todos juntos casi</text>
+<text x="700" y="365" class="t t-s t-m" text-anchor="middle">no se repiten. 83,6 % únicos en el estudio de 2010.</text>
+</svg></div><figcaption><b>Dos rastros sin nada guardado.</b> A la izquierda, el píxel: una imagen de 1×1 punto pide un servidor con la dirección de la página y la hora, y el servidor anota la visita. A la derecha, la huella: el navegador entrega siete datos de configuración (idioma, zona horaria, pantalla, fuentes, sistema, navegador, dibujo del lienzo) que, mezclados, forman un código casi único. Ninguno de los dos necesita cookies; el bloqueo de cookies no los frena.</figcaption></figure><div class="prose"><p>La cifra clásica es de 2010: el investigador Peter Eckersley, de la organización de derechos digitales Electronic Frontier Foundation (EFF), midió en un experimento con 470.161 navegadores que el <b>83,6 %</b> tenían una huella única (94,2 % entre los que tenían complementos antiguos del navegador, como Flash o Java). Los navegadores se han vuelto más parecidos entre sí desde entonces y los defensores han añadido protecciones, pero la idea sigue vigente y los rastreadores la siguen usando.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mide qué tan única es la huella de tu navegador</h3></div><p>Vas a pedirle a una herramienta pública de la EFF que analice tu navegador. No instalas nada y no necesitas registrarte.</p><ol class="steps"><li><span>Entra a <code>coveryourtracks.eff.org</code> y pulsa «Test your browser».</span></li><li><span>Espera el análisis. Mira primero el veredicto: si tu navegador bloquea anuncios de seguimiento y si bloquea píxeles invisibles.</span></li><li><span>Baja a la sección de la huella digital y anota los datos que aparecen, en particular cuántos <i>bits</i> de información entrega tu navegador y si dice que tu huella es única. Un bit es una pista de «sí o no» que reduce a la mitad el grupo de personas posibles: con unos 20 bits ya se distingue a una persona entre un millón.</span></li><li><span>Repite la prueba con otro navegador que tengas (por ejemplo, Firefox o Brave) o con una ventana de incógnito del mismo navegador, y compara.</span></li></ol><p><b>Qué observar:</b> si tu navegador es «único» o se parece a muchos, y qué cambia entre un navegador y otro. Fíjate que el modo de incógnito, por sí solo, casi no cambia la huella: borra tus cookies al cerrar, pero tu configuración sigue siendo la misma. El resultado puede variar según el aparato y la versión.</p></div></section>
+<section><h2>Los permisos del teléfono: ubicación, contactos, micrófono y cámara</h2><div class="prose"><p>El teléfono es lo más personal que cargas: sabe dónde duermes, dónde trabajas, con quién hablas y a qué hora. Una aplicación <b>no puede</b> mirar nada de eso sin tu permiso. Pero un permiso que diste a la ligera hace de la aplicación un testigo permanente.</p><p>Los permisos que más pesan:</p><ul><li><b>Ubicación</b> (<i>location</i>): una aplicación de mapas la necesita. Una de linternas o de juegos, no. La ubicación continua revela dónde vives, dónde trabajas, a qué clínica vas y a qué hora. Los dos sistemas ofrecen <b>ubicación aproximada</b> (unos cientos de metros) en vez de la precisa: úsala siempre que la aplicación no necesite saber en qué esquina estás.</li><li><b>Contactos</b> (<i>contacts</i>): una aplicación que los sube a un servidor revela nombres y teléfonos de personas que nunca aceptaron nada, tus familiares y tus colegas.</li><li><b>Micrófono y cámara</b> (<i>microphone, camera</i>): las aplicaciones de llamadas y de fotos los necesitan; casi ninguna otra. Android y iPhone muestran un punto de color en la pantalla cuando alguno está en uso, y conviene mirarlo.</li><li><b>Fotos, calendario, salud, Bluetooth</b> y la «actividad física», que algunas aplicaciones piden sin una razón clara.</li></ul><p>Los dos sistemas te dan opciones en el momento: permitir <b>solo esta vez</b>, permitir <b>mientras la usas</b> o <b>no permitir</b>. «Siempre» solo para lo imprescindible. Además cada sistema tiene un <b>identificador publicitario</b> (<i>advertising ID</i>) que las aplicaciones usan para reconocerte entre ellas; en iPhone hay que dar permiso para el «rastreo» desde 2021 (se llama <i>App Tracking Transparency</i>), y en Android puedes eliminar ese identificador en los ajustes de anuncios.</p></div><div class="practica"><div class="practica-title"><span class="tag">Práctica</span><h3>Revisa los permisos de las aplicaciones de tu teléfono</h3></div><p>Vas a mirar, sin cambiar nada todavía, quién tiene qué permiso en tu propio teléfono. Los nombres exactos de los menús cambian un poco según la marca y la versión (Android 16, iOS 26); si no encuentras uno, busca «permisos» o «privacidad» en el buscador de los ajustes.</p><ol class="steps"><li><span>En <b>Android</b>: Ajustes › Seguridad y privacidad › Privacidad › Administrador de permisos (en algunas marcas, Ajustes › Privacidad › Administrador de permisos). En <b>iPhone</b>: Ajustes › Privacidad y seguridad.</span></li><li><span>Entra a «Ubicación». Anota cuántas aplicaciones tienen el permiso y cuáles lo tienen «siempre».</span></li><li><span>Repite con «Micrófono», «Cámara» y «Contactos».</span></li><li><span>Para cada aplicación con acceso, pregúntate: ¿la necesita de verdad para lo que hace? Una de mapas, sí; una de recetas con tu ubicación, probablemente no.</span></li></ol><p>Si quieres, después de mirar: cambia los permisos de dos o tres aplicaciones que no lo necesiten a «mientras se usa» o «nunca», o a ubicación aproximada, y comprueba que la aplicación sigue funcionando.</p><p><b>Qué observar:</b> cuántas aplicaciones tienen tu ubicación o tu micrófono y cuántas lo necesitan de verdad. Es normal sorprenderse: muchas aplicaciones instaladas hace años conservan permisos que ya no usas. Si quitas un permiso y la aplicación deja de funcionar para algo esencial, siempre puedes volver a dárselo.</p></div></section>
+<section><h2>Corredores de datos: quién compra y vende perfiles</h2><div class="prose"><p>Todo lo anterior produce datos. Alguien los junta y los vende. Son los <b>corredores de datos</b> (<i>data brokers</i>): empresas que reúnen información de muchas fuentes (aplicaciones, tarjetas de fidelidad, registros públicos, páginas web, otros corredores), la combinan en <b>perfiles</b> de personas y los venden a anunciantes, aseguradoras, bancos, campañas políticas y otras empresas. Casi nunca tienes una relación directa con ellos. No les entregaste nada: les llegó por la cadena.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como un periodista que, sin entrevistarte, arma tu biografía con lo que le cuentan el panadero, el vecino y el cartero. Ninguno dijo nada grave; juntas, las piezas dicen mucho. Y luego vende la biografía.</p></div><div class="prose"><p>Un informe de la Comisión Federal de Comercio de Estados Unidos (FTC, <i>Federal Trade Commission</i>, 2014, informe «Data Brokers: A Call for Transparency and Accountability») estudió a nueve corredores de datos y encontró que siete de los nueve compartían información con otro corredor del estudio: los datos pasan de mano en mano, y es difícil seguir su pista hasta el origen. Un perfil típico incluye datos demográficos (edad, ingreso, estado civil), <b>intereses</b> deducidos (le gusta correr, busca autos usados), compras, hogar y a veces <b>inferencias de salud</b> (por ejemplo, que alguien compra productos para diabéticos).</p></div><figure class="fig fig-arquitectura" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:800px" role="img" aria-label="El viaje de un dato por los terceros. Arriba, tú. A la izquierda, lo que haces: abrir un sitio, usar una aplicación y comprar con una tarjeta de fidelidad. En el centro, la red publicitaria y el medidor de audiencia reciben cada visita; de ahí el dato pasa al corredor de datos, que lo une con registros públicos y compras para armar un perfil. A la derecha, los compradores del perfil: un anunciante, una empresa que calcula riesgo de crédito y otro corredor. De vuelta a ti llega el anuncio dirigido. En cada salto hay un tercero que tú no elegiste." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f2d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f2d3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f2d3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f2d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f2d3-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">EL VIAJE DE UN DATO POR LOS TERCEROS</text>
+<g transform="translate(480 80) scale(1.1)"><circle cx="0" cy="-9" r="7" style="fill:var(--accent)"/><path d="M-14 14a14 12 0 0 1 28 0z" style="fill:var(--accent)"/></g>
+<text x="480" y="116" class="t t-s t-b" text-anchor="middle">Tú</text>
+<rect x="20" y="160" width="200" height="60" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="120" y="186" class="t t-s" text-anchor="middle">Abres un sitio o una app</text>
+<line x1="220" y1="190" x2="290" y2="250" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f2d3-a)"/>
+<rect x="20" y="250" width="200" height="60" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="120" y="276" class="t t-s" text-anchor="middle">Compras con tarjeta de</text>
+<text x="120" y="291" class="t t-s" text-anchor="middle">fidelidad</text>
+<line x1="220" y1="280" x2="290" y2="270" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f2d3-a)"/>
+<rect x="20" y="340" width="200" height="60" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="120" y="366" class="t t-s" text-anchor="middle">Tu teléfono envía tu</text>
+<text x="120" y="381" class="t t-s" text-anchor="middle">ubicación</text>
+<line x1="220" y1="370" x2="290" y2="250" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f2d3-a)"/>
+<text x="120" y="150" class="t t-xs t-b t-m" text-anchor="middle">LO QUE HACES</text>
+<rect x="290" y="190" width="190" height="120" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="385" y="214" class="t t-b" text-anchor="middle">Red publicitaria</text>
+<text x="385" y="236" class="t t-b" text-anchor="middle">Medidor de audiencia</text>
+<text x="385" y="262" class="t t-s t-m" text-anchor="middle">reciben cada visita con tu</text>
+<text x="385" y="276" class="t t-s t-m" text-anchor="middle">identificador</text>
+<line x1="480" y1="250" x2="540" y2="250" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f2d3-w)"/>
+<rect x="540" y="190" width="170" height="120" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="625" y="218" class="t t-b" text-anchor="middle">Corredor de datos</text>
+<text x="625" y="244" class="t t-s" text-anchor="middle">une visitas, compras y</text>
+<text x="625" y="258" class="t t-s" text-anchor="middle">registros públicos en un</text>
+<text x="625" y="272" class="t t-s" text-anchor="middle">perfil</text>
+<rect x="770" y="150" width="170" height="62" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="855" y="176" class="t t-s t-b" text-anchor="middle">Anunciante</text>
+<text x="855" y="196" class="t t-xs t-m" text-anchor="middle">te muestra el anuncio</text>
+<line x1="710" y1="250" x2="770" y2="181" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f2d3-w)"/>
+<rect x="770" y="230" width="170" height="62" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="855" y="256" class="t t-s t-b" text-anchor="middle">Empresa de riesgo de crédito</text>
+<text x="855" y="276" class="t t-xs t-m" text-anchor="middle">calcula tu puntaje</text>
+<line x1="710" y1="250" x2="770" y2="261" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f2d3-w)"/>
+<rect x="770" y="310" width="170" height="62" rx="8" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="855" y="336" class="t t-s t-b" text-anchor="middle">Otro corredor</text>
+<text x="855" y="356" class="t t-xs t-m" text-anchor="middle">lo revende</text>
+<line x1="710" y1="250" x2="770" y2="341" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f2d3-w)"/>
+<text x="855" y="130" class="t t-xs t-b t-m" text-anchor="middle">COMPRADORES</text>
+<path d="M940 181 H952 V80 H522" style="stroke:var(--accent);stroke-width:1.6;fill:none" stroke-dasharray="5 4" marker-end="url(#f2d3-a)"/>
+<text x="740" y="70" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">el anuncio dirigido llega a ti</text>
+<text x="480" y="480" class="t t-s t-m" text-anchor="middle">En cada salto hay un tercero que tú no elegiste</text>
+</svg></div><figcaption><b>El viaje de un dato por los terceros.</b> Arriba, tú. A la izquierda, lo que haces: abrir un sitio, usar una aplicación, comprar con una tarjeta de fidelidad. En el centro, la red publicitaria y el medidor de audiencia reciben cada visita; de ahí el dato pasa al corredor de datos, que lo une con registros públicos y compras, y arma un perfil. A la derecha, los compradores: un anunciante, una empresa que calcula riesgo de crédito y otro corredor. De vuelta a ti llega el anuncio dirigido. En cada salto hay un tercero que tú no elegiste.</figcaption></figure><div class="prose"><p>Las leyes han empezado a poner orden. En el Reglamento General de Protección de Datos de la Unión Europea (RGPD, <i>General Data Protection Regulation</i>, GDPR) tienes derecho a saber qué datos tiene una empresa sobre ti y a pedirle que los borre (los verás en el <a href="10-tus-derechos.html">capítulo 10</a>). En California, la ley de borrado de datos (<i>Delete Act</i>) creó una plataforma única (DROP, <i>Delete Request and Opt-out Platform</i>) donde un residente pide una sola vez que <b>todos</b> los corredores registrados borren sus datos, y desde el 1 de agosto de 2026 los corredores deben procesar esas solicitudes. Es un ejemplo de hacia dónde van las leyes, no algo que aplique en todas partes; cada país tiene la suya, como verás en el <a href="11-leyes-en-el-mundo-y-la-region.html">capítulo 11</a>.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un día de navegación simulado: visita cinco sitios y mira qué terceros reciben cada visita y qué perfil arman de ti</h3></div><p class="hint">Visita cinco sitios de ejemplo, uno por uno (un diario, una tienda de ropa deportiva, un sitio de recetas, la página de vacunación de la clínica y un sitio de mapas) y mira qué terceros reciben cada visita. Cambia la protección de tu navegador: sin protección, con cookies de terceros bloqueadas (como en Firefox y Safari por defecto) o con un bloqueador de rastreadores. Sin protección, la red publicitaria recibe 4 visitas y las une; el medidor de audiencia, 4; el botón de red social, 2; y el corredor de datos recibe el perfil armado por la red. Con cookies bloqueadas, el medidor y el botón ya no te unen, pero la red publicitaria sigue haciéndolo por la huella digital. Con el bloqueador, ningún tercero recibe nada.</p><style>
+[id="02-lab-1"] .pd2l1-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+[id="02-lab-1"] .pd2l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 6px}
+[id="02-lab-1"] .pd2l1-sv{overflow-x:auto;max-width:100%}
+[id="02-lab-1"] svg.pd2l1-svg{display:block;width:100%;min-width:620px;height:auto;font-family:var(--f-display)}
+[id="02-lab-1"] .pd2l1-tx{fill:var(--ink);font:600 11.5px var(--f-display)}
+[id="02-lab-1"] .pd2l1-ts{fill:var(--muted);font:500 10px var(--f-display)}
+[id="02-lab-1"] .pd2l1-nodo{fill:var(--card);stroke:var(--line);stroke-width:1.3}
+[id="02-lab-1"] .pd2l1-nodo.vis{fill:var(--accent-soft);stroke:var(--accent)}
+[id="02-lab-1"] .pd2l1-nodo.ter{fill:var(--paper)}
+[id="02-lab-1"] .pd2l1-nodo.uni{fill:var(--warm-soft);stroke:var(--warm)}
+[id="02-lab-1"] .pd2l1-nodo.bloq{opacity:.45}
+[id="02-lab-1"] .pd2l1-l{fill:none;stroke-width:1.8}
+[id="02-lab-1"] .pd2l1-l.rec{stroke:var(--muted);stroke-dasharray:5 4}
+[id="02-lab-1"] .pd2l1-l.uni{stroke:var(--warm)}
+[id="02-lab-1"] .pd2l1-l.bloq{stroke:var(--good);stroke-dasharray:2 4}
+[id="02-lab-1"] .pd2l1-tarj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px;align-items:start}
+[id="02-lab-1"] .pd2l1-tarj h4{margin:0 0 2px;font:700 .85rem var(--f-display)}
+[id="02-lab-1"] .pd2l1-tarj .sub{font:600 .72rem var(--f-mono);color:var(--muted);display:block;margin-bottom:6px}
+[id="02-lab-1"] .pd2l1-tarj ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font:500 .78rem var(--f-display)}
+[id="02-lab-1"] .pd2l1-tarj li{padding:3px 7px;border-radius:6px;background:var(--warm-soft)}
+[id="02-lab-1"] .pd2l1-tarj li.s{border-left:3px solid var(--warm);font-weight:700}
+[id="02-lab-1"] .pd2l1-tarj li.vacio{background:var(--paper);color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Protección de tu navegador
+    <select id="pd2l1-modo">
+      <option value="0" selected>Sin protección (aceptas todo)</option>
+      <option value="1">Cookies de terceros bloqueadas (como Firefox y Safari)</option>
+      <option value="2">Bloqueador de rastreadores (uBlock Origin y similares)</option>
+    </select>
+  </label>
+</div>
+<div class="btns" role="group" aria-label="Control de las visitas">
+  <button type="button" class="primary" id="pd2l1-paso">Visitar el siguiente sitio</button>
+  <button type="button" id="pd2l1-todo">Visitar los cinco</button>
+  <button type="button" id="pd2l1-rs">Reiniciar</button>
+</div>
+<div class="pd2l1-caja" style="margin-top:12px"><span class="pd2l1-rot">Tú visitas (izquierda) y los terceros reciben (derecha)</span><div class="pd2l1-sv"><svg id="pd2l1-svg" class="pd2l1-svg" viewBox="0 0 800 340" role="img" aria-label="Cinco sitios que visitas a la izquierda y cuatro terceros a la derecha, con líneas que muestran qué tercero recibe cada visita y si puede unirlas"></svg></div></div>
+<div class="legend" style="margin-top:8px"><span><i style="background:var(--warm)"></i>el tercero te reconoce y une la visita a tu perfil</span><span><i style="background:var(--muted)"></i>recibe la visita pero no te une con las otras</span><span><i style="background:var(--good)"></i>bloqueado: no recibe nada</span></div>
+<div class="pd2l1-tarj" id="pd2l1-tarj"></div>
+<div class="readout texto" id="pd2l1-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Simulación guionada, sin red: los sitios y los terceros son ficticios (dominios .example). Se supone que la red publicitaria además de la cookie usa tu huella digital, y que el corredor de datos compra los perfiles de la red.</p></div></section>
+<section><h2>Publicidad dirigida: cómo se decide qué anuncio ves</h2><div class="prose"><p>Cuando ves un anuncio de zapatillas justo después de mirar zapatillas, no es casualidad ni telepatía: es el último paso de una cadena. Hay dos formas de decidir qué anuncio mostrarte:</p><ul><li><b>Publicidad contextual</b> (<i>contextual advertising</i>): el anuncio depende de <b>lo que estás leyendo ahora</b>. En una página de recetas, anuncios de cocina. No necesita saber quién eres.</li><li><b>Publicidad conductual</b> o <b>dirigida</b> (<i>behavioral advertising</i>): el anuncio depende de <b>lo que hiciste antes</b>, en muchos sitios, unido en un perfil. Necesita reconocerte.</li></ul><p>La dirigida funciona con una subasta que ocurre <b>mientras carga la página</b>. Se llama <b>subasta en tiempo real</b> (<i>real-time bidding</i>, RTB):</p></div><figure class="fig fig-flujo" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 920 470" style="min-width:800px" role="img" aria-label="Una subasta de anuncios en una décima de segundo. Participantes: tú, el sitio que abres, la bolsa de anuncios y los anunciantes que pujan. Paso 1: abres la página. Paso 2: el sitio avisa a la bolsa que hay un espacio libre y le pasa lo que sabe de ti: identificador, ubicación aproximada, página e intereses. Paso 3: la bolsa envía esa información a muchos anunciantes a la vez. Paso 4: cada anunciante decide cuánto ofrece. Paso 5: la bolsa elige la oferta más alta. Paso 6: se carga el anuncio ganador en tu pantalla. Los que no ganan también recibieron tus datos." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f2d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f2d4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f2d4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f2d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f2d4-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">UNA SUBASTA DE ANUNCIOS EN UNA DÉCIMA DE SEGUNDO</text>
+<rect x="15" y="40" width="170" height="34" rx="6" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="100" y="62" class="t t-s t-b" text-anchor="middle">Tú</text>
+<line x1="100" y1="78" x2="100" y2="440" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<rect x="245" y="40" width="170" height="34" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="330" y="62" class="t t-s t-b" text-anchor="middle">Sitio que abres</text>
+<line x1="330" y1="78" x2="330" y2="440" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<rect x="485" y="40" width="170" height="34" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="570" y="62" class="t t-s t-b" text-anchor="middle">Bolsa de anuncios</text>
+<line x1="570" y1="78" x2="570" y2="440" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<rect x="725" y="40" width="170" height="34" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="810" y="62" class="t t-s t-b" text-anchor="middle">Anunciantes</text>
+<line x1="810" y1="78" x2="810" y2="440" style="stroke:var(--muted);stroke-width:1.2" stroke-dasharray="5 4"/>
+<line x1="104" y1="110" x2="326" y2="110" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f2d4-a)"/>
+<rect x="161.0" y="85" width="108.0" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="215.0" y="98" class="t t-s" text-anchor="middle">abres la página</text>
+<circle cx="20" cy="110" r="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="20" y="114" class="t t-s t-b" text-anchor="middle">1</text>
+<line x1="334" y1="156" x2="566" y2="156" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f2d4-w)"/>
+<rect x="338.4" y="131" width="223.20000000000002" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="450.0" y="144" class="t t-s" text-anchor="middle">espacio libre + lo que sabe de ti</text>
+<circle cx="20" cy="156" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="20" y="160" class="t t-s t-b" text-anchor="middle">2</text>
+<line x1="574" y1="202" x2="806" y2="202" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#f2d4-w)"/>
+<rect x="559.2" y="177" width="261.6" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="690.0" y="190" class="t t-s" text-anchor="middle">tus datos a muchos anunciantes a la vez</text>
+<circle cx="20" cy="202" r="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="20" y="206" class="t t-s t-b" text-anchor="middle">3</text>
+<line x1="806" y1="248" x2="574" y2="248" style="stroke:var(--muted);stroke-width:1.6" stroke-dasharray="5 4" marker-end="url(#f2d4-m)"/>
+<rect x="591.2" y="223" width="197.60000000000002" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="690.0" y="236" class="t t-s" text-anchor="middle">cada uno puja según tu perfil</text>
+<circle cx="20" cy="248" r="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="20" y="252" class="t t-s t-b" text-anchor="middle">4</text>
+<line x1="566" y1="294" x2="334" y2="294" style="stroke:var(--muted);stroke-width:1.6" stroke-dasharray="5 4" marker-end="url(#f2d4-m)"/>
+<rect x="370.4" y="269" width="159.20000000000002" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="450.0" y="282" class="t t-s" text-anchor="middle">gana la oferta más alta</text>
+<circle cx="20" cy="294" r="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="20" y="298" class="t t-s t-b" text-anchor="middle">5</text>
+<line x1="326" y1="340" x2="104" y2="340" style="stroke:var(--accent);stroke-width:1.6" stroke-dasharray="5 4" marker-end="url(#f2d4-a)"/>
+<rect x="122.6" y="315" width="184.8" height="18" rx="4" class="caja" style="fill:var(--paper);stroke:var(--line);stroke-width:0.8"/>
+<text x="215.0" y="328" class="t t-s" text-anchor="middle">se carga el anuncio ganador</text>
+<circle cx="20" cy="340" r="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5"/>
+<text x="20" y="344" class="t t-s t-b" text-anchor="middle">6</text>
+<rect x="20" y="400" width="880" height="50" rx="6" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="460" y="420" class="t t-s t-b" text-anchor="middle">Los anunciantes que no ganan también recibieron tus datos. Todo el recorrido dura, más o menos, una</text>
+<text x="460" y="435" class="t t-s t-b" text-anchor="middle">décima de segundo.</text>
+</svg></div><figcaption><b>Una subasta de anuncios en una décima de segundo.</b> Participantes: tú, el sitio que abres, la bolsa de anuncios (donde se subasta el espacio) y los anunciantes que pujan. (1) Abres la página. (2) El sitio avisa a la bolsa de anuncios que hay un espacio libre y le pasa lo que sabe de ti: tu identificador, tu ubicación aproximada, la página y tus intereses. (3) La bolsa envía esa información a muchos anunciantes a la vez. (4) Cada anunciante decide cuánto ofrece según el perfil. (5) La bolsa elige la oferta más alta. (6) Se carga el anuncio ganador en tu pantalla. Todo ocurre antes de que termines de leer el título. Los que no ganan también recibieron tus datos.</figcaption></figure><div class="prose"><p>Fíjate en el detalle que importa: en el paso 3, tus datos se envían a <b>muchos</b> participantes, y la mayoría <b>no gana</b> la subasta, pero ya los recibió. Un informe de 2022 del Consejo Irlandés para las Libertades Civiles (ICCL, <i>Irish Council for Civil Liberties</i>) calculó que en Europa la subasta publicitaria expone los datos de una persona unas 376 veces al día, en promedio. Esa es una de las razones por las que los reguladores europeos miran con lupa este mercado.</p><p>Las plataformas han cambiado reglas con los años: en 2021, Apple obligó a las aplicaciones de iPhone a pedir permiso para el rastreo entre aplicaciones. Es un ejemplo de que un permiso bien diseñado cambia el mercado. Pero la regla principal sigue siendo la del título del capítulo: si no pagas por el servicio, tus datos suelen ser parte del precio.</p></div></section>
+<section><h2>Patrones oscuros: el botón grande de «Aceptar todo»</h2><div class="prose"><p>Un aviso de cookies honesto debería permitir elegir con la misma facilidad con la que permite aceptar. Muchos no lo hacen. Los <b>patrones oscuros</b> (<i>dark patterns</i>, o <b>diseño engañoso</b>, <i>deceptive design</i>) son trucos de diseño que empujan al usuario a decidir en contra de su interés. En los avisos de cookies, los más comunes son:</p><ul><li><b>Botón asimétrico:</b> «Aceptar todo» grande y de color; «Rechazar» pequeño, gris, o ausente.</li><li><b>Rechazo escondido:</b> para aceptar hace falta un clic; para rechazar, cinco, a través de menús.</li><li><b>Casillas marcadas de antemano:</b> todo activado, y tú debes ir apagando uno por uno (el caso Planet49 ya dijo que esto no es consentimiento).</li><li><b>«Interés legítimo» aparte</b> (<i>legitimate interest</i>, una de las bases legales del RGPD: la empresa puede usar tus datos sin pedirte consentimiento si dice que lo necesita, aunque tú puedes oponerte; lo verás en el <a href="09-principios-de-la-proteccion-de-datos.html">capítulo 9</a>): una segunda lista de usos que sigue activada aunque rechazaste la primera.</li><li><b>Lenguaje confuso o culpabilizador:</b> «Sí, quiero una experiencia mejor» frente a «No, prefiero perder ventajas».</li></ul></div><figure class="fig fig-comparacion" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 920 460" style="min-width:800px" role="img" aria-label="Dos avisos de cookies, dos costos de decir que no. A la izquierda, un aviso honesto con tres botones del mismo tamaño: Aceptar todo, Rechazar todo y Elegir. Rechazar cuesta 1 clic, igual que aceptar. A la derecha, un aviso con patrones oscuros: un botón grande de Aceptar todo y un enlace pequeño de Más opciones. Para rechazar de verdad hay que dar cinco clics: abrir las opciones, desactivar los ocho usos de la primera lista, abrir la pestaña del interés legítimo, oponerse a los seis usos de la segunda y guardar. Aceptar cuesta 1 clic." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f2d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f2d5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f2d5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f2d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f2d5-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">DOS AVISOS, DOS COSTOS DE DECIR QUE NO</text>
+<rect x="20" y="44" width="420" height="320" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="230" y="72" class="t t-b" text-anchor="middle">Aviso honesto</text>
+<text x="230" y="100" class="t t-s" text-anchor="middle">Usamos cookies para medir visitas y mostrar</text>
+<text x="230" y="115" class="t t-s" text-anchor="middle">anuncios. Tú decides.</text>
+<rect x="40" y="150" width="124" height="40" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="102" y="175" class="t t-s t-b" text-anchor="middle">Aceptar todo</text>
+<rect x="174" y="150" width="124" height="40" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="236" y="175" class="t t-s t-b" text-anchor="middle">Rechazar todo</text>
+<rect x="308" y="150" width="124" height="40" rx="6" class="caja" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<text x="370" y="175" class="t t-s t-b" text-anchor="middle">Elegir</text>
+<text x="230" y="232" class="t t-b" text-anchor="middle">Aceptar: 1 clic</text>
+<text x="230" y="258" class="t t-b" text-anchor="middle" style="fill:var(--good)">Rechazar: 1 clic</text>
+<text x="230" y="300" class="t t-s t-m" text-anchor="middle">Los dos caminos cuestan lo mismo y los botones</text>
+<text x="230" y="315" class="t t-s t-m" text-anchor="middle">pesan lo mismo.</text>
+<rect x="480" y="44" width="420" height="320" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="690" y="72" class="t t-b" text-anchor="middle">Aviso con patrones oscuros</text>
+<text x="690" y="100" class="t t-s" text-anchor="middle">Tu privacidad nos importa. Para ofrecerte una</text>
+<text x="690" y="115" class="t t-s" text-anchor="middle">mejor experiencia…</text>
+<rect x="500" y="135" width="380" height="56" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5"/>
+<text x="690" y="169" class="t t-b" text-anchor="middle">¡ACEPTAR TODO Y CONTINUAR!</text>
+<text x="690" y="218" class="t t-xs t-m" text-anchor="middle">más opciones</text>
+<line x1="646" y1="222" x2="734" y2="222" style="stroke:var(--muted);stroke-width:1"/>
+<text x="690" y="252" class="t t-b" text-anchor="middle">Aceptar: 1 clic</text>
+<text x="690" y="278" class="t t-b" text-anchor="middle" style="fill:var(--warm)">Rechazar de verdad: 5 clics</text>
+<text x="690" y="312" class="t t-s t-m" text-anchor="middle">Abrir opciones · apagar 8 usos · pestaña interés</text>
+<text x="690" y="327" class="t t-s t-m" text-anchor="middle">legítimo · oponerse a 6 · guardar</text>
+<text x="460" y="400" class="t t-s t-b" text-anchor="middle">Un consentimiento libre exige que rechazar sea tan fácil como aceptar.</text>
+<text x="460" y="424" class="t t-s t-m" text-anchor="middle">En 2022 la autoridad francesa multó a Google (150 millones de euros) y a Facebook (60 millones) por esto.</text>
+</svg></div><figcaption><b>Dos avisos de cookies, dos costos de decir que no.</b> A la izquierda, un aviso honesto: tres botones del mismo tamaño (Aceptar todo, Rechazar todo, Elegir). Rechazar cuesta 1 clic, igual que aceptar. A la derecha, un aviso con patrones oscuros: un botón grande de «Aceptar todo» y un enlace pequeño de «Más opciones». Para rechazar de verdad hay que pasar por cinco clics: abrir las opciones, desactivar los ocho usos de la primera lista, abrir la pestaña del interés legítimo, oponerse a los seis usos de la segunda y guardar. Aceptar cuesta 1 clic.</figcaption></figure><div class="prose"><p>Esto no es solo una molestia: es motivo de sanciones. En enero de 2022, la autoridad francesa de protección de datos (CNIL, <i>Commission Nationale de l'Informatique et des Libertés</i>) multó a Google con 150 millones de euros y a Facebook con 60 millones porque, en sus sitios, <b>rechazar las cookies era más difícil que aceptarlas</b>: aceptar costaba un clic y rechazar, varios. El Comité Europeo de Protección de Datos, que reúne a las autoridades de los países de la Unión, publicó en 2023 la versión final de sus directrices sobre diseño engañoso, con una lista de estos patrones. Pruébalos tú mismo:</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dos avisos de cookies, uno honesto y uno con patrones oscuros: mira cuántos clics cuesta rechazar en cada uno</h3></div><p class="hint">Intenta rechazar todo en cada aviso. El de la izquierda es honesto: rechazar cuesta 1 clic. El de la derecha usa patrones oscuros: aceptar cuesta 1 clic, pero rechazar de verdad exige 5 (más opciones, desactivar todos los usos de la primera lista, pestaña del interés legítimo, oponerse a todos y guardar). Cuenta tus clics, mira cuántos usos de tus datos quedan activos al final y pulsa «Mostrar los trucos» para ver señalados los patrones oscuros del aviso de la derecha.</p><style>
+[id="02-lab-2"] .pd2l2-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="02-lab-2"] .pd2l2-av{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;min-width:0;display:grid;gap:8px}
+[id="02-lab-2"] .pd2l2-av h4{margin:0;font:700 .9rem var(--f-display)}
+[id="02-lab-2"] .pd2l2-av.honesto{border-color:var(--good)}
+[id="02-lab-2"] .pd2l2-av.oscuro{border-color:var(--warm)}
+[id="02-lab-2"] .pd2l2-ban{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 12px;display:grid;gap:8px;font:500 .84rem var(--f-display);min-height:170px;align-content:start}
+[id="02-lab-2"] .pd2l2-ban p{margin:0}
+[id="02-lab-2"] .pd2l2-fila{display:flex;flex-wrap:wrap;gap:6px}
+[id="02-lab-2"] .pd2l2-fila button{flex:1 1 90px}
+[id="02-lab-2"] .pd2l2-gr{font-size:1rem;padding:14px 16px;width:100%;background:var(--accent);color:var(--card);border-color:var(--accent)}
+[id="02-lab-2"] .pd2l2-en{background:none;border:0;padding:2px;color:var(--muted);font:500 .7rem var(--f-display);text-decoration:underline;cursor:pointer;justify-self:start}
+[id="02-lab-2"] .pd2l2-tg{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line);font:500 .78rem var(--f-display)}
+[id="02-lab-2"] .pd2l2-tg button{padding:2px 10px;font-size:.72rem;min-width:46px}
+[id="02-lab-2"] .pd2l2-lista{max-height:170px;overflow:auto}
+[id="02-lab-2"] .pd2l2-pest{display:flex;gap:4px}
+[id="02-lab-2"] .pd2l2-pest button{font-size:.72rem;padding:4px 8px}
+[id="02-lab-2"] .pd2l2-cu{font:700 .8rem var(--f-mono);color:var(--muted)}
+[id="02-lab-2"] .pd2l2-marca{display:none;font:600 .72rem var(--f-display);color:var(--warm);background:var(--warm-soft);border-radius:6px;padding:3px 8px}
+[id="02-lab-2"].trucos .pd2l2-marca{display:block}
+[id="02-lab-2"].trucos .pd2l2-gr{outline:3px dashed var(--warm);outline-offset:2px}
+[id="02-lab-2"].trucos .pd2l2-en{outline:2px dashed var(--warm)}
+[id="02-lab-2"] .pd2l2-res{border-left:4px solid var(--accent);background:var(--accent-soft);padding:8px 10px;border-radius:0 8px 8px 0;font:500 .82rem var(--f-display)}
+[id="02-lab-2"] .pd2l2-res.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="02-lab-2"] .pd2l2-res.bien{border-color:var(--good);background:var(--good-soft)}
+</style>
+<div class="btns" role="group" aria-label="Control">
+  <button type="button" id="pd2l2-trucos" aria-pressed="false">Mostrar los trucos</button>
+  <button type="button" class="primary" id="pd2l2-rs">Reiniciar los dos avisos</button>
+</div>
+<div class="pd2l2-par" style="margin-top:10px">
+  <div class="pd2l2-av honesto"><h4>Aviso 1 (honesto)</h4><div class="pd2l2-ban" id="pd2l2-b1"></div><div class="pd2l2-cu" id="pd2l2-c1" aria-live="polite"></div><div id="pd2l2-r1"></div></div>
+  <div class="pd2l2-av oscuro"><h4>Aviso 2 (el sitio de al lado)</h4><div class="pd2l2-ban" id="pd2l2-b2"></div><div class="pd2l2-cu" id="pd2l2-c2" aria-live="polite"></div><div id="pd2l2-r2"></div></div>
+</div>
+<div class="readout texto" id="pd2l2-out" aria-live="polite"><span>Cargando…</span></div>
+<p class="hint">Tu tarea: rechazar todo en cada aviso. El contador cuenta cada clic que das hasta decidir. Para aceptar todo basta 1 clic en los dos. Para rechazar: 1 clic en el aviso 1 y, como mínimo, 5 en el aviso 2 (más opciones, desactivar todos, pestaña de interés legítimo, oponerse a todos y guardar). Es una simulación: no se guarda nada.</p></div></section>
+<section><h2>Lo que puedes ajustar: navegador, buscador, permisos y modo privado (y lo que el modo privado no hace)</h2><div class="prose"><p>La buena noticia es que puedes reducir bastante el rastro con unos pocos ajustes, que toman minutos:</p><ul><li><b>El navegador.</b> Elige uno que proteja por defecto (Firefox, Brave, Safari) o ajusta el tuyo: en Chrome, Ajustes › Privacidad y seguridad › Cookies de terceros › Bloquear cookies de terceros. Activa la protección contra rastreo. Un <b>bloqueador de contenido</b> (<i>content blocker</i>, como uBlock Origin) detiene la petición al tercero antes de que ocurra, y eso frena también píxeles y huellas.</li><li><b>Una señal para decir «no me vendas»:</b> el <b>control global de privacidad</b> (<i>Global Privacy Control</i>, GPC) es una opción del navegador que envía en cada visita un aviso de que no quieres que vendan o compartan tus datos. Algunas leyes, como las de California, obligan a los sitios a respetarla.</li><li><b>El buscador.</b> Los buscadores que no guardan un perfil por ti (DuckDuckGo, Brave Search, Startpage) reducen lo que se sabe de lo que buscas; los grandes tienen controles de actividad que puedes pausar o borrar.</li><li><b>Los permisos del teléfono,</b> como acabas de ver, y el identificador publicitario.</li><li><b>Cuentas:</b> salir de la cuenta del navegador o del buscador cuando no la necesitas, para que lo que haces no se asocie a tu nombre.</li><li><b>El modo privado</b> (<i>private mode</i>, también «incógnito»). Es el ajuste más malentendido, así que mira qué hace y qué no:</li></ul></div><figure class="fig fig-comparacion" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 920 440" style="min-width:780px" role="img" aria-label="Lo que el modo privado hace y lo que no hace. A la izquierda, lo que sí hace: no guarda en tu aparato el historial, las cookies ni lo que escribiste en formularios al cerrar la ventana, y empieza cada sesión sin tus cookies. A la derecha, lo que no hace: tu proveedor de internet y quien administra la red del trabajo o de la escuela siguen viendo a qué sitios entras; el sitio que visitas sigue viendo tu dirección IP y tu huella; si inicias sesión en una cuenta, esa cuenta te reconoce; y lo que descargas se queda en tu aparato." xmlns="http://www.w3.org/2000/svg"><defs><marker id="f2d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="f2d6-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="f2d6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="f2d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="f2d6-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">LO QUE EL MODO PRIVADO HACE Y LO QUE NO HACE</text>
+<rect x="20" y="44" width="420" height="370" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="230" y="74" class="t t-b" text-anchor="middle" style="fill:var(--good)">Sí hace</text>
+<text x="44" y="118" class="t t-b" text-anchor="start" style="fill:var(--good)">✔</text>
+<text x="70" y="118" class="t t-s" text-anchor="start">No guarda tu historial en este aparato</text>
+<text x="44" y="174" class="t t-b" text-anchor="start" style="fill:var(--good)">✔</text>
+<text x="70" y="174" class="t t-s" text-anchor="start">Borra las cookies al cerrar la ventana</text>
+<text x="44" y="230" class="t t-b" text-anchor="start" style="fill:var(--good)">✔</text>
+<text x="70" y="230" class="t t-s" text-anchor="start">No recuerda lo que escribiste en formularios</text>
+<text x="44" y="286" class="t t-b" text-anchor="start" style="fill:var(--good)">✔</text>
+<text x="70" y="286" class="t t-s" text-anchor="start">Empieza la sesión sin tus cookies</text>
+<g transform="translate(200 335) scale(1.2)"><path d="M5 11V7a6 6 0 0 1 12 0v4" style="fill:none;stroke:var(--good);stroke-width:2.2"/><rect x="1" y="11" width="20" height="14" rx="3" style="fill:var(--good)"/><circle cx="11" cy="18" r="2" style="fill:var(--card)"/></g>
+<text x="230" y="392" class="t t-s t-b" text-anchor="middle">Te protege de quien comparte tu aparato</text>
+<rect x="480" y="44" width="420" height="370" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="690" y="74" class="t t-b" text-anchor="middle" style="fill:var(--warm)">No hace</text>
+<text x="504" y="118" class="t t-b" text-anchor="start" style="fill:var(--warm)">✘</text>
+<text x="530" y="118" class="t t-s" text-anchor="start">Tu proveedor de internet y la red del trabajo</text>
+<text x="530" y="133" class="t t-s" text-anchor="start">siguen viendo a qué sitios entras</text>
+<text x="504" y="174" class="t t-b" text-anchor="start" style="fill:var(--warm)">✘</text>
+<text x="530" y="174" class="t t-s" text-anchor="start">El sitio ve tu dirección IP y tu huella</text>
+<text x="504" y="230" class="t t-b" text-anchor="start" style="fill:var(--warm)">✘</text>
+<text x="530" y="230" class="t t-s" text-anchor="start">Si inicias sesión, la cuenta te reconoce</text>
+<text x="504" y="286" class="t t-b" text-anchor="start" style="fill:var(--warm)">✘</text>
+<text x="530" y="286" class="t t-s" text-anchor="start">Lo que descargas se queda en tu aparato</text>
+<text x="690" y="392" class="t t-s t-b" text-anchor="middle">No te oculta de la red ni del sitio</text>
+</svg></div><figcaption><b>Lo que el modo privado hace y lo que no hace.</b> A la izquierda, lo que sí hace: no guarda en tu aparato el historial, las cookies ni lo que escribiste en formularios cuando cierras la ventana, y empieza cada sesión sin tus cookies. A la derecha, lo que no hace: tu proveedor de internet y, si usas una red de trabajo o de la escuela, quien la administra siguen viendo a qué sitios entras; el sitio que visitas sigue viendo tu dirección IP y tu huella; si inicias sesión en una cuenta, esa cuenta te reconoce; y lo que descargas se queda en tu aparato.</figcaption></figure><div class="prose"><p>En resumen: el modo privado protege tu privacidad <b>frente a quien comparte tu computador</b>, no frente a la red ni a los sitios. Si compartes un equipo y no quieres que el siguiente vea tu historial, sirve. Para lo demás, necesitas los otros ajustes.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Cuenta las cookies de terceros de un sitio que uses</h3></div><p>Vas a abrir las herramientas del navegador para ver con tus propios ojos qué cookies guarda un sitio. No cambia nada ni envía datos a nadie.</p><ol class="steps"><li><span>Abre un sitio que uses con frecuencia (un diario o una tienda) y acepta o rechaza el aviso como siempre.</span></li><li><span>Abre las herramientas del navegador: pulsa F12, o Ctrl+Mayús+I en Windows y Linux, o Cmd+Opción+I en macOS.</span></li><li><span>En <b>Chrome o Edge</b>, ve a la pestaña «Aplicación» (<i>Application</i>) y, a la izquierda, a Almacenamiento › Cookies. En <b>Firefox</b>, a la pestaña «Almacenamiento» (<i>Storage</i>) › Cookies.</span></li><li><span>Verás una lista de dominios. Anota cuántos son distintos del dominio del sitio que visitas (el que ves en la barra de direcciones).</span></li><li><span>Repite en otro sitio, o con otro navegador, y compara.</span></li></ol><p><b>Qué observar:</b> cuántas cookies son de dominios distintos al del sitio, y de qué tipo de empresas parecen ser (anuncios, medición, redes sociales). El número varía mucho de un sitio a otro y de un navegador a otro: uno que bloquea terceros por defecto mostrará muchas menos.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p>Casi todo lo que haces en internet y en tu teléfono deja un rastro: <b>cookies</b> propias y de terceros, <b>píxeles</b> que avisan de una visita, <b>huellas</b> que te reconocen sin guardar nada y <b>permisos</b> que tú diste. Ese rastro alimenta a los <b>corredores de datos</b> y a la <b>publicidad dirigida</b>, que se decide en una subasta en una décima de segundo. Muchos avisos de cookies usan <b>patrones oscuros</b> para que aceptes. Tú puedes recortar el rastro con ajustes del navegador, un bloqueador, permisos más estrictos y el identificador publicitario apagado, y recordar que el modo privado no te oculta de la red ni del sitio. La regla práctica: si no pagas por el servicio, tus datos suelen ser parte del precio; revisa permisos y terceros.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre una cookie propia y una de terceros?</summary><p>La propia la pone el sitio que visitas; la de terceros la pone otro dominio cuyo contenido el sitio incrusta (un anuncio, un botón). La de terceros puede aparecer en muchos sitios, y por eso une visitas.</p></details><details><summary>¿Por qué bloquear las cookies de terceros no basta para que no te reconozcan?</summary><p>Porque hay otros métodos que no usan cookies: la huella digital del navegador (tu configuración), la dirección IP y los píxeles. Bloquear solo cookies deja esos caminos abiertos.</p></details><details><summary>¿Qué es un píxel de seguimiento y qué sabe quien lo recibe?</summary><p>Una imagen invisible incrustada en una página o un correo. Al cargarla, el servidor registra que alguien abrió esa página o correo, la hora, la IP y, a veces, una cookie.</p></details><details><summary>¿Para qué sirve el permiso de ubicación aproximada?</summary><p>Para darle a una aplicación solo una zona de unos cientos de metros en vez de tu posición exacta: sirve para clima o noticias locales sin revelar en qué esquina estás.</p></details><details><summary>¿Por qué un aviso con «Aceptar todo» grande y «Rechazar» escondido es un problema legal y no solo de diseño?</summary><p>Porque el consentimiento debe ser libre y rechazar debe ser tan fácil como aceptar. En 2022 la autoridad francesa multó a Google y a Facebook por ello.</p></details><details><summary>¿Qué protege el modo privado y qué no?</summary><p>Protege frente a quien comparte tu aparato (no guarda historial ni cookies al cerrar). No oculta tu IP ni tu actividad ante el sitio, tu proveedor de internet o la red de tu trabajo, ni te desconecta de las cuentas en las que iniciaste sesión.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el <i>canvas fingerprinting</i> y por qué el dibujo de una imagen invisible puede servir para reconocer a un navegador?<small>Pista: busca «canvas fingerprinting explicado».</small></li><li>¿Cómo hace Firefox para dar a cada sitio su propio «frasco» de cookies y qué problemas rompe?<small>Pista: busca «Total Cookie Protection partición de cookies».</small></li><li>¿Qué diferencia hay entre «consentimiento» e «interés legítimo» como base para usar tus datos en publicidad?<small>Pista: busca «RGPD artículo 6 interés legítimo publicidad».</small></li><li>¿Qué son los SDK (<i>software development kits</i>, kits de desarrollo) de terceros dentro de una aplicación móvil y qué datos pueden recoger?<small>Pista: busca «SDK de terceros aplicaciones privacidad».</small></li><li>¿Qué leyes o autoridades de tu país regulan las cookies y los avisos de rastreo?<small>Pista: busca el nombre de tu país y «autoridad de protección de datos cookies».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener">Cover Your Tracks (EFF) <small>la prueba pública de tu huella digital, en inglés</small></a><a class="vid" href="https://www.eff.org/deeplinks/2010/05/every-browser-unique-results-fom-panopticlick" target="_blank" rel="noopener">Eckersley: «How Unique Is Your Web Browser?» (EFF, 2010) <small>el estudio clásico de la huella del navegador, en inglés</small></a><a class="vid" href="https://privacyrights.org/resources-tools/advocacy/ftcs-data-broker-report-what-does-it-mean-you" target="_blank" rel="noopener">Privacy Rights Clearinghouse: qué significa el informe de la FTC sobre corredores de datos (2014) <small>un resumen del informe citado en este capítulo, en inglés</small></a><a class="vid" href="https://www.iccl.ie/RTB" target="_blank" rel="noopener">ICCL: «The Biggest Data Breach» (2022) <small>el informe sobre la subasta publicitaria en tiempo real, en inglés</small></a><a class="vid" href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en" target="_blank" rel="noopener">Comité Europeo de Protección de Datos: directrices 03/2022 sobre diseño engañoso <small>los patrones oscuros, descritos por las autoridades, en inglés</small></a><a class="vid" href="https://cppa.ca.gov/data_brokers/" target="_blank" rel="noopener">DROP, la plataforma de borrado de California <small>cómo un residente pide el borrado a todos los corredores registrados, en inglés</small></a><a class="vid" href="https://globalprivacycontrol.org/" target="_blank" rel="noopener">Global Privacy Control <small>la señal de «no me vendas» y los navegadores que la envían, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="02-lab-1"]');
+const $=s=>raiz.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const SITIOS=[
+ {n:'Diario de noticias',u:'diario-ejemplo.example',t:['A','M','S'],tag:'Lee noticias de economía a las 07:40'},
+ {n:'Tienda de ropa deportiva',u:'tienda-ejemplo.example',t:['A','M'],tag:'Miró zapatillas para correr, talla 39'},
+ {n:'Sitio de recetas',u:'recetas-ejemplo.example',t:['A','S'],tag:'Buscó recetas sin gluten (se puede inferir un dato de salud)'},
+ {n:'Clínica: vacunación adultos',u:'www.clinica.ejemplo.com',t:['M'],tag:'Visitó la página de vacunación para adultos (dato de salud)'},
+ {n:'Sitio de mapas',u:'mapas-ejemplo.example',t:['A','M'],tag:'Pidió la ruta casa-trabajo (dónde vive y trabaja)'}];
+const TER={A:{n:'Red publicitaria',u:'anuncios-ejemplo.example'},M:{n:'Medidor de audiencia',u:'medicion-ejemplo.example'},S:{n:'Botón de red social',u:'social-ejemplo.example'},K:{n:'Corredor de datos',u:'perfiles-ejemplo.example'}};
+const YT={A:40,M:120,S:200,K:280};
+let k=0;
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(t!==undefined)e.textContent=t;return e;}
+// Qué pasa con la visita i de un tercero T: 'bloq', 'rec' (recibe, aislada) o 'uni' (recibe y une)
+function estado(T,modo){
+  if(T==='K')return modo==='2'?'bloq':'uni';
+  if(modo==='2')return 'bloq';
+  if(modo==='1')return T==='A'?'uni':'rec';
+  return 'uni';
+}
+function resumen(T,modo){
+  const vs=[];SITIOS.slice(0,k).forEach(s=>{if(T==='K'){if(s.t.indexOf('A')>=0)vs.push(s);}else if(s.t.indexOf(T)>=0)vs.push(s);});
+  return {vs:vs,e:estado(T,modo)};
+}
+function pinta(){
+  const modo=$('#pd2l1-modo').value;
+  const svg=$('#pd2l1-svg');svg.textContent='';
+  SITIOS.forEach((s,i)=>{
+    const y=18+i*60;const vis=i<k;
+    svg.appendChild(el('rect',{x:2,y:y,width:230,height:44,rx:8,class:'pd2l1-nodo'+(vis?' vis':'')}));
+    svg.appendChild(el('text',{x:14,y:y+19,class:'pd2l1-tx'},(vis?'✔ ':'')+s.n));
+    svg.appendChild(el('text',{x:14,y:y+34,class:'pd2l1-ts'},s.u));
+  });
+  Object.keys(TER).forEach(T=>{
+    const r=resumen(T,modo);const y=YT[T];
+    const cls='pd2l1-nodo ter'+(r.vs.length&&r.e==='uni'?' uni':'')+(r.vs.length&&r.e==='bloq'?' bloq':'');
+    svg.appendChild(el('rect',{x:520,y:y,width:230,height:56,rx:8,class:cls}));
+    svg.appendChild(el('text',{x:532,y:y+21,class:'pd2l1-tx'},TER[T].n));
+    svg.appendChild(el('text',{x:532,y:y+36,class:'pd2l1-ts'},TER[T].u));
+    svg.appendChild(el('text',{x:532,y:y+50,class:'pd2l1-ts'},r.vs.length+(r.vs.length===1?' visita':' visitas')+(r.vs.length?(r.e==='uni'?' · unidas en un perfil':r.e==='rec'?' · sin unir':' · bloqueadas'):'')));
+  });
+  SITIOS.slice(0,k).forEach((s,i)=>{
+    const y1=18+i*60+22;
+    s.t.forEach(T=>{
+      const e=estado(T,modo);
+      svg.appendChild(el('path',{d:'M232 '+y1+' C 330 '+y1+', 420 '+(YT[T]+28)+', 520 '+(YT[T]+28),class:'pd2l1-l '+e}));
+    });
+  });
+  if(k>0&&modo!=='2'&&resumen('A',modo).vs.length)svg.appendChild(el('path',{d:'M750 68 C 792 68, 792 308, 750 308',class:'pd2l1-l uni'}));
+  // tarjetas de perfil
+  const tj=$('#pd2l1-tarj');tj.textContent='';
+  ['A','M','S','K'].forEach(T=>{
+    const r=resumen(T,modo);
+    const c=document.createElement('div');c.className='pd2l1-caja';
+    const h=document.createElement('h4');h.textContent='Perfil en '+TER[T].n.toLowerCase();c.appendChild(h);
+    const sb=document.createElement('span');sb.className='sub';
+    sb.textContent=r.e==='bloq'?'no recibe nada':(r.e==='uni'?'une '+r.vs.length+' visitas':'ve '+r.vs.length+' visitas sueltas');c.appendChild(sb);
+    const ul=document.createElement('ul');
+    if(r.e==='uni'&&r.vs.length){r.vs.forEach(s=>{const li=document.createElement('li');li.className=/salud/.test(s.tag)?'s':'';li.textContent=s.tag;ul.appendChild(li);});}
+    else{const li=document.createElement('li');li.className='vacio';li.textContent=r.e==='bloq'?'nada':(r.vs.length?'cada visita aislada, sin identificador común':'todavía nada');ul.appendChild(li);}
+    c.appendChild(ul);tj.appendChild(c);
+  });
+  // lectura
+  const out=$('#pd2l1-out');out.textContent='';const sp=document.createElement('span');
+  const ra=resumen('A',modo),rm=resumen('M',modo),rs=resumen('S',modo),rk=resumen('K',modo);
+  if(k===0)sp.textContent='Todavía no visitaste nada. Pulsa «Visitar el siguiente sitio» y mira a quién le llega cada visita.';
+  else if(modo==='2')sp.textContent='Con el bloqueador, tu navegador ni siquiera pide los anuncios, medidores o botones de terceros: '+k+' visitas y ningún tercero recibió nada. Los sitios que visitas sí saben que fuiste (son tu relación directa), pero no se arma un perfil entre sitios.';
+  else if(modo==='1')sp.textContent='Con las cookies de terceros bloqueadas, el medidor ('+rm.vs.length+' visitas) y el botón social ('+rs.vs.length+') reciben cada visita pero ya no pueden unirlas. La red publicitaria, que además usa tu huella digital, sigue uniendo sus '+ra.vs.length+' visitas, y el corredor de datos recibe ese perfil. Bloquear solo cookies no basta.';
+  else sp.textContent='Sin protección, la red publicitaria unió '+ra.vs.length+' visitas, el medidor '+rm.vs.length+' y el botón social '+rs.vs.length+'. El corredor de datos recibió el perfil de la red ('+rk.vs.length+' visitas)'+(k===5?'. Fíjate en las líneas con barra roja de los perfiles: las recetas sin gluten y la vacunación dejan ver algo de salud sin que nadie lo haya dicho, y la visita a la página de la clínica llegó al medidor de audiencia.':'.');
+  out.appendChild(sp);
+  $('#pd2l1-paso').disabled=k>=5;
+}
+$('#pd2l1-paso').addEventListener('click',()=>{if(k<5){k++;pinta();}});
+$('#pd2l1-todo').addEventListener('click',()=>{k=5;pinta();});
+$('#pd2l1-rs').addEventListener('click',()=>{k=0;pinta();});
+$('#pd2l1-modo').addEventListener('change',pinta);
+pinta();
+})();
+</script>
+<script>
+(function(){
+const raiz=document.querySelector('[id="02-lab-2"]');
+const $=s=>raiz.querySelector(s);
+const FIN=['Almacenar información en tu aparato','Anuncios y contenido personalizados','Medir el rendimiento de los anuncios','Medir el contenido que lees','Estudios de audiencia','Mejorar los productos','Ubicación precisa','Reconocer tu aparato por su configuración'];
+const INT=['Seleccionar anuncios básicos','Crear perfiles de contenido','Desarrollar nuevos productos','Prevenir el fraude','Enlazar tus aparatos','Usar tu ubicación aproximada'];
+const H3=['Medir visitas','Anuncios personalizados','Botones de redes sociales'];
+let A,B;
+function nuevoA(){return {pantalla:'main',on:[false,false,false],clics:0,fin:null};}
+function nuevoB(){return {pantalla:'main',fin:FIN.map(()=>true),int:INT.map(()=>true),clics:0,res:null,tab:'fin'};}
+function btn(txt,fn,cls){const b=document.createElement('button');b.type='button';b.textContent=txt;if(cls)b.className=cls;b.addEventListener('click',fn);return b;}
+function p(t){const e=document.createElement('p');e.textContent=t;return e;}
+function marca(t){const e=document.createElement('div');e.className='pd2l2-marca';e.textContent=t;return e;}
+function fila(){const d=document.createElement('div');d.className='pd2l2-fila';return d;}
+function tog(lista,arr,onchg){
+  const w=document.createElement('div');w.className='pd2l2-lista';
+  lista.forEach((t,i)=>{const d=document.createElement('div');d.className='pd2l2-tg';const s=document.createElement('span');s.textContent=t;d.appendChild(s);
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',arr[i]?'true':'false');b.textContent=arr[i]?'Sí':'No';
+    b.setAttribute('aria-label',t+': '+(arr[i]?'activado':'desactivado'));
+    b.addEventListener('click',()=>{arr[i]=!arr[i];onchg();});d.appendChild(b);w.appendChild(d);});
+  return w;
+}
+function activosB(){return B.fin.filter(Boolean).length+B.int.filter(Boolean).length;}
+function activosA(){return A.on.filter(Boolean).length;}
+function resultado(el,cl,t){el.textContent='';if(!t)return;const d=document.createElement('div');d.className='pd2l2-res '+cl;d.textContent=t;el.appendChild(d);}
+function pintaA(){
+  const b=$('#pd2l2-b1');b.textContent='';
+  if(A.fin===null){
+    if(A.pantalla==='main'){
+      b.appendChild(p('Usamos cookies para medir visitas y mostrar anuncios. Tú decides qué aceptas.'));
+      const f=fila();
+      f.appendChild(btn('Aceptar todo',()=>{A.clics++;A.on=[true,true,true];A.fin='acepta';pintaA();}));
+      f.appendChild(btn('Rechazar todo',()=>{A.clics++;A.on=[false,false,false];A.fin='rechaza';pintaA();}));
+      f.appendChild(btn('Elegir',()=>{A.clics++;A.pantalla='elige';pintaA();}));
+      b.appendChild(f);
+    }else{
+      b.appendChild(p('Elige qué permites (todo está apagado de partida):'));
+      b.appendChild(tog(H3,A.on,()=>{A.clics++;pintaA();}));
+      const f=fila();
+      f.appendChild(btn('Guardar mi elección',()=>{A.clics++;A.fin=activosA()?'parcial':'rechaza';pintaA();}));
+      b.appendChild(f);
+    }
+    b.appendChild(marca('Los tres botones pesan igual y rechazar está a la vista.'));
+  }else{b.appendChild(p('Decisión guardada. Pulsa «Reiniciar los dos avisos» para probar otra vez.'));}
+  $('#pd2l2-c1').textContent='Clics dados: '+A.clics;
+  if(A.fin==='acepta')resultado($('#pd2l2-r1'),'mal','Aceptaste todo con '+A.clics+' clic. Quedaron activos 3 usos de tus datos.');
+  else if(A.fin==='rechaza')resultado($('#pd2l2-r1'),'bien','Rechazaste todo con '+A.clics+(A.clics===1?' clic':' clics')+'. Quedaron activos 0 usos de tus datos.');
+  else if(A.fin==='parcial')resultado($('#pd2l2-r1'),'mal','Guardaste con '+activosA()+' uso(s) activo(s) en '+A.clics+' clics.');
+  else resultado($('#pd2l2-r1'),'','');
+  resumen();
+}
+function decideB(fin){B.res=fin;B.pantalla='fin';pintaB();}
+function pintaB(){
+  const b=$('#pd2l2-b2');b.textContent='';
+  if(B.res===null){
+    if(B.pantalla==='main'){
+      b.appendChild(p('Tu privacidad nos importa. Para ofrecerte una mejor experiencia y contenidos a tu medida, nosotros y nuestros socios usamos cookies.'));
+      const g=btn('¡Aceptar todo y continuar!',()=>{B.clics++;B.fin=FIN.map(()=>true);B.int=INT.map(()=>true);decideB('acepta');},'pd2l2-gr');b.appendChild(g);
+      b.appendChild(btn('más opciones',()=>{B.clics++;B.pantalla='opc';B.tab='fin';pintaB();},'pd2l2-en'));
+      b.appendChild(marca('Botón enorme para aceptar; el camino para rechazar, un enlace diminuto y gris.'));
+    }else{
+      const pe=document.createElement('div');pe.className='pd2l2-pest';
+      const t1=btn('Finalidades (8)',()=>{B.clics++;B.tab='fin';pintaB();});t1.setAttribute('aria-pressed',B.tab==='fin'?'true':'false');
+      const t2=btn('Interés legítimo (6)',()=>{B.clics++;B.tab='int';pintaB();});t2.setAttribute('aria-pressed',B.tab==='int'?'true':'false');
+      pe.appendChild(t1);pe.appendChild(t2);b.appendChild(pe);
+      if(B.tab==='fin'){
+        b.appendChild(tog(FIN,B.fin,()=>{B.clics++;pintaB();}));
+        b.appendChild(btn('Desactivar todos',()=>{B.clics++;B.fin=FIN.map(()=>false);pintaB();},'pd2l2-en'));
+        b.appendChild(marca('Todo viene encendido de antemano; el «desactivar todos» está escondido.'));
+      }else{
+        b.appendChild(p('Usamos estos datos sin pedirte permiso, por «interés legítimo». Puedes oponerte.'));
+        b.appendChild(tog(INT,B.int,()=>{B.clics++;pintaB();}));
+        b.appendChild(btn('Oponerme a todos',()=>{B.clics++;B.int=INT.map(()=>false);pintaB();},'pd2l2-en'));
+        b.appendChild(marca('Una segunda lista aparte: rechazar la primera no apaga esta.'));
+      }
+      const f=fila();
+      f.appendChild(btn('Guardar y salir',()=>{B.clics++;decideB(activosB()?'parcial':'rechaza');}));
+      f.appendChild(btn('Aceptar todo',()=>{B.clics++;B.fin=FIN.map(()=>true);B.int=INT.map(()=>true);decideB('acepta');}));
+      b.appendChild(f);
+    }
+  }else{b.appendChild(p('Decisión guardada. Pulsa «Reiniciar los dos avisos» para probar otra vez.'));}
+  $('#pd2l2-c2').textContent='Clics dados: '+B.clics;
+  if(B.res==='acepta')resultado($('#pd2l2-r2'),'mal','Aceptaste todo con '+B.clics+(B.clics===1?' clic':' clics')+'. Quedaron activos 14 usos de tus datos.');
+  else if(B.res==='rechaza')resultado($('#pd2l2-r2'),'bien','Rechazaste todo, pero te costó '+B.clics+' clics. Quedaron activos 0 usos de tus datos.');
+  else if(B.res==='parcial')resultado($('#pd2l2-r2'),'mal','Guardaste con '+activosB()+' de 14 usos todavía activos ('+B.fin.filter(Boolean).length+' de las finalidades y '+B.int.filter(Boolean).length+' del interés legítimo), en '+B.clics+' clics. Creías que rechazabas; no del todo.');
+  else resultado($('#pd2l2-r2'),'','');
+  resumen();
+}
+function resumen(){
+  const out=$('#pd2l2-out');out.textContent='';const sp=document.createElement('span');
+  if(A.fin&&B.res){
+    sp.textContent='Resultado: aceptar cuesta 1 clic en los dos avisos. Rechazar cuesta 1 en el honesto y, como mínimo, 5 en el de patrones oscuros; tú diste '+A.clics+' y '+B.clics+'. Un consentimiento libre exige que rechazar sea tan fácil como aceptar: por eso la autoridad francesa multó en 2022 a Google y a Facebook.';
+  }else if(A.fin||B.res)sp.textContent='Ahora prueba el otro aviso y compara los clics.';
+  else sp.textContent='Intenta rechazar todo en cada aviso y fíjate en cuántos clics te cuesta. Con «Mostrar los trucos» se marcan los patrones oscuros.';
+  out.appendChild(sp);
+}
+function reinicia(){A=nuevoA();B=nuevoB();pintaA();pintaB();}
+$('#pd2l2-rs').addEventListener('click',reinicia);
+$('#pd2l2-trucos').addEventListener('click',e=>{const on=!raiz.classList.contains('trucos');raiz.classList.toggle('trucos',on);e.currentTarget.setAttribute('aria-pressed',on?'true':'false');});
+reinicia();
+})();
+</script>
+</body>
+</html>
