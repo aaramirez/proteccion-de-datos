@@ -1,0 +1,40 @@
+# Protección de datos
+
+> Cifrado, contraseñas, privacidad y las leyes de protección de datos, explicadas para todos: qué son los datos personales, cómo se protegen en tránsito y en reposo, cómo cuidar tus cuentas, qué derechos tienes y qué debe hacer una organización con los datos de sus clientes.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/proteccion-de-datos/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/proteccion-de-datos/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/proteccion-de-datos/temario.md)
+
+## Parte 1 · Tus datos y quién los quiere
+
+- [01. Qué son los datos personales](https://aaramirez.github.io/proteccion-de-datos/01-que-son-los-datos-personales.md)
+- [02. El rastro que dejas](https://aaramirez.github.io/proteccion-de-datos/02-el-rastro-que-dejas.md)
+
+## Parte 2 · El cifrado, sin matemática
+
+- [03. Qué es cifrar](https://aaramirez.github.io/proteccion-de-datos/03-que-es-cifrar.md)
+- [04. Cifrado en tránsito](https://aaramirez.github.io/proteccion-de-datos/04-cifrado-en-transito.md)
+- [05. Cifrado en reposo](https://aaramirez.github.io/proteccion-de-datos/05-cifrado-en-reposo.md)
+
+## Parte 3 · Contraseñas, cuentas y engaños
+
+- [06. Contraseñas](https://aaramirez.github.io/proteccion-de-datos/06-contrasenas.md)
+- [07. Segundo factor y llaves de acceso](https://aaramirez.github.io/proteccion-de-datos/07-segundo-factor-y-llaves-de-acceso.md)
+- [08. Engaños](https://aaramirez.github.io/proteccion-de-datos/08-phishing-e-ingenieria-social.md)
+
+## Parte 4 · Las leyes y tus derechos
+
+- [09. Principios](https://aaramirez.github.io/proteccion-de-datos/09-principios-de-la-proteccion-de-datos.md)
+- [10. Tus derechos](https://aaramirez.github.io/proteccion-de-datos/10-tus-derechos.md)
+- [11. Leyes en el mundo](https://aaramirez.github.io/proteccion-de-datos/11-leyes-en-el-mundo-y-la-region.md)
+
+## Parte 5 · Proteger datos en una organización
+
+- [12. Privacidad desde el diseño](https://aaramirez.github.io/proteccion-de-datos/12-privacidad-desde-el-diseno.md)
+- [13. Anonimizar de verdad](https://aaramirez.github.io/proteccion-de-datos/13-anonimizar-de-verdad.md)
+- [14. Brechas de datos](https://aaramirez.github.io/proteccion-de-datos/14-brechas-de-datos.md)
